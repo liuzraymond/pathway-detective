@@ -1,0 +1,2566 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Psych Lab</title><style>body{margin:0;background:#f5f8f6}</style><div id="psyRoot" data-solo></div><template id="psyTemplate"><style>:host{display:block;--ink:#142f37;--muted:#52696d;--teal:#096e60;--line:#d9e5df;--paper:white;--soft:#eef7f2;min-height:100dvh;background:#f5f8f6;color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;text-align:inherit;padding:0;touch-action:manipulation;transition:background .16s,color .16s,box-shadow .16s,transform .16s,border-color .16s}
+button:disabled{cursor:default}
+button:active:not(:disabled){transform:scale(.985)}
+:focus-visible{outline:3px solid #2672bc;outline-offset:3px}
+#p-area:focus{outline:none}
+p,h1,h2,h3,h4{margin:0}
+h1,h2,h3{line-height:1.13;letter-spacing:-.035em}
+h1{font-size:clamp(29px,3.5vw,42px)}
+h2{font-size:24px}
+p,small{color:var(--muted);line-height:1.5}
+svg{flex-shrink:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.105em;font-size:11px;font-weight:750;color:var(--teal)}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-align:center;font-size:15px;font-weight:640;line-height:1.3;border-radius:11px;padding:11px 18px;border:1px solid transparent}
+.primary{background:var(--teal);color:white}
+.secondary{background:white;color:var(--ink);border-color:var(--line)}
+.secondary:disabled,.primary:disabled{opacity:.47}
+.panel{border:1px solid var(--line);background:white;border-radius:20px;box-shadow:0 4px 15px #10322b05}
+#p-top{background:white;border-bottom:1px solid var(--line)}
+.p-limit{max-width:1192px;width:calc(100% - 64px);margin:auto}
+.p-head,.p-head nav,.p-head button,.p-back,.p-line,.p-count,.p-tile-footer,.p-tile-footer span{display:flex;align-items:center;gap:8px}
+.p-head,.p-line,.p-tile-footer{justify-content:space-between}
+.p-head{min-height:72px}
+.p-brand{font-size:20px;letter-spacing:-.04em;font-weight:750}
+.p-brand>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#0e5d53;color:#c8f8af}
+.p-head nav{padding:4px;border-radius:14px;background:#f0f5f2;gap:2px}
+.p-head nav button,.p-back{font-size:14px;line-height:1.2;font-weight:600;color:var(--muted);min-height:39px}
+.p-head nav button{padding:0 16px;border-radius:11px;justify-content:center}
+.p-head nav [aria-current]{background:white;color:#0b594f;box-shadow:0 1px 4px #233f3322}
+.p-count,.p-chip{font-size:13px;white-space:nowrap;color:var(--muted);font-weight:550}
+.p-count span{background:conic-gradient(var(--teal) var(--p),#dceae4 0);height:19px;width:19px;border-radius:50%;padding:4px}
+.p-count span:after{content:'';height:100%;display:block;background:white;border-radius:50%}
+#p-back:not(:empty){padding-top:15px;padding-bottom:11px}
+#p-area{padding-bottom:40px}
+.p-hero{margin-top:28px;background-color:#104e48;background-image:radial-gradient(#ffffff12 1.1px,transparent 1.1px);background-size:17px 17px;border-radius:24px;padding:32px 42px;display:flex;align-items:center;justify-content:space-between;gap:32px;overflow:hidden;color:white;position:relative;isolation:isolate}
+.p-hero>div{max-width:540px}
+.p-hero .eyebrow{color:#bceacb}
+.p-hero h1{margin:8px 0;font-size:clamp(34px,4.2vw,52px);letter-spacing:-.045em}
+.p-hero p{color:#e0f0eb;max-width:480px;text-wrap:pretty}
+.p-hero .primary{margin-top:20px;color:#113f34;background:#c7f9ad}
+.p-poster{width:33%;max-width:335px;margin-right:3%}
+.p-list{margin:32px 0 17px}
+.p-list span{font-size:14px;color:var(--muted)}
+.p-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.p-tile{display:flex;align-items:flex-start;text-align:left;padding:22px 20px;gap:16px;background:white;border:1px solid var(--line);box-shadow:0 3px 8px #122e2b03;border-radius:18px}
+.p-art{width:66px;border-radius:14px;aspect-ratio:1}
+.p-tile>div{flex:1;display:flex;flex-direction:column;align-self:stretch;min-width:0}
+.p-tile h3{font-size:20px;line-height:1.22;letter-spacing:-.026em;margin:4px 0 7px}
+.p-tile p{font-size:14px;line-height:1.46;margin-bottom:17px}
+.p-tile-footer{margin-top:auto;color:var(--muted);font-size:13px}
+.p-tile-footer span{gap:5px}
+.p-complete,.p-tile-footer>svg{color:var(--teal);font-weight:600}
+footer{text-align:center;padding:30px 0 0;color:var(--muted);font-size:13px}
+@media(hover:hover){
+ .p-head nav button:hover,.secondary:hover:enabled{background:#e2f1eb}
+ .p-back:hover{color:var(--teal)}
+ .primary:hover:enabled{background:#08564c}
+ .p-hero .primary:hover{background:#dfffd0}
+ .p-tile:hover{border-color:#87c4ae;transform:translateY(-3px);box-shadow:0 8px 20px #122e2b0b}
+}
+@media(max-width:1060px){.p-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.p-head nav button{padding:0 11px}.p-limit{width:calc(100% - 42px)}.p-poster{margin-right:0}}
+@media(max-width:850px){.p-head{flex-wrap:wrap;gap:6px;padding:8px 0 10px;min-height:60px}.p-head nav{order:3;width:100%}.p-head nav button{flex:1}.p-hero{padding:28px}.p-art{width:53px}.p-tile{padding:18px 16px;gap:13px}.p-limit{width:calc(100% - 32px)}}
+@media(max-width:670px){.p-cards{grid-template-columns:minmax(0,1fr);gap:12px}.p-head nav button{padding:0 5px;font-size:13px}.p-head nav button svg{display:none}.p-list{margin:23px 0 13px}.p-list h2{font-size:21px}.p-tile{padding:17px;gap:15px}.p-art{width:60px}.p-hero{padding:24px 20px;border-radius:18px;gap:0;margin-top:16px}.p-hero p{font-size:15px}.p-poster{position:absolute;top:9px;right:6px;width:89px;z-index:-1}.p-hero h1{font-size:29px;width:calc(100% - 60px);margin:10px 0 16px}.p-hero .primary{font-size:14px;padding:10px 12px}.p-tile h3{font-size:19px}.p-tile p{margin-bottom:12px}#p-back:not(:empty){padding:6px 0}.p-count{font-size:12px}}
+@media(max-width:380px){.p-limit{width:calc(100% - 20px)}.p-head nav button{font-size:12px;white-space:nowrap}.p-head button{gap:4px}.p-head .p-back{font-size:13px}.p-art{width:50px}.p-poster{width:67px;top:14px}.p-hero{padding:18px 15px}.p-hero h1{font-size:25px}.p-tile{gap:12px;padding:14px}.p-count span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.p-filters,.p-maps{display:flex;gap:8px;flex-wrap:wrap}
+.p-filters{margin:0 0 19px}
+.p-filters button{font-size:14px;font-weight:580;padding:9px 16px;border-radius:20px;background:white;border:1px solid var(--line);color:var(--muted)}
+.p-filters button[aria-pressed=true]{background:#155e52;color:white;border-color:#155e52}
+.p-maps button{flex:1}
+.p-head nav button{padding:0 13px}
+@media(max-width:1140px){.p-head nav button{padding:0 9px}.p-head nav button svg{display:none}}
+@media(max-width:910px){.p-head nav button{font-size:13px;padding:0 7px}}
+@media(max-width:600px){.p-head nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.p-head nav button{min-height:34px}.p-filters button{padding:8px 11px;font-size:13px}.p-maps{display:grid;grid-template-columns:1fr 1fr}.p-maps button{padding:10px;font-size:14px}.p-list .p-back{font-size:12px}.p-list .p-back svg{display:none}.p-list h2{font-size:19px}}
+@media(max-width:850px){:host([data-playing]) .p-head nav{display:none}:host([data-playing]) .p-head{min-height:48px;padding-block:4px}}
+
+.p-filters [style*="--subject"]{color:var(--subject)}
+.p-filters [aria-pressed=true][style*="--subject"]{color:white;background:var(--subject);border-color:var(--subject)}
+@media(max-height:460px) and (min-width:485px){
+ .p-hero:not(.p-plan){padding:14px 20px;margin-top:10px;gap:14px}
+ .p-hero:not(.p-plan) h1{font-size:26px;margin:4px 0 7px}
+ .p-hero:not(.p-plan) p{font-size:14px}
+ .p-hero:not(.p-plan) .primary{margin-top:10px}
+ .p-poster{max-width:22%}
+ .p-list{margin:16px 0 12px}
+ #p-back:not(:empty){padding-block:2px}
+ .p-head{padding-block:4px;min-height:50px}
+ .p-head nav{padding:2px;gap:1px}
+ .p-head nav button{min-height:34px}
+}
+@media(min-width:520px) and (max-width:600px) and (max-height:460px){
+ .p-head nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .p-head nav button{padding:0;font-size:12px}
+}
+
+
+#p-back:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:8px}
+.p-plan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,1fr);gap:42px;padding:29px clamp(22px,3.8vw,50px);background-image:radial-gradient(circle at 85% 40%,#2c897346,transparent 52%),radial-gradient(#ffffff14 1px,transparent 1.1px);background-size:100% 100%,17px 17px}
+.p-plan h1{width:auto;text-wrap:balance}
+.p-plan .eyebrow,.p-route label{color:#aee8cf}
+.p-plan .primary{max-width:100%;text-wrap:pretty}
+.p-plan .primary svg{flex-shrink:0}
+.p-route{padding:14px 18px;background:#ffffff0f;border:1px solid #ffffff2e;border-radius:18px;width:100%}
+.p-route label{font-size:12px;font-weight:580}
+.p-route select{width:100%;min-height:40px;padding:5px 26px 6px 0;display:block;cursor:pointer;font:inherit;font-size:19px;letter-spacing:-.02em;font-weight:700;background:transparent;color:white;border:0;border-bottom:1px solid #ffffff35;margin:0 0 4px;text-overflow:ellipsis}
+.p-route option{color:var(--ink);background:white;font-size:16px}
+.p-route select:focus-visible,.p-plan button:focus-visible{outline-color:#c7f9ad}
+.p-stop{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:8px 6px 8px 1px;border-radius:8px;text-align:left;min-height:45px;position:relative}
+.p-stop:hover{background:#ffffff14}
+.p-stop small{font-size:11px;color:#cef2df;display:block;line-height:1.25}
+.p-stop b{display:block;font-size:15px;font-weight:610;line-height:1.2}
+.p-stop>span:last-child{font-size:12px;color:#daeee7}
+.p-step{border-radius:50%;width:27px;height:27px;display:grid;place-items:center;border:1px solid #ffffff6a;font-size:13px;font-weight:650}
+.p-did{background:#c7f9ad;color:#15453a}
+.p-due{background:#ffe1af;color:#663516;font-size:18px}
+.p-hub-tools{display:flex;gap:12px;margin:20px 0 0}
+.p-search{display:flex;align-items:center;gap:10px;color:var(--muted);border:1px solid var(--line);background:white;border-radius:14px;flex:1;padding:0 16px;min-width:0}
+.p-search:focus-within{outline:2px solid #24709d;outline-offset:1px}
+.p-search input{border:0;background:none;color:var(--ink);width:100%;min-width:0;height:48px;outline:none;font:inherit}
+.p-search input::placeholder{color:#597071}
+.p-search input::-webkit-search-cancel-button{appearance:none}
+.p-search button{color:var(--teal);font-weight:600;font-size:14px}
+.p-hits>p{font-size:15px;margin:15px 0}
+#p-missed{scroll-margin-top:20px}
+#p-follow:not(:empty){margin:-16px auto 0;padding:0 0 40px;max-width:980px}
+.p-related{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e1f1e9;border:1px solid #c5e2d5;border-radius:18px;padding:20px 24px}
+.p-related p{font-size:15px;color:#26524c;max-width:60ch;margin-top:4px}
+.p-related button{background:white;flex-shrink:0;max-width:45%;border-color:#b8d6cc}
+@media(max-width:850px){
+ .p-plan{grid-template-columns:minmax(0,1fr) minmax(265px,1fr);gap:20px}
+ .p-plan h1{font-size:33px}
+ .p-route{padding:10px 12px}
+ .p-route select{font-size:17px}
+ .p-stop b{font-size:14px}
+ .p-stop{gap:8px}
+}
+@media(max-width:670px){
+ .p-plan{grid-template-columns:1fr;padding:20px;gap:18px}
+ .p-plan h1{font-size:29px;margin:6px 0}
+ .p-plan .primary{margin-top:12px}
+ .p-plan>div{max-width:100%;min-width:0}
+ .p-plan .p-route{padding:10px 12px 6px}
+ .p-stop{grid-template-columns:26px minmax(0,1fr) auto;gap:9px;padding-block:6px}
+ .p-stop b{font-size:14px}
+ .p-step{width:25px;height:25px}
+ .p-route select{padding-right:8px}
+ .p-hub-tools{margin-top:14px;flex-wrap:wrap;gap:8px}
+ .p-hub-tools button{font-size:13px;padding:8px;min-height:42px}
+ .p-search{padding:0 10px;gap:5px;flex-basis:200px}
+ .p-search input{height:44px}
+ .p-related{display:grid;gap:12px;padding:16px}
+ .p-related button{max-width:100%;justify-self:start}
+}
+@media(max-width:380px){
+ .p-plan{padding:16px;gap:14px}
+ #p-back .p-back{font-size:13px}
+ .p-plan .p-route{padding:7px 10px}
+ .p-route select{font-size:16px}
+}
+.p-atlas-matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin:0 0 15px}
+.p-atlas-matches button{text-align:left;background:white;border:1px solid var(--line);padding:12px 18px;border-radius:14px;overflow-wrap:anywhere}
+.p-atlas-matches button:hover{border-color:var(--teal);background:#effbf6}
+.p-atlas-matches span{display:block;color:var(--teal);font-size:13px;line-height:1.4;margin-bottom:3px}
+.p-hits summary{font-weight:600;cursor:pointer;color:var(--teal);padding:6px 0 15px}
+
+.p-fold{display:none}
+@media(max-width:670px){
+ .p-fold{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:610;color:#dbf7ec;width:100%;min-height:38px;text-align:left}
+ .p-fold svg{transform:rotate(90deg);margin-right:3px}
+ .p-fold[aria-expanded=true] svg{transform:rotate(-90deg)}
+ .p-fold[aria-expanded=false]+#p-stops{display:none}
+ .p-route select{margin-bottom:0}
+ .p-plan .p-route{padding-block:7px 2px}
+}
+
+
+footer [data-open-copy]{font-size:13px;color:#086156;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 4px}
+button.p-count{min-height:38px;padding:7px 6px;border-radius:10px;color:#225a54}
+button.p-count:is(:hover,:focus-visible){background:#eef8f1}
+#p-backup{width:min(448px,95vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:var(--ink);background:white;border-radius:19px;border:1px solid var(--line);box-shadow:0 17px 56px #163d3936;padding:22px;font:inherit}
+#p-backup::backdrop{background:#0c2a2866;backdrop-filter:blur(3px)}
+#p-backup>.p-line button{min-width:39px;min-height:39px;padding:4px 9px}
+#p-backup h2{font-size:23px}
+#p-backup p{font-size:15px;margin:13px 0}
+#p-backup small{display:block;font-size:13px}
+#p-backup .p-b-row{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+#p-backup .p-b-row button{flex:1;padding:10px;font-size:14px}
+.p-b-status:not(:empty){border-top:1px solid var(--line);margin-top:16px;padding-top:15px;color:#155d4e;font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.p-b-preview dl{padding:12px;background:#eef7f3;border-radius:13px;margin:12px 0;display:grid;gap:5px;font-size:14px;color:#28594e}
+.p-b-preview dl div{display:flex;justify-content:space-between;gap:12px}
+.p-b-preview dl dd{margin:0;font-weight:700}
+@media(max-width:405px){
+ #p-backup{padding:16px}
+ #p-backup h2{font-size:21px}
+ button.p-count{font-size:12px;gap:4px;padding:6px 0}
+ button.p-count span{display:none}
+}
+
+.lab-shell{width:100%;max-width:680px;margin-inline:auto;overflow:hidden;background:var(--paper);color:var(--ink);padding:0;scroll-margin-block:12px}
+.lab-shell h2,.lab-shell h3{margin:0;letter-spacing:-.035em;line-height:1.17;text-wrap:balance}
+.lab-shell h2{font-size:clamp(24px,4vw,35px)}
+.lab-shell h3{font-size:clamp(19px,3.7vw,24px)}
+.lab-shell h2[tabindex="-1"],.lab-shell h3[tabindex="-1"]{outline:0}
+.lab-shell p{font-size:16px;line-height:1.55;color:var(--ink);margin:0;text-wrap:pretty}
+.lab-shell small,.lab-note{font-size:13px;line-height:1.5;color:var(--muted)}
+.lab-shell button{cursor:pointer;touch-action:manipulation}
+.lab-shell button:disabled{cursor:default}
+.lab-shell button:focus-visible{outline:3px solid #165db6;outline-offset:2px}
+.lab-inner{padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.lab-intro p{max-width:49ch}
+.lab-intro .eyebrow{margin-bottom:-8px}
+.lab-top,.lab-foot,.lab-picks,.lab-example,.lab-bars{display:flex;align-items:center;justify-content:center;gap:12px}
+.lab-top{justify-content:space-between;padding:17px clamp(20px,4vw,36px);font-size:15px;font-variant-numeric:tabular-nums}
+.lab-top span{color:var(--muted);font-size:14px;white-space:nowrap}
+.lab-track{width:100%;height:4px;background:var(--soft)}
+.lab-track i,.lab-row i{display:block;background:var(--teal);height:100%;border-radius:inherit}
+.lab-foot{flex-wrap:wrap}
+.lab-window{width:100%;min-height:200px;min-height:clamp(190px,29svh,245px);padding:10px;border-radius:18px;background:linear-gradient(145deg,#edf5f2,#f5f8fa);display:grid;place-items:center;line-height:1.5;font-size:18px;font-variant-numeric:tabular-nums;user-select:none}
+.lab-compact{min-height:90px}
+.lab-word,.lab-ink,.lab-arrows,.lab-fix,.lab-example,.lab-digits{font-size:clamp(30px,7vw,56px);font-weight:750;line-height:1.25;letter-spacing:-.045em}
+.lab-word,.lab-fix,.lab-arrows,.lab-example b{color:#126c66}
+.lab-fix{font-weight:500}
+.lab-example{font-size:clamp(19px,6vw,34px);gap:clamp(4px,2vw,15px);white-space:nowrap}
+.lab-c0{color:#bb2438}.lab-c1{color:#175abd}.lab-c2{color:#087542}
+.lab-picks{width:100%;max-width:500px}
+.lab-option,.lab-tile{border:1.5px solid #becfcd;background:#fff;color:var(--ink);border-radius:13px;font-size:16px;font-weight:650;box-shadow:0 3px 0 #dce7e7;min-height:52px;transition:background .12s,border-color .12s,box-shadow .12s;display:flex;justify-content:center;align-items:center;gap:10px;padding:10px;line-height:1.4}
+.lab-option{flex:1}
+.lab-option:disabled{background:#f3f6f6;color:#6a7d7d;box-shadow:none}
+.lab-option kbd{border:1px solid var(--line);border-bottom-width:2px;min-width:23px;border-radius:6px;font:600 13px/1.5 system-ui;color:var(--muted)}
+@media(hover:hover){.lab-option:enabled:hover,.lab-tile:enabled:hover{border-color:var(--teal);background:#edfaf5}}
+.lab-shell :is(.lab-option,.lab-tile):enabled:active{background:#d7f0ea;box-shadow:none}
+.lab-noise{width:min(100%,276px);background:#173740;border-radius:12px}
+.lab-bunny{width:min(96%,300px)}
+.lab-bars{height:180px;gap:clamp(65px,16vw,140px)}
+.lab-bars span{width:8px;border-radius:10px;background:#175e64}
+.lab-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,250px);aspect-ratio:1/1}
+.lab-board .lab-tile{padding:0;position:relative;min-height:0;opacity:1;box-shadow:none}
+.lab-tile small{position:absolute;left:6px;top:1px;font-size:11px}
+.lab-shape{display:block;width:clamp(19px,6vw,31px);aspect-ratio:1;background:#146c6a}
+.lab-shape0{border-radius:50%}.lab-shape1{clip-path:polygon(50% 0,100% 100%,0 100%)}.lab-shape2{border-radius:2px}.lab-shape3{transform:rotate(45deg) scale(.8)}
+.lab-pad{display:grid;width:min(100%,340px);grid-template-columns:repeat(5,1fr);gap:9px}
+.lab-pad .lab-option{min-width:0;padding:8px}
+.lab-result{text-align:left;align-items:stretch}
+.lab-stats,.lab-row,.lab-list,.lab-log,.lab-matrix{font-variant-numeric:tabular-nums}
+.lab-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lab-stats div,.lab-list{padding:14px;border-radius:12px;background:var(--soft);line-height:1.5}
+.lab-stats b,.lab-matrix b{display:block;font-size:clamp(19px,4vw,24px);letter-spacing:-.035em;color:var(--teal)}
+.lab-row{display:grid;grid-template-columns:5.8em 1fr 2.4em;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.lab-row div{height:11px;background:#eef3f3;border-radius:8px}
+.lab-row+.lab-row{margin-top:-10px}.lab-row+.lab-row i{background:#6666b4}
+.lab-row b{color:var(--ink);text-align:right}
+.lab-matrix{table-layout:fixed;width:100%;border-spacing:4px;text-align:center;font-size:14px}
+.lab-matrix td,.lab-matrix th{border-radius:9px;line-height:1.4;padding:9px 5px}
+.lab-matrix th{font-weight:650}
+.lab-matrix td{background:#eaf6f1}
+.lab-matrix tbody tr:first-child td:last-child,.lab-matrix tbody tr:last-child td:first-of-type{background:#fff1e3}
+.lab-log{display:grid;grid-template-columns:70px repeat(9,1fr);row-gap:5px}
+.lab-log span{color:var(--teal);font-weight:700;text-align:center;font-size:13px}
+.lab-q{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:12px}
+.lab-q h3{font-size:19px;line-height:1.4;letter-spacing:-.02em;margin-bottom:5px}
+.lab-q .lab-option{text-align:left;justify-content:flex-start;font-size:15px;font-weight:500;padding:12px 15px}
+.lab-q .lab-option b{color:var(--muted);align-self:flex-start}
+.lab-q .lab-option small{display:block;font-weight:750;color:inherit;margin-top:4px}
+.lab-q .lab-option:disabled{opacity:1;color:var(--muted)}
+.lab-shell .lab-hit:disabled{background:#e4f7ee;border-color:#20785d;color:#155f46}
+.lab-shell .lab-miss:disabled{background:#fff1e6;border-color:#b46434;color:#8a3e11}
+.lab-feedback{scroll-margin-bottom:24px}
+.lab-feedback .lab-foot{margin-top:18px;justify-content:flex-start}
+@media(max-width:520px){
+.lab-inner{padding:17px 14px;gap:16px}
+.lab-top{font-size:14px;padding:14px;gap:6px}
+.lab-top span{font-size:13px}
+.lab-shell p{font-size:15px}
+.lab-picks{gap:8px}
+.lab-picks .lab-option{padding:8px 4px;font-size:15px}
+.lab-picks kbd{display:none}
+.lab-foot{gap:10px}
+.lab-matrix{font-size:12px;border-spacing:2px}
+.lab-matrix td,.lab-matrix th{padding:7px 1px;overflow-wrap:anywhere}
+.lab-matrix th:first-child{width:21%}
+.lab-matrix th:last-child{width:44%}
+.lab-window{padding:8px}
+.lab-noise{width:min(100%,240px)}
+.lab-example .lab-shape{width:18px}
+.lab-q .lab-option{padding:11px}
+}
+@media(max-height:530px){
+.lab-inner{gap:11px;padding:13px}
+.lab-window{min-height:110px;padding:4px}
+.lab-board{max-width:170px}.lab-board .lab-shape{width:21px}
+.lab-bunny,.lab-noise{max-width:190px}
+}
+@media(prefers-reduced-motion:reduce){.lab-shell *{transition:none!important}}
+.lab-pace{display:flex;align-items:center;gap:10px;line-height:1.4;min-height:40px;font-size:14px;text-align:left;cursor:pointer;color:var(--ink)}
+.lab-pace input{margin:0;width:19px;height:19px;flex:none;accent-color:var(--teal)}
+.lab-inner [data-lab="reveal"],.lab-picks{scroll-margin-block:9px}
+@media(forced-colors:active){
+ .lab-bars span,.lab-shape{background:CanvasText}
+ .lab-board .lab-shape{background:ButtonText}
+ /* Only the ink sample needs its original palette. */
+ .lab-ink{forced-color-adjust:none;background:#fff;border-radius:6px;padding:0 .15em}
+}
+.lab-note:empty{display:none}
+.lab-c3{color:#a44200}
+.lab-feedback:focus{outline:none}
+.lab-feedback,.lab-q h3{scroll-margin-top:20px}
+.lab-lessons{padding:16px;background:var(--soft);border-radius:14px;margin-top:16px;display:grid;gap:7px}
+.lab-feedback .lab-foot button{min-width:120px;flex:auto}
+.lab-top,.lab-q,.lab-note,.lab-feedback,.lab-stats div,.lab-matrix td{min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px) and (any-pointer:fine){.lab-picks kbd{display:block;font-size:11px;min-width:16px}.lab-picks .lab-option{gap:5px}}
+@media(max-width:380px){.lab-inner{gap:14px}.lab-top{font-size:13px;gap:6px}.lab-top span{white-space:normal;font-size:12px}.lab-feedback .lab-foot{gap:8px}}
+
+/* Examples only. Live trials retain their original stimulus sizes and timing. */
+.lab-intro{gap:16px}
+.lab-intro-example,.lab-intro-guide{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;gap:inherit}
+.lab-intro small{max-width:49ch;text-wrap:pretty}
+.lab-intro .lab-window{min-height:clamp(108px,18svh,160px)}
+.lab-intro .lab-noise{max-width:clamp(152px,24svh,212px)}
+.lab-intro .lab-bunny{max-width:clamp(168px,30svh,246px)}
+.lab-intro .lab-bars{height:clamp(90px,14svh,126px);gap:clamp(54px,15vw,110px)}
+.lab-intro .lab-bars span:first-child{height:calc(100% - 12px);transform:translateY(-4px)}
+.lab-intro .lab-bars span:last-child{height:calc(100% - 20px);transform:translateY(4px)}
+@media(max-width:430px){
+ .lab-intro .lab-foot{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .lab-intro .lab-foot button{width:100%}
+}
+@media(max-height:760px) and (max-width:520px){
+ .lab-intro{gap:12px}
+ .lab-intro .eyebrow{margin-bottom:-4px}
+}
+@media(max-height:620px) and (max-width:520px){
+ .lab-intro{gap:9px;padding-block:14px}
+ .lab-intro small{font-size:12px}
+}
+@media(max-height:480px) and (min-width:540px){
+ .lab-intro{display:grid;grid-template-columns:34% minmax(0,1fr);gap:10px 14px}
+ .lab-intro-example,.lab-intro-guide{gap:8px}
+ .lab-intro .eyebrow{font-size:10px;letter-spacing:.07em;margin-bottom:-2px}
+ .lab-intro h2{font-size:clamp(19px,3vw,22px)}
+ .lab-intro p{font-size:15px;line-height:1.4}
+ .lab-intro .lab-window{min-height:98px}
+ .lab-intro .lab-noise,.lab-intro .lab-bunny{max-width:148px}
+ .lab-intro .lab-ink,.lab-intro .lab-word,.lab-intro .lab-arrows{font-size:clamp(26px,5vw,32px)}
+ .lab-intro .lab-example{font-size:18px;gap:4px}
+ .lab-intro .lab-shape{width:15px}
+ .lab-intro .lab-foot{width:100%;gap:8px}
+ .lab-intro .lab-foot button{font-size:14px;flex:1 1 138px;padding-inline:6px}
+ .lab-intro small{grid-column:1/-1;max-width:65ch}
+}
+
+.ct-root{max-width:700px;margin:auto;overflow:hidden}
+.ct-body{padding:clamp(18px,3vw,32px);font-variant-numeric:tabular-nums}
+.ct-body h1{font-size:clamp(26px,3vw,34px);margin:8px 0}
+.ct-body h2{font-size:21px;line-height:1.4;letter-spacing:-.024em}
+.ct-body p{color:var(--ink);line-height:1.5;text-wrap:pretty}
+.ct-body :focus[tabindex="-1"]:not(button){outline:none}
+.ct-chart{margin:18px 0;border:1px solid var(--line);background:#f7faf9;border-radius:16px;padding:14px 14px 7px}
+.ct-heading,.ct-actions,.ct-control,.ct-counts div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ct-heading{font-size:14px;margin-bottom:12px;flex-wrap:wrap}
+.ct-row{display:grid;grid-template-columns:64px repeat(9,minmax(0,1fr));align-items:stretch}
+.ct-row b{align-self:center;font-size:14px}
+.ct-row button{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:3px;height:52px;border-right:1px solid #dce5e1}
+.ct-row button:last-child{border-right:0}
+.ct-row button i{width:14px;height:14px;border-radius:50%;background:#0b7164}
+.ct-row button.ct-on{background:#cbefe3}
+.ct-row button:not(.ct-on)+button.ct-on,.ct-row b+button.ct-on{box-shadow:inset 2px 0 0 #067360}
+.ct-noise button i{width:11px;height:11px;border-radius:2px;background:#af542c;transform:rotate(45deg);margin:2px 0}
+.ct-noise{border-top:1px dashed #b0c7bf}
+@media(forced-colors:active){
+ .ct-row button i{background:ButtonText}
+ .ct-row button.ct-on{background:Highlight}
+ .ct-row button.ct-on i{background:HighlightText}
+}
+.ct-scores span{font-size:13px;text-align:center;padding:5px 0}
+.ct-label{font-size:16px;display:block;text-align:center}
+.ct-label output{font-size:21px;color:var(--teal)}
+.ct-control{margin:4px 0 12px;gap:14px}
+.ct-control button{font-size:24px;text-align:center;border:1px solid var(--line);border-radius:11px;width:44px;height:44px;flex:none;color:var(--teal)}
+.ct-control button:disabled{opacity:.5}
+.ct-control input{width:100%;height:40px;accent-color:var(--teal);margin:0;cursor:pointer}
+.ct-counts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ct-counts div{padding:8px 13px;border-radius:10px;background:var(--soft);font-size:14px}
+.ct-counts div:nth-child(2),.ct-counts div:nth-child(3){background:#fff0e4}
+.ct-counts b{font-size:19px}
+.ct-status,.ct-body .ct-tip{font-size:14px;margin:14px 0}
+.ct-solved{color:var(--teal);font-weight:660}
+.ct-actions{flex-wrap:wrap}
+.ct-body details{font-size:14px;margin-top:18px}
+.ct-body details summary{font-weight:600;color:var(--teal);cursor:pointer}
+.ct-body details p{margin-top:8px}
+.ct-pred:not(:empty){display:grid;gap:10px;border-top:1px solid var(--line);padding-top:20px;scroll-margin-top:10px}
+.ct-pred [data-predict]{padding:12px 15px;border:1px solid var(--line);border-radius:12px;font-size:15px;display:flex;gap:12px}
+.ct-pred .ct-right{background:#dff7ee;color:#13574a}
+.ct-pred .ct-wrong{background:#fff1e6;color:#853611}
+.ct-explain:not(:empty){background:var(--soft);padding:16px;border-radius:14px}
+.ct-explain p{margin-bottom:12px;font-size:15px}
+.ct-body table{width:100%;margin:20px 0;text-align:center;border-collapse:collapse;font-size:15px}
+.ct-body th,.ct-body td{padding:12px 6px;border-bottom:1px solid var(--line)}
+.ct-body thead th{background:var(--soft)}
+.ct-body p+.ct-actions{margin-top:20px}
+@media(hover:hover){.ct-row button:enabled:hover,.ct-control button:enabled:hover,.ct-pred [data-predict]:enabled:hover{background:#d8efe8;box-shadow:inset 0 0 0 1px var(--teal)}}
+@media(max-width:520px){
+.ct-heading{font-size:13px;gap:2px;margin-bottom:7px}.ct-heading small{font-size:12px}
+.ct-body{padding:14px}.ct-body p{font-size:15px}.ct-body h2{font-size:18px}.ct-row b{font-size:12px}
+.ct-row button{height:42px}.ct-row button i{width:12px;height:12px}.ct-noise button i{width:10px;height:10px}
+.ct-chart{padding:9px;margin:12px 0}.ct-row{grid-template-columns:46px repeat(9,minmax(0,1fr))}.ct-actions button{padding:10px 12px;font-size:14px}
+.ct-counts div{padding:6px 9px;font-size:13px}.ct-counts b{font-size:17px}.ct-status{margin:10px 0;font-size:13px}
+.ct-control{margin:4px 0 9px;gap:9px}.ct-body table{font-size:13px}.ct-body th,.ct-body td{padding:10px 4px}.ct-body .eyebrow{font-size:10px}
+}
+
+.rw-game{max-width:960px;margin:auto;font-variant-numeric:tabular-nums}
+.rw-game>h1,.rw-transfer h1{margin:6px 0 10px}
+.rw-game h2{font-size:22px;line-height:1.32}
+.rw-game p{color:var(--ink)}
+.rw-game [tabindex="-1"]:focus{outline:none;scroll-margin-block:25px}
+.rw-layout{display:grid;grid-template-columns:1fr 1.08fr;gap:18px;align-items:start;margin-top:18px}
+.rw-layout>div,.rw-panel,.rw-transfer{padding:22px;min-width:0}
+.rw-screen{background-color:#153f40;background-image:radial-gradient(#ffffff13 1.2px,transparent 1.2px);background-size:17px 17px;padding:18px;color:white;border-radius:18px;font-size:15px}
+.rw-bank,.rw-meters{display:flex;justify-content:center;align-items:center}
+.rw-bank{gap:18px;padding:20px 0}
+.rw-coin{border-radius:50%;font-size:30px;color:#a3c5bc;width:58px;height:58px;display:grid;place-items:center;border:2px dashed #95bcb5;background:#183739}
+.rw-gold{background:#ffe692;border:4px solid #f5ba47;color:#875101;box-shadow:inset 0 0 0 2px #fff0bc,0 3px #ae7724}
+.rw-meters>div{flex:1;text-align:center;color:#dcf2ec;font-size:14px}
+.rw-meters>div+div{border-left:1px solid #477372}
+.rw-meters b{display:block;font-size:24px;color:#c3f7a8}
+.rw-game .rw-info{font-size:14px;margin:15px 0 8px;min-height:3em}
+.rw-readings{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rw-actions,.rw-choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rw-actions button{padding:10px 8px;min-height:48px;font-size:14px}
+.rw-actions [data-token=auto]{grid-column:1/3;grid-row:2;background:#e4f5ef;color:#0b5d52}
+.rw-actions [data-token=reset]{grid-column:1/3;grid-row:3;min-height:30px;padding:4px;border:none;font-size:13px;color:var(--muted)}
+.rw-game small{display:block;margin-top:8px}
+.rw-game table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.rw-game caption{text-align:left;font-size:17px;font-weight:670;margin-bottom:10px}
+.rw-game td,.rw-game th{border-bottom:1px solid var(--line);padding:10px 5px}
+.rw-game thead th{background:var(--soft)}
+.rw-game td:last-child{color:var(--teal);font-weight:630}
+.rw-question,.rw-observe>p{margin-top:20px}
+.rw-question p,.rw-observe>p,.rw-transfer p{font-size:15px;line-height:1.55;margin-top:10px;color:var(--muted)}
+.rw-choices{margin-top:16px}
+.rw-choices button{border:1px solid var(--line);padding:12px 10px;border-radius:11px;display:flex;align-items:baseline;gap:8px;font-size:15px}
+.rw-choices b{font-size:13px;color:var(--teal)}
+.rw-correct{color:#135f4c;background:#e3f7eb}
+.rw-wrong{background:#ffede2;color:#8a3814}
+.rw-explain{background:var(--soft);padding:14px;border-radius:12px;font-size:15px;margin-top:16px}
+.rw-explain button{display:flex;margin-top:10px}
+.rw-transfer{max-width:680px;margin:20px auto 0}
+.rw-transfer h2{margin-top:12px}
+.rw-transfer .rw-choices{grid-template-columns:1fr}
+.rw-transfer .rw-actions{margin-top:14px}
+@media(hover:hover){.rw-choices button:enabled:hover{border-color:var(--teal);background:var(--soft)}}
+@media(max-width:850px){.rw-game{max-width:540px}.rw-layout{grid-template-columns:1fr;gap:14px}.rw-layout>div,.rw-panel,.rw-transfer{padding:15px}.rw-screen{padding:12px}.rw-coin{width:40px;height:40px;font-size:20px}.rw-bank{padding:9px 0;gap:12px}.rw-meters b{font-size:18px}.rw-game .rw-info{margin:10px 0 5px}.rw-game h2{font-size:19px}.rw-game p{font-size:15px}.rw-game table{font-size:13px}.rw-game th,.rw-game td{padding:9px 4px}.rw-choices button{font-size:14px;padding:10px}.rw-game .rw-actions{gap:5px}.rw-game .rw-actions button{min-height:42px}.rw-game .rw-actions [data-token=reset]{min-height:32px}}
+@media(max-width:390px){.rw-game table{font-size:12px}.rw-game td,.rw-game th{padding:9px 3px}.rw-choices{grid-template-columns:1fr}.rw-transfer .rw-actions{grid-template-columns:1fr}}
+
+.rs-wrap{max-width:1040px;margin:7px auto 0;--rs-green:#127c69;--rs-amber:#af5c26;--rs-dark:#113e43;font-variant-numeric:tabular-nums}
+.rs-top,.rs-board-top,.rs-key,.rs-key span,.rs-readout,.rs-actions,.rs-compare>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rs-progress,.rs-source,.rs-key{color:var(--muted);font-size:13px;font-weight:550}
+.rs-wrap h1{font-size:clamp(27px,3vw,37px);letter-spacing:-.04em;margin:7px 0 10px}
+.rs-wrap [tabindex="-1"]:focus{outline:none}
+.rs-prompt{max-width:830px;font-size:16px;line-height:1.46;text-wrap:pretty}
+.rs-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(350px,1fr);gap:20px;align-items:start;margin-top:20px}
+.rs-board,.rs-panel,.rs-end{padding:clamp(18px,2.1vw,26px)}
+.rs-board-top h2{font-size:22px;white-space:nowrap}
+.rs-source{text-align:right}
+.rs-key{justify-content:start;gap:18px;margin:12px 0 17px}
+.rs-key span{gap:6px}
+.rs-key i{display:inline-block;height:11px;width:11px;border-radius:50%;background:var(--rs-green)}
+.rs-key span+span i{background:transparent;border:2px solid var(--rs-amber)}
+.rs-chart{background:linear-gradient(90deg,#eef7f4 0 49.9%,#fff 49.9% 50.1%,#f0f3f9 50.1%);border-radius:16px;padding:18px 0 14px}
+.rs-pair{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.rs-cohort h3{font-size:19px;line-height:1.25}
+.rs-cohort small{font-size:13px;display:block;margin-top:2px}
+.rs-seats{height:clamp(70px,8vw,100px);position:relative;margin:13px 0 12px}
+.rs-seats span{position:absolute;width:4.7%;max-width:25px;aspect-ratio:.81;transform:translate(-50%,-50%);transition:left .52s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1);color:var(--rs-amber)}
+.rs-seats span::before,.rs-seats span::after{content:'';position:absolute;display:block;border:2px solid currentColor;background:#ffefe3}
+.rs-seats span::before{height:45%;width:55%;top:0;left:22.5%;border-radius:50%}
+.rs-seats span::after{width:94%;height:45%;top:53%;left:3%;border-radius:60% 60% 20% 20% / 95% 95% 15% 15%}
+.rs-seats .rs-prior{color:var(--rs-green)}
+.rs-seats .rs-prior::before,.rs-seats .rs-prior::after{background:currentColor}
+.rs-meter{font-size:13px;color:#476065;padding:0 14px}
+.rs-meter b{font-size:24px;letter-spacing:-.03em;display:block;color:var(--ink)}
+.rs-track{margin:12px 0 3px;height:8px;background:#d7e5e2;border-radius:10px;overflow:hidden}
+.rs-track i{display:block;height:100%;background:#17786c;border-radius:inherit;transition:width .36s ease}
+.rs-meter[data-group="r"] .rs-track i{background:#577a9b}
+.rs-readout{background:radial-gradient(#d1fff317 .8px,transparent 1px) 0 0/16px 16px,var(--rs-dark);color:white;border-radius:14px;padding:17px 20px;margin-top:12px}
+.rs-readout b,.rs-readout span{display:block}
+.rs-readout b{font-size:16px;line-height:1.35}
+.rs-readout span{font-size:13px;color:#c2dfd8;margin-top:3px}
+.rs-gap{font-size:clamp(22px,2.5vw,32px);letter-spacing:-.035em;color:#bcf6d1;white-space:nowrap}
+.rs-gap.rs-minus{color:#ffdbb1}
+.rs-before{margin:11px 0 0;font-size:14px}
+.rs-board details{border-top:1px solid var(--line);margin-top:16px}
+.rs-board summary{padding:14px 0 0;font-weight:630;font-size:14px;color:var(--teal);cursor:pointer}
+.rs-math{font-size:14px;line-height:1.5}
+.rs-math p{margin-top:10px}
+.rs-math table{width:100%;font-size:14px;border-collapse:collapse;margin-top:12px}
+.rs-math caption{text-align:left;font-weight:650;margin-bottom:4px}
+.rs-math td,.rs-math th{text-align:right;padding:7px 5px;border-bottom:1px solid var(--line)}
+.rs-math th:first-child{text-align:left;padding-left:0}
+.rs-math thead{color:#456b62}
+.rs-panel,.rs-picks,.rs-options{display:grid;gap:15px;min-width:0}
+.rs-panel h2,.rs-end h2{font-size:22px;line-height:1.2;letter-spacing:-.03em}
+.rs-field{border:0;padding:0;margin:0;min-width:0}
+.rs-field legend{font-size:14px;font-weight:660;color:var(--ink);padding:0 0 6px}
+.rs-field>div{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:#f0f4f2;border-radius:13px}
+.rs-field button{padding:9px 6px;min-height:39px;line-height:1.3;font-size:14px;font-weight:590;color:#344c4a;background:transparent;text-align:center;border-radius:10px;border:1px solid transparent}
+.rs-field button:hover{background:#dff1e9}
+.rs-field button[aria-pressed="true"]{color:white;background:#086858;box-shadow:0 2px 5px #0d3b3220;border-color:#086858}
+.rs-copy{font-size:14px;line-height:1.45}
+.rs-field:only-child legend{font-size:17px}
+.rs-field:only-child>div{grid-template-columns:1fr}
+.rs-field:only-child button{min-height:48px;font-size:15px}
+.rs-options{gap:8px}
+.rs-options button{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.35;padding:11px;min-height:45px;gap:10px;text-align:left}
+.rs-options button:hover:enabled{background:var(--soft);border-color:#96c6b8}
+.rs-options b{display:grid;place-items:center;width:24px;height:24px;background:#edf4f1;border-radius:7px;color:#345b50;font-size:13px;flex-shrink:0}
+.rs-options .rs-right{background:#e3f7eb;border-color:#8bc5aa;color:#075946}
+.rs-options .rs-wrong{background:#ffede9;border-color:#e6a795;color:#863625}
+.rs-options button:disabled b{background:#fff}
+.rs-feedback:empty{display:none}
+.rs-feedback p{font-size:14px;line-height:1.46;background:#edf6f3;color:#294d4b;padding:12px;border-radius:11px}
+.rs-feedback button{margin-top:12px;width:100%}
+.rs-foot{margin-top:14px;font-size:13px;text-align:center}
+.rs-end{max-width:670px}
+.rs-end h2{margin:24px 0 9px}
+.rs-end p{font-size:15px}
+.rs-compare{margin:16px 0 9px;display:grid;gap:4px}
+.rs-compare>div{padding:11px 14px;background:#f4f7f7;border-radius:11px;font-size:15px}
+.rs-compare>div:first-child{background:#e3f5ed;color:#075a4c;font-weight:620}
+.rs-compare b{white-space:nowrap}
+.rs-actions{margin-top:20px}
+.rs-actions button{flex:1}
+@media(max-width:970px){
+ .rs-layout{gap:12px}
+ .rs-meter{font-size:12px;padding:0 8px}
+ .rs-progress,.rs-source,.rs-key{font-size:12px}
+}
+@media(max-width:800px){
+ .rs-wrap{max-width:620px}
+ .rs-layout{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:13px}
+ .rs-board,.rs-panel,.rs-end{padding:16px}
+ .rs-cohort h3{font-size:17px}
+ .rs-key{margin:7px 0 10px}
+ .rs-chart{padding:11px 0 9px}
+ .rs-seats{height:clamp(52px,11vw,74px);margin:6px 0}
+ .rs-track{margin:9px 0 4px;height:6px}
+ .rs-readout{padding:12px 16px}
+ .rs-board details{margin-top:11px}
+ .rs-board summary{padding-top:10px}
+ .rs-panel,.rs-picks{gap:11px}
+ .rs-picks:has(.rs-field:nth-child(4)){grid-template-columns:1fr 1fr;gap:12px}
+ .rs-picks:has(.rs-field:nth-child(4)) .rs-field>div{grid-template-columns:1fr;gap:2px}
+ .rs-picks:has(.rs-field:nth-child(4)) .rs-field button{padding:6px 4px}
+ .rs-field:only-child>div{grid-template-columns:1fr 1fr}
+}
+@media(max-width:470px){
+ .rs-board,.rs-panel,.rs-end{padding:12px}
+ .rs-board-top h2{font-size:18px}
+ .rs-source,.rs-progress{font-size:11px}
+ .rs-cohort small,.rs-key{font-size:11px}
+ .rs-seats span::before,.rs-seats span::after{border-width:1.4px}
+ .rs-prompt,.rs-before{font-size:14px}
+ .rs-meter{font-size:11px;padding:0 5px}
+ .rs-meter b{font-size:19px}
+ .rs-readout span{font-size:11px}
+ .rs-readout b{font-size:14px}
+ .rs-readout{padding:10px 12px}
+ .rs-wrap h1{font-size:25px}
+ .rs-picks:has(.rs-field:nth-child(4)){gap:10px}
+ .rs-field legend,.rs-field button{font-size:13px}
+ .rs-copy,.rs-foot{font-size:13px}
+ .rs-math,.rs-math table,.rs-compare>div{font-size:13px}
+ .rs-wrap .secondary,.rs-wrap .primary{font-size:14px;padding:10px 8px}
+ .rs-options button{font-size:13px}
+}
+@media(max-width:365px){
+ .rs-source{max-width:120px}
+ .rs-cohort h3{font-size:16px}
+ .rs-meter,.rs-cohort small{font-size:10px}
+ .rs-field button{font-size:12px}
+ .rs-field legend{font-size:12px}
+ .rs-picks:has(.rs-field:nth-child(4)){gap:7px}
+}
+.rs-diagnose{border:1px solid var(--line);border-radius:12px;margin-top:15px;padding:11px 15px}
+.rs-diagnose summary{cursor:pointer;font-weight:640;font-size:14px;color:var(--teal)}
+.rs-diagnose ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+.rs-diagnose li+li{margin-top:5px}
+
+.pc-wrap{max-width:980px;margin:10px auto 40px}
+.pc-wrap h1[tabindex="-1"]:focus{outline:none}
+.pc-wrap h1{margin:14px 0 8px}
+.pc-wrap>.p-line{color:var(--muted);font-size:14px}
+.pc-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,38px);margin-top:24px;padding:clamp(14px,2.5vw,30px)}
+.pc-art{border-radius:15px;background:linear-gradient(135deg,#f2faf6,#e1f2ec);border:1px solid #d8eae2}
+.pc-art svg{display:block;width:100%;height:auto}
+.pc-ruler{display:flex;align-items:center;gap:8px;margin:8px 0 0}
+.pc-ruler button,.pc-stage summary{color:var(--teal);font-weight:650;font-size:14px;min-height:44px;padding:10px 0;cursor:pointer}
+.pc-range{appearance:auto;accent-color:var(--teal);cursor:ew-resize;min-width:60px;flex:1;height:36px;margin:0}
+.pc-stage p,.pc-view p{font-size:15px}
+.pc-view>p{border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.pc-view{scroll-margin-block:12px}
+.pc-view h2{font-size:19px;margin:0 0 12px}
+.pc-quiz h2{margin:6px 0 18px;font-size:clamp(20px,2vw,24px);line-height:1.25}
+.pc-quiz [data-pc-guess],.pc-index button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;font-weight:600;min-height:46px;width:100%;margin-top:8px;padding:9px 12px;text-align:left;font-size:15px}
+.pc-quiz [data-pc-guess] span{font-size:13px;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#ecf3f0}
+.pc-quiz [data-pc-guess]:enabled:hover,.pc-index button:not([aria-pressed="true"]):hover{background:#f7faf8;border-color:#78b7a7}
+.pc-quiz .pc-right:disabled{background:#e1f7ec;color:#07563d;border-color:#77b7a1}
+.pc-quiz .pc-wrong:disabled{background:#fff2e8;color:#8a3c15;border-color:#f3bf94}
+.pc-quiz :disabled span{background:white}
+.pc-answer p{font-size:15px;margin:10px 0}
+.pc-answer b,.pc-answer strong,.pc-view b{color:var(--ink)}
+.pc-index h2{grid-column:1/-1;font-size:18px;margin:12px 0 3px}
+.pc-index h2:first-child{margin:0}
+.pc-index{display:grid;grid-template-columns:1fr 1fr;align-self:start;gap:6px}
+.pc-index button{margin:0;justify-content:space-between;font-size:14px;gap:4px;padding:8px 10px;overflow-wrap:anywhere}
+.pc-index [aria-pressed="true"]{background:var(--teal);color:white}
+.pc-index button span{font-size:10px}
+.pc-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+@media(max-width:780px){
+ .pc-layout{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+ .pc-wrap{max-width:540px}
+ .pc-wrap>p{font-size:15px}
+ .pc-stage summary{min-height:34px;padding:6px 0}
+ .pc-quiz h2{margin-bottom:12px}
+ .pc-wrap h1{margin-top:7px}
+ .pc-index button{font-size:13px;padding:6px}
+ .pc-actions button{flex:auto}
+ .pc-art svg{max-height:210px}
+}
+
+.p-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#p-back{flex-wrap:wrap}
+#p-back .key-notice{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#p-backup .key-setting{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;margin-top:16px;padding-top:14px;min-height:44px;border-top:1px solid var(--line)}
+.key-setting input,.lab-pace input,.aa-toggle input{flex:none;accent-color:var(--teal);margin:0;width:24px;height:24px}
+.st-data tbody th{padding-block:6px}
+.st-data button[data-row]{min-width:26px;min-height:31px;position:relative}
+.st-data tr.marked button[data-row]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:730}
+.st-data tr.marked th{box-shadow:inset 3px 0 #705700}
+.st-options .chosen b{color:#115345;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.st-options .chosen{box-shadow:inset 4px 0 currentColor;font-weight:650}
+.st-options .chosen:after{content:"";width:9px;height:9px;flex:none;align-self:center;background:currentColor;border-radius:50%;margin-left:auto}
+.st-index .chosen{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.st-index [aria-current]:focus-visible{outline-offset:4px;outline:3px solid #245ec2}
+.st-pins button[aria-pressed=true],.st-tools button[aria-pressed=true]{box-shadow:inset 0 -3px #725c19}
+.st-marked sup{text-decoration:underline;text-decoration-thickness:2px}
+.st-reading h1:focus-visible{outline:3px solid #2672bc;outline-offset:4px}
+.st-options button{scroll-margin:12px}
+.ct-body details summary{min-height:32px;line-height:1.5}
+@media(max-width:355px){
+ .ct-body .ct-chart{padding-inline:4px}
+ .ct-body .ct-row{grid-template-columns:40px repeat(9,minmax(0,1fr))}
+}
+@media(forced-colors:active){
+ :is(button,select,input,summary):focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
+ .st-options .chosen,.st-index .chosen,[aria-pressed="true"],.st-data tr.marked th,.st-marked{border:2px solid Highlight}
+ .st-options .chosen:after{background:Highlight}
+ .st-options :is(.right,.wrong){color:CanvasText}
+ .p-head nav [aria-current],.p-filters [aria-pressed="true"]{text-decoration:underline;text-decoration-thickness:3px}
+}
+</style><div id="p-top"></div><div class="p-limit"><div id="p-back"></div><main id="p-area" tabindex="-1"></main></div></template><script>
+(()=>{"use strict";
+const grids=[],cases=[],passages=[],aminoGames=[],circuitGames=[],fluidGames=[],enzymeGames=[],endocrineGames=[],opticsGames=[],inheritanceGames=[];function startGrid(){}function stopGrid(){}function startCase(){}function stopCase(){}function startPassage(){}function stopPassage(){}
+// Experiments keep observations in memory. Only the concept question contributes to progress.
+const [labs,startLab,stopLab]=(()=>{
+const list=[
+ {id:'stroop',title:'Ink interference',tag:'Attention',time:'1 min',desc:'Name the ink color while the word competes for your attention.',
+ how:'Choose the ink color quickly and accurately. In this example, choose Blue. Use the buttons or number keys.',n:12,
+ q:['A class takes 580 ms to name the ink when the word matches and 695 ms when it conflicts. Which conclusion fits the data?',
+ 'Conflicting word meaning slowed color selection by 115 ms on average.',
+ 'The class took 115 ms longer to read matching words.',
+ 'The class made 115 more mistakes on conflicting trials.',
+ 'The results measure long-term retention of color names.',
+ 'Both conditions ask for ink color. The Stroop effect is the extra time it can take to ignore a familiar word. The times alone tell us nothing about accuracy.']},
+ {id:'signal',title:'Signal detection',tag:'Perception',time:'1 min',desc:'Look for a faint ring in a field of noise. How often do you call it?',
+ how:'Look for a ring among the dots. It will be fainter than in this example. Choose Yes or No, even if you’re unsure.',n:12,
+ q:['A screener gets a bonus for every target detected. False alarms carry no penalty. If sensitivity stays fixed, what would a more liberal decision criterion predict?',
+ 'More hits and more false alarms.','More hits and fewer false alarms.','More misses and fewer false alarms.','No change in either rate.',
+ 'A more liberal criterion means saying yes on weaker evidence. That can catch extra signals and also classify more noise as signal.']},
+ {id:'change',title:'Spot the change',tag:'Attention',time:'1 min',desc:'Hold a scene in mind through a brief interruption. Find the shape that changed.',
+ how:'Study the shapes for three seconds. After the gap, tap the tile that changed or press its number.',n:4,
+ q:['Observers track passes in a video. Many miss a person in costume who walks across the court in plain view. Which term best describes missing this new event?',
+ 'Inattentional blindness','Change blindness across two scenes','Sensory adaptation','Proactive interference',
+ 'Attention was on the passes, so an unexpected object went unnoticed. In this lab you had to compare the current scene with a previous one. Missing that difference illustrates change blindness.']},
+ {id:'lure',title:'Word lineup',tag:'Memory',time:'1 min',desc:'Study a short list, then pick out the words you actually saw.',
+ how:'Read ten words, one at a time. Then judge each test word. Choose Seen only if that exact word appeared in the list.',n:8,
+ q:['Witnesses first see a car stop at a light. Later an interviewer mentions a stop sign. A witness remembers seeing the sign in the original scene. Which error best fits?',
+ 'Source monitoring error','Retrograde amnesia','Habituation','State-dependent retrieval',
+ 'The witness remembers a detail from the interview and assigns it to the original event. This is one way later information can alter a memory.']},
+ {id:'span',title:'Working memory',tag:'Memory',time:'1 min',desc:'Keep a string of digits in mind, then reverse it.',
+ how:'Watch the cue before each sequence. For Forward, enter the digits in order. For Backward, reverse them as shown here.',n:6,
+ q:['Participants repeat digits backward while switching between two rules. In the working memory model, which component coordinates these demands?',
+ 'Central executive','Phonological store','Visuospatial sketchpad','Iconic memory',
+ 'The central executive directs attention and coordinates mental operations. The phonological store briefly holds verbal information, including digit names.']},
+ {id:'flanker',title:'Arrow crowd',tag:'Attention',time:'1 min',desc:'Follow the middle arrow while its neighbors try to pull you off course.',
+ how:'Follow the middle arrow. In this example, choose Right. Answer quickly and accurately with the buttons or arrow keys.',n:12,
+ q:['The same volunteers complete both conditions. The researcher varies the direction of the surrounding arrows and records errors. Which variable is manipulated?',
+ 'Agreement between the middle and surrounding arrows','The number of errors','Each volunteer’s response time','The number of volunteers completing the task',
+ 'The researcher controls the relation between the target and its neighbors. Error count is the measured outcome. Each volunteer serves as their own comparison.']},
+ {id:'conditioning',title:'Cue learning',tag:'Learning',time:'1 min',desc:'Predict when a puff of air follows a light. Watch what happens when the pattern changes.',
+ how:'A puff of air makes the rabbit blink. Predict whether a puff will follow each light. Watch for blinks before the puff.',n:9,
+ q:['After repeated light-only trials, the rabbit barely blinks at the light. The next day the light alone briefly triggers blinking again. What happened?',
+ 'Spontaneous recovery','Stimulus generalization','Negative reinforcement','Acquisition',
+ 'A conditioned response can return after time has passed since extinction. Generalization would involve a different but similar cue.']},
+ {id:'weber',title:'Just noticeable',tag:'Perception',time:'1 min',desc:'Compare pairs of lines. Can you spot the same difference at two scales?',
+ how:'Two lines flash briefly. Choose the longer line with a button or arrow key. In this example, choose Left.',n:12,
+ q:['A person just detects a 4 g change in a 100 g weight. If Weber’s law holds here, what change should be just detectable at 250 g?',
+ '10 g','4 g','6 g','25 g',
+ 'The detectable fraction is 4 ÷ 100, or 4%. Four percent of 250 g is 10 g. This approximation works over a limited range.']}
+]
+const alternate={
+ stroop:['A researcher presents all matching words first and all conflicting words last. Which change best reduces the risk that fatigue explains a difference?','Randomly mix matching and conflicting trials.','Use a larger font only for conflicting words.','Ask volunteers how hard they tried at the end.','Recruit more volunteers with the same fixed order.','With the original order, the conflicting trials always occur later. Mixing the two kinds of trials helps distribute fatigue and practice effects across conditions.'],
+ signal:['A radar operator reports 18 of 20 planes and calls a plane on 6 of 30 empty sweeps. What are the hit and false alarm rates?','90% hits and 20% false alarms','36% hits and 12% false alarms','75% hits and 25% false alarms','90% hits and 80% false alarms','Use the number of signal trials for hits (18/20) and noise trials for false alarms (6/30). Dividing by all 50 sweeps gives proportions of the whole session.'],
+ change:['A researcher wants to test whether a brief visual interruption makes changes harder to detect. Which comparison isolates the interruption?','Randomly present matched scenes with or without a blank gap.','Show complex scenes with gaps and simple scenes without them.','Compare one person’s first trial with their last trial.','Show every scene with a gap and record reaction time.','Keep the scene complexity and change size comparable. Varying those features along with the gap would introduce competing explanations.'],
+ lure:['After studying a word list, one group writes every word it remembers. A second group picks studied words from a larger list. Which tasks do the groups perform, respectively?','Free recall and recognition','Cued recall and free recall','Recognition and cued recall','Priming and relearning','The first group generates the words without item-specific prompts. The second judges which of the words in front of them appeared before.'],
+ span:['A volunteer turns 1 9 6 9 2 0 0 1 into two familiar years, 1969 and 2001. Which strategy is this?','Chunking','Method of loci','Serial position effect','State-dependent retrieval','Chunking combines smaller elements into meaningful units. A memory palace links information to imagined locations.'],
+ flanker:['A study reports 8% errors on conflicting trials and 3% on matching trials. Which finding would most directly raise a speed–accuracy tradeoff as an alternative explanation?','Responses were much faster on conflicting trials.','Responses were slower on conflicting trials.','The study included right-handed volunteers.','The study varied target direction equally often.','Faster answers can come at the cost of more errors. Comparing both speed and accuracy helps distinguish that possibility from a general performance cost.'],
+ conditioning:['After learning to blink at a yellow light, a rabbit also blinks at a similar orange light it has never seen. Which process is illustrated?','Stimulus generalization','Stimulus discrimination','Spontaneous recovery','Extinction','The learned response spreads to a similar stimulus. Discrimination would mean responding differently to the two lights.'],
+ weber:['A participant detects a faint tone on half of trials in a quiet room. What does this level estimate in a standard introductory threshold task?','Absolute threshold','Difference threshold','Sensory adaptation','Response criterion','An absolute threshold concerns detecting a stimulus at all. A difference threshold concerns detecting a change between two stimuli.']
+}
+const sampleContext={
+ stroop:'A volunteer names the ink color. The printed word either matches that color or names a different one.',
+ signal:'On six trials a faint ring appears in a noisy display. Six other trials show noise alone. A volunteer reports whether a ring was present.',
+ change:'A volunteer compares two boards of nine shapes, separated by a brief blank screen. One shape changes on each trial.',
+ lure:'After studying ten words, a volunteer decides which test words appeared on the list.',
+ span:'A volunteer recalls three strings of digits in order and three in reverse order.',
+ flanker:'A volunteer reports the direction of a middle arrow. Its neighbors either point the same way or the other way.',
+ conditioning:'A volunteer predicts whether a simulated rabbit will feel a puff of air after a light. A check mark records when an event occurred.',
+ weber:'A volunteer chooses the longer line in each pair. Half of the trials use a short reference line and half use a long one.'
+}
+const previousQuestion=Object.create(null)
+const settings=new Map()
+const seq=n=>Array.from({length:n},(_,i)=>i), rand=n=>Math.floor(Math.random()*n), colors=['Red','Blue','Green']
+const words=[
+ ['ocean','wave shore tide salt coral surf sand reef beach shell','kettle cloud ribbon'],
+ ['music','piano rhythm melody concert chord singer drums tune guitar note','bridge sofa onion'],
+ ['winter','snow scarf frost ice coat mitten sled frozen ski shiver','paper lamp bicycle'],
+ ['fruit','apple grape peach plum berry mango pear banana cherry melon','ladder piano carpet'],
+ ['book','page chapter cover library novel author spine print read shelf','candle marble lemon'],
+ ['kitchen','stove oven sink fork pan spoon plate pot fridge knife','river feather pencil']
+]
+const arrows=(target,side)=>{
+ const directions=[side,side,target,side,side]
+ return '<span class="lab-arrows" role="img" aria-label="'+directions.map(x=>x?'right':'left').join(', ')+'">'+directions.map(x=>x?'→':'←').join('')+'</span>'
+}
+const ink=(word,color,palette=colors)=>'<span class="lab-ink lab-c'+(palette.length===2&&!color?3:color)+'">'+palette[word].toUpperCase()+'</span>'
+function dots(has,demo=false){
+ let ring=has?'<circle cx="'+(demo?110:rand(110)+55)+'" cy="'+(demo?72:rand(60)+42)+'" r="22" fill="none" stroke="#d5ffec" stroke-width="2.3" opacity="'+(demo?1:.26)+'"/>':''
+ return '<svg aria-label="Dot field" class="lab-noise" viewBox="0 0 220 144" role="img">'+seq(540).map(()=>'<circle cx="'+rand(220)+'" cy="'+rand(144)+'" r="'+(1+Math.random()*1.35)+'" fill="#c2ece0" opacity="'+(.12+Math.random()*.63)+'"/>').join('')+ring+'</svg>'
+}
+function bars(target,long){
+ return '<div class="lab-bars">'+[0,1].map(i=>'<span style="height:'+((long?132:44)+(i===target?8:0))+'px;transform:translateY('+(rand(32)-16)+'px)"></span>').join('')+'</div>'
+}
+const shapes=['circle','triangle','square','diamond']
+const tile=i=>'<i aria-hidden="true" class="lab-shape lab-shape'+i+'"></i>'
+function rabbit(stage=1,blink=false){
+ return '<svg class="lab-bunny" aria-hidden="true" viewBox="0 0 260 140"><path d="M30 108H94M63 108V65" stroke="#526b69" stroke-width="6" stroke-linecap="round"/><circle cx="63" cy="49" r="21" stroke="#526b69" stroke-width="5" fill="'+(stage?'#ffce58':'#e3eeed')+'"/>'+(stage?'<path d="M28 48H16M40 22l-7-10M86 22l7-10M98 48h12" fill="none" stroke="#cf8a17" stroke-width="4" stroke-linecap="round"/>':'')+'<g fill="white" stroke="#214949" stroke-width="3"><path d="M155 111c-25-12-16-42 11-54-15-49 4-74 24-7 17-67 44-54 20 9 45 29 16 85-55 52Z"/><path d="M149 98q10 10 17 0" fill="none"/></g><ellipse cx="146" cy="91" rx="6" ry="4" fill="#df7569"/>'+(blink?'<path d="M164 81q9 4 18-1" stroke="#214949" stroke-width="4" fill="none"/>':'<circle cx="173" cy="80" r="5" fill="#214949"/>')+(stage===2?'<path d="M94 68l36 6M101 81h27M98 95l34-6" stroke="#4585bf" stroke-width="4" stroke-linecap="round"/>':'')+'</svg>'
+}
+function preview(id){
+ switch(id){
+ case 'stroop': return ink(0,1,settings.get(id)?['Orange','Blue']:colors)
+ case 'signal': return dots(true,true)
+ case 'change': return '<div class="lab-example">'+tile(2)+tile(0)+tile(1)+'<b>→</b>'+tile(2)+tile(3)+tile(1)+'</div>'
+ case 'lure': return '<span class="lab-word">garden</span>'
+ case 'span': return '<div class="lab-example">7 4 2 <b>→</b> 2 4 7</div>'
+ case 'flanker': return arrows(1,0)
+ case 'conditioning': return rabbit()
+ // The fixed preview can scale independently of the pixel measurements in trials.
+ case 'weber': return '<div class="lab-bars" role="img" aria-label="The left line is slightly longer than the right"><span></span><span></span></div>'
+ }
+}
+let active
+function stop(){
+ if(!active)return
+ active.cancel.abort()
+ clearTimeout(active.timer)
+ cancelAnimationFrame(active.ra)
+ active=null
+}
+function start(id){
+ stop()
+ const lab=list.find(l=>l.id===id)
+ if(!lab)return
+ let simulated=false,bonus=false,lesson='',question,manual=false,reveal=null,palette=colors
+ const s=active={cancel:new AbortController()}, signal=s.cancel.signal
+ area.innerHTML='<section class="lab-shell panel" aria-label="'+lab.title+'"></section>'
+ const root=area.querySelector('.lab-shell'), $=q=>root.querySelector(q)
+ let step=0,deck=[],data=[],onPick,waiting=false,restartTrial=null,keys=[],selected=null,shownAt=0
+ function later(ms,fn){
+   clearTimeout(s.timer)
+   s.timer=setTimeout(()=>{if(s===active)fn()},ms)
+ }
+ function top(label,k=step){
+   return '<div class="lab-top"><b>'+lab.title+'</b><span>'+label+'</span></div><div class="lab-track"><i style="width:'+100*k/lab.n+'%"></i></div>'
+ }
+ function frame(html,reset=false,focusReveal=false){
+   if(!html.includes('data-lab="pick"'))keys=[]
+   root.innerHTML=html
+   if(!reset){
+     const heading=$('h3')
+     if(heading){
+       const text=$('.lab-word,.lab-arrows,.lab-note:not(:empty)')
+       if(text){text.id='trial-detail';heading.setAttribute('aria-describedby',text.id)}
+       heading.tabIndex=-1
+       if(!focusReveal)heading.focus({preventScroll:true})
+     }
+   }
+   if(reset){
+     let heading=$('h2,h3')
+     if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+     if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:'instant'})
+   }
+ }
+ function button(a,text,cl='secondary',num='',extra=''){
+   return '<button class="'+cl+'" type="button" data-lab="'+a+'" data-i="'+num+'" '+extra+'>'+text+'</button>'
+ }
+ function choices(labels,hotkeys=labels.map((_,i)=>String(i+1)),off=false){
+   if(!off)keys=hotkeys
+   return '<div class="lab-picks">'+labels.map((v,i)=>button('pick','<span>'+v+'</span><kbd>'+hotkeys[i].replace('ArrowLeft','←').replace('ArrowRight','→')+'</kbd>','lab-option',i,off?'disabled':'')).join('')+'</div>'
+ }
+ function intro(){
+   const pacing=id==='stroop'?'<label class="lab-pace lab-palette"><input type="checkbox"> Use blue and orange only</label>':['signal','weber','change','span','lure'].includes(id)?'<label class="lab-pace"><input type="checkbox"> '+(['signal','weber'].includes(id)?'Keep the image until I answer':'Let me advance at my own pace')+'</label>':''
+   frame('<div class="lab-inner lab-intro">'+
+     '<div class="lab-intro-example"><span class="eyebrow">'+lab.tag+' · '+lab.n+' trials · '+lab.time+'</span><h2>'+lab.title+'</h2><div class="lab-window">'+preview(id)+'</div></div>'+
+     '<div class="lab-intro-guide"><p>'+lab.how+'</p>'+pacing+'<div class="lab-foot">'+button('begin','Start experiment →','primary')+button('sample','Use a sample run')+'</div></div>'+
+     '<small>A sample run skips the trials and uses simulated results. Only the first practice question counts.</small></div>',true)
+   const input=$('.lab-pace input')
+   if(input){
+     input.checked=settings.get(id)===true
+     input.onchange=()=>{
+       settings.set(id,input.checked)
+       if(id==='stroop')$('.lab-intro .lab-window').innerHTML=preview(id)
+     }
+   }
+ }
+ function scene(label,visual,controls='',sub='',focusReveal=false){
+   frame(top('Trial '+(step+1)+' of '+lab.n)+'<div class="lab-inner"><h3>'+label+'</h3><div class="lab-window">'+visual+'</div>'+controls+'<div class="lab-note" role="status">'+sub+'</div></div>',false,focusReveal)
+ }
+ function pace(ms,fn,label){
+   if(!manual){later(ms,fn);return}
+   reveal=fn
+   $('.lab-inner').insertAdjacentHTML('beforeend',button('reveal',label,'primary'))
+   const next=$('[data-lab="reveal"]')
+   const detail=document.createElement('span')
+   detail.id='lab-reveal-detail';detail.hidden=true
+   const tiles=[...root.querySelectorAll('.lab-tile')].map(el=>el.getAttribute('aria-label')).join('. ')
+   detail.textContent=[$('h3').textContent,$('.lab-word')?.textContent||tiles,$('.lab-note')?.textContent].filter(Boolean).join('. ')
+   next.before(detail)
+   next.setAttribute('aria-describedby',detail.id)
+   next.focus({preventScroll:true})
+   if(next.getBoundingClientRect().bottom>innerHeight||next.getBoundingClientRect().top<0)next.scrollIntoView({block:'nearest'})
+ }
+ function prepare(sample=false){
+   manual=id!=='stroop'&&!!$('.lab-pace input')?.checked
+   if($('.lab-palette input')?.checked)palette=['Orange','Blue']
+   switch(id){
+    case 'stroop': case 'flanker': {
+      const n=id==='stroop'?palette.length:2
+      deck=shuffle(seq(lab.n).map(i=>({target:i%n,conflict:i>=lab.n/2,side:i<lab.n/2?i%n:(i+1+Math.floor(i/n)%(n-1))%n})))
+      break
+    }
+    case 'signal': deck=shuffle(seq(lab.n).map(i=>({target:i%2})));break
+    case 'change': deck=shuffle(seq(9)).slice(0,lab.n).map(target=>({target,board:shuffle([0,0,1,1,2,2,3,3,rand(4)])}));break
+    case 'lure': {
+      let [lure,learn,foil]=shuffle(words)[0], shown=shuffle(learn.split(' '))
+      deck=shuffle([...shuffle(shown).slice(0,4).map(word=>({word,target:0})),{word:lure,target:1,lure:true},...foil.split(' ').map(word=>({word,target:1}))])
+      deck.shown=shown;break
+    }
+    case 'span': deck=[3,4,5].flatMap(n=>shuffle([false,true]).map(reverse=>({reverse,digits:shuffle(seq(10)).slice(0,n)})));break
+    case 'conditioning': deck=seq(lab.n).map(i=>({target:i<5?0:1,blink:i>=3&&i<=6}));break
+    case 'weber': deck=shuffle(seq(lab.n).map(i=>({target:i%2,long:i>=lab.n/2})));break
+   }
+   if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:'instant'})
+   if(sample){
+     simulated=true
+     data=deck.map((t,i)=>({...t,ok:id==='lure'?!t.lure:id==='conditioning'?i!==0&&i!==5:i%4!==1,ms:452+(t.conflict?84:0)+i*7}))
+     report()
+   }else if(id==='lure')study();else trial()
+ }
+ function study(){
+   let i=0
+   restartTrial=study
+   function show(){
+     if(i===deck.shown.length){trial();return}
+     frame(top('Study · '+(i+1)+' of 10')+'<div class="lab-inner"><h3>Remember each word</h3><div class="lab-window"><div class="lab-word">'+deck.shown[i++]+'</div></div></div>',false,manual)
+     pace(1100,show,i===10?'Test my memory':'Next word →')
+   }
+   show()
+ }
+ function advance(){
+   step++
+   if(step===lab.n)report();else trial()
+ }
+ function trial(){
+   restartTrial=null
+   waiting=false
+   const t=deck[step],arrowsKeys=['ArrowLeft','ArrowRight']
+   function collect(n,after){
+     if(!waiting)return
+     waiting=false;keys=[];restartTrial=null
+     let ok=n===t.target
+     data.push({...t,answer:n,ok,ms:Math.round(performance.now()-shownAt)})
+     if(after)after(ok);else advance()
+   }
+   function flash(label,visual,options,shortcuts,exposure){
+     restartTrial=trial
+     scene(label,'<div class="lab-fix">+</div>',choices(options,shortcuts,true),'Get ready')
+     later(420,()=>{
+       const go=()=>{
+         scene(label,exposure?'<div class="lab-fix">?</div>':visual,choices(options,shortcuts),exposure||manual?'Answer now':'Choose quickly and accurately')
+         if(manual){
+           const picks=$('.lab-picks'),bottom=picks.getBoundingClientRect().bottom
+           if(bottom>innerHeight&&bottom-$('h3').getBoundingClientRect().top<innerHeight-10)picks.scrollIntoView({block:'nearest'})
+         }
+         s.ra=requestAnimationFrame(()=>{
+           if(active!==s)return
+           shownAt=performance.now()
+           waiting=true;onPick=n=>collect(n)
+         })
+       }
+       if(manual)exposure=0
+       if(exposure){
+         scene(label,visual,choices(options,shortcuts,true),'Watch, then answer when the image disappears.')
+         later(exposure,go)
+       }else go()
+     })
+   }
+   if(id==='stroop')flash('What color is the ink?',ink(t.side,t.target,palette),palette)
+   if(id==='flanker')flash('Which way does the middle arrow point?',arrows(t.target,t.side),['Left','Right'],arrowsKeys)
+   if(id==='signal')flash('Did you see a ring?',dots(t.target===0),['Yes','No'],undefined,480)
+   if(id==='weber')flash('Which line was longer?',bars(t.target,t.long),['Left','Right'],arrowsKeys,780)
+   if(id==='lure'){
+     waiting=true;onPick=n=>collect(n)
+     scene('Did you see this exact word?','<span class="lab-word">'+t.word+'</span>',choices(['Seen','New']))
+   }
+   if(id==='change'){
+     function board(live=false,result=false){
+       return '<div class="lab-board">'+t.board.map((x,i)=>{
+         let v=live&&i===t.target?(x+1)%4:x
+         return button('pick','<small>'+(i+1)+'</small>'+tile(v),'lab-tile'+(result&&i===t.target?' lab-hit':result&&i===data.at(-1).answer?' lab-miss':''),i,(!live||result?'disabled ':'')+'aria-label="Tile '+(i+1)+', '+shapes[v]+'"')
+       }).join('')+'</div>'
+     }
+     restartTrial=trial
+     scene('Study the shapes',board(),'','One will change after the gap.',manual)
+     pace(3000,()=>{
+       scene('Hold that image','<div class="lab-board"></div>')
+       later(450,()=>{
+         waiting=true
+         scene('Which tile changed?',board(true))
+         keys=seq(9).map(i=>String(i+1))
+         onPick=n=>collect(n,ok=>{
+           const old=t.board[t.target]
+           scene(ok?'You spotted it.':'Look at tile '+(t.target+1)+'.',board(true,true),button('next',step+1===lab.n?'View results':'Next board →','primary'),'Tile '+(t.target+1)+' changed from '+shapes[old]+' to '+shapes[(old+1)%4]+'.')
+         })
+       })
+     },'Show next board →')
+   }
+   if(id==='span'){
+     const direction=t.reverse?'Backward':'Forward'
+     let pos=0
+     function digit(){
+       if(pos===t.digits.length){
+         restartTrial=null;selected=''
+         spanKeys()
+         return
+       }
+       scene(direction,'<span class="lab-word">'+t.digits[pos++]+'</span>','',pos+' of '+t.digits.length,manual)
+       pace(850,digit,pos===t.digits.length?'Enter digits':'Next digit →')
+     }
+     restartTrial=trial
+     if(manual)digit()
+     else{
+       scene(direction,'<div class="lab-fix">+</div>','',t.digits.length+' digits')
+       later(1250,digit)
+     }
+   }
+   if(id==='conditioning'){
+     waiting=true
+     scene('Will the puff follow the light?',rabbit(1,t.blink),choices(['Puff','No puff']),t.blink?'The rabbit blinks as the light comes on.':'The rabbit’s eye stays open when the light comes on.')
+     onPick=n=>collect(n,ok=>scene(t.target===0?'Puff of air':'No puff this time',rabbit(t.target===0?2:1,t.target===0),button('next',step+1===lab.n?'View results':'Next trial →','primary'),(ok?'You predicted it. ':'Your prediction was off. ')+(t.target===0?'The puff triggers a reflex blink.':'The light appeared alone.')))
+   }
+ }
+ function spanKeys(){
+   const t=deck[step]
+   scene('Enter the digits '+(t.reverse?'backward':'forward'),'<div class="lab-digits" role="status"></div>','<div class="lab-pad">'+[1,2,3,4,5,6,7,8,9,0].map(i=>button('digit',i,'lab-option',i)).join('')+'</div><div class="lab-foot">'+button('erase','Delete')+button('submit','Check order','primary')+'</div>')
+   $('.lab-window').classList.add('lab-compact')
+   fillDigits()
+ }
+ function fillDigits(){
+   const n=deck[step].digits.length
+   $('.lab-digits').textContent=selected.padEnd(n,'·').split('').join(' ')
+   $('[data-lab="submit"]').disabled=selected.length!==n
+   $('[data-lab="erase"]').disabled=!selected.length
+   root.querySelectorAll('[data-lab="digit"]').forEach(el=>el.disabled=selected.length===n)
+ }
+ function submit(){
+   const t=deck[step]
+   const target=(t.reverse?t.digits.slice().reverse():t.digits).join(''),ok=target===selected
+   data.push({...t,target,answer:selected,ok})
+   scene(ok?'Correct order':'Check the order','<div><div>Expected <b>'+target+'</b></div><div>You entered <b>'+selected+'</b></div></div>',button('next',step+1===lab.n?'View results':'Next sequence →','primary'),'Shown '+t.digits.join(' ')+' · '+(t.reverse?'Backward':'Forward'))
+   selected=null
+ }
+ function teach(text){lesson=text;return ''}
+ function results(){
+   const right=arr=>arr.filter(t=>t.ok),score=arr=>right(arr).length+'/'+arr.length
+   const stats=(...pairs)=>'<div class="lab-stats">'+pairs.map(([name,value])=>'<div><b>'+value+'</b><small>'+name+'</small></div>').join('')+'</div>'
+   const row=(label,n,d)=>'<div class="lab-row"><span>'+label+'</span><div><i style="width:'+n/d*100+'%"></i></div><b>'+n+'/'+d+'</b></div>'
+   const split=field=>[data.filter(t=>!t[field]),data.filter(t=>t[field])]
+   const compare=(field,a,b)=>split(field).map((arr,i)=>row(i?b:a,right(arr).length,arr.length)).join('')
+   if(['stroop','flanker'].includes(id)){
+     const times=split('conflict').map(arr=>right(arr).filter(t=>t.ms>=100).map(t=>t.ms)).map(ms=>ms.length?Math.round(ms.reduce((a,b)=>a+b,0)/ms.length):null)
+     const delta=times[1]-times[0]
+     const meaning=times.includes(null)?'Each condition needs at least one valid, correct response to compare times.':delta===0?'Average times matched.':'Responses were '+Math.abs(delta)+' ms '+(delta>0?'slower':'faster')+' on conflicting trials.'
+     return stats(['Matching',times[0]===null?'N/A':times[0]+' ms'],['Conflicting',times[1]===null?'N/A':times[1]+' ms'])+compare('conflict','Matching','Conflicting')+'<p>'+meaning+' Times are approximate. Averages include correct responses of at least 100 ms.</p>'+(data.some(t=>t.ms<100)?'<small>We excluded unusually fast responses from the time averages. The bars still show all answers.</small>':'')+teach('<p>'+(id==='stroop'?'Reading a word can compete with naming its ink. That conflict can slow color selection, a pattern called the Stroop effect.':'Neighbors pointing the wrong way can compete with your response to the middle arrow. That interference is the flanker effect.')+' A short run can go either way.</p>')
+   }
+   if(id==='signal'){
+     const [yes,no]=split('target'), hits=right(yes).length,cr=right(no).length
+     return '<table class="lab-matrix"><thead><tr><th>Report</th><th>Ring present</th><th>Ring absent</th></tr></thead><tbody><tr><th>Yes</th><td><b>'+hits+'</b>Hits</td><td><b>'+(no.length-cr)+'</b>False alarms</td></tr><tr><th>No</th><td><b>'+(yes.length-hits)+'</b>Misses</td><td><b>'+cr+'</b>Correct rejections</td></tr></tbody></table><p>A ring was reported on '+hits+' of '+yes.length+' signal trials and '+(no.length-cr)+' of '+no.length+' noise trials.</p>'+teach('<p>Sensitivity describes how well you can tell the two apart. Your criterion sets how much evidence you need to answer yes.</p>')
+   }
+   if(id==='lure'){
+     const lure=data.find(t=>t.lure)
+     return stats(['Words recognized',score(split('target')[0])],['New words rejected',score(split('target')[1])])+'<p>'+(simulated?'The volunteer':'You')+' marked <b>“'+lure.word+'”</b> as '+(lure.ok?'new. That’s a correct rejection.':'seen. That’s a false alarm.')+' The word was absent from the list.</p>'+teach('<p>A related word can feel familiar. A guess can also produce a false alarm. One response can’t tell us why someone chose “seen.”</p>')+'<div class="lab-list"><b>Study list</b> '+deck.shown.join(' · ')+'</div>'
+   }
+   if(id==='span')return compare('reverse','Forward','Backward')+teach('<p>Forward recall asks you to keep the digits in order. Backward recall adds a mental operation. Working memory lets you hold information and manipulate it.</p><p>These six trials illustrate the distinction. They can’t establish a memory limit.</p>')
+   if(id==='change')return stats(['Changes found',score(data)],['Changes missed',data.length-right(data).length])+teach('<p>The gap hid the instant when the shape changed. Finding it required comparing two scenes from memory. Overlooking a difference like this is called change blindness.</p>')
+   if(id==='weber')return compare('long','Short lines','Long lines')+'<p>Each longer line had 8 extra units. That’s about 18% of the short baseline (44) and 6% of the long one (132).</p>'+teach('<p>Weber’s law predicts a difference is easier to detect when it’s a larger fraction of the baseline. This brief comparison doesn’t measure your threshold.</p>')
+   if(id==='conditioning')return stats(['Puffs predicted',score(split('target')[0])],['Omissions predicted',score(split('target')[1])])+'<div class="lab-log"><small>Trial</small>'+data.map((_,i)=>'<span>'+(i+1)+'</span>').join('')+'<small>Puff</small>'+data.map(t=>'<span>'+(t.target?'·':'✓')+'</span>').join('')+'<small>Early blink</small>'+data.map(t=>'<span>'+(t.blink?'✓':'·')+'</span>').join('')+'</div>'+teach('<p>The puff is the unconditioned stimulus. It elicits a reflex blink. After pairings, the light becomes a conditioned stimulus and the simulated rabbit blinks before the puff.</p><p>From trial 6 onward, the light appears alone. The early blink fades through extinction. The predictions never controlled the puff.</p>')
+ }
+ function questionBlock(){
+   const options=shuffle(seq(4))
+   return '<div class="lab-q"><span class="eyebrow">'+(bonus?'Extra practice · unscored':'MCAT practice · A–D')+'</span><h3>'+question[0]+'</h3>'+options.map((n,i)=>button('quiz','<b>'+String.fromCharCode(i+65)+'</b><span>'+question[n+1]+'</span>','lab-option',n)).join('')+'<div class="lab-feedback" role="status" tabindex="-1"></div></div>'
+ }
+ function report(){
+   restartTrial=null
+   previousQuestion[id]=id in previousQuestion?1-previousQuestion[id]:rand(2)
+   question=previousQuestion[id]?alternate[id]:lab.q
+   frame(top('Results',lab.n)+'<div class="lab-inner lab-result"><h2>'+(simulated?'Simulated run':'Your run')+'</h2>'+(simulated?'<p>'+sampleContext[id]+'</p>':'')+results()+questionBlock()+'</div>',true)
+ }
+ function extra(){
+   bonus=true;question=question===lab.q?alternate[id]:lab.q
+   $('.lab-q').outerHTML=questionBlock()
+   const h=$('.lab-q h3');h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start'})
+ }
+ function grade(n){
+   const answers=root.querySelectorAll('[data-lab="quiz"]')
+   answers.forEach(el=>{
+     el.disabled=true
+     const i=+el.dataset.i
+     if(i===0||i===n){
+       el.classList.add(i?'lab-miss':'lab-hit')
+       el.lastElementChild.insertAdjacentHTML('beforeend','<small>'+(i?'Your answer':n?'Correct answer':'Correct')+'</small>')
+     }
+   })
+   const fb=$('.lab-feedback')
+   fb.innerHTML='<p><b>'+(n?'Review the distinction.':'That’s right.')+'</b> '+question[5]+'</p><div data-study-complete class="lab-lessons"><span class="eyebrow">What the experiment shows</span>'+lesson+'</div><div class="lab-foot">'+(!bonus?button('extra','Try another question','primary'):'')+button('back','All experiments',bonus?'primary':'secondary')+button('again','Run again')+'</div>'
+   if(!bonus)finish('lab/'+id,n===0?1:0,1)
+   if(fb.isConnected){
+      fb.focus({preventScroll:true})
+      if(fb.getBoundingClientRect().bottom>window.innerHeight)fb.scrollIntoView({block:'start'})
+   }
+ }
+ root.addEventListener('click',e=>{
+   const btn=e.target.closest('button[data-lab]')
+   if(!btn||btn.disabled||!root.contains(btn)||e.detail>1&&['pick','next','reveal','quiz','begin','sample','again','extra'].includes(btn.dataset.lab))return
+   const n=+btn.dataset.i
+   switch(btn.dataset.lab){
+    case 'back':stop();home();break
+    case 'again':start(id);break
+    case 'begin':prepare();break
+    case 'sample':prepare(true);break
+    case 'extra':extra();break
+    case 'reveal':{const fn=reveal;reveal=null;fn();break}
+    case 'pick':if(waiting)onPick(n);break
+    case 'next':advance();break
+    case 'digit':selected+=n;fillDigits();break
+    case 'erase':selected=selected.slice(0,-1);fillDigits();break
+    case 'submit':submit();break
+    case 'quiz':grade(n);break
+    case 'resume':restartTrial();break
+   }
+ },{signal})
+ document.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented||e.isComposing)return
+   const k=e.key
+   let buttonEl
+   if(selected!==null){
+     if(/^\d$/.test(k))buttonEl=$('[data-lab="digit"][data-i="'+k+'"]')
+     if(k==='Backspace')buttonEl=$('[data-lab="erase"]')
+     if(k==='Enter'&&!e.composedPath()[0]?.matches?.('button:enabled'))buttonEl=$('[data-lab="submit"]')
+   }else if(/^[a-d]$/i.test(k))buttonEl=root.querySelectorAll('[data-lab="quiz"]:enabled')['abcd'.indexOf(k.toLowerCase())]
+   else if(keys.includes(k))buttonEl=$('[data-lab="pick"][data-i="'+keys.indexOf(k)+'"]')
+   if(buttonEl){e.preventDefault();if(!e.repeat)buttonEl.click()}
+ },{signal})
+ function pause(){
+   if(restartTrial&&!manual&&!$('[data-lab="resume"]')){
+     clearTimeout(s.timer)
+     cancelAnimationFrame(s.ra)
+     waiting=false
+     frame(top('Paused')+'<div class="lab-inner"><h3>Ready to continue?</h3>'+button('resume',id==='lure'?'Repeat study list':'Repeat this trial','primary')+'</div>')
+   }
+ }
+ window.addEventListener('blur',pause,{signal})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},{signal})
+ intro()
+}
+return [list,start,stop]
+})()
+
+;
+// Simulated labeled recordings illustrate a decision criterion. Each record stays fixed across all rounds.
+// Concept reference: https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/sdt/sdt.html
+const thresholdLab=(()=>{
+ const item={id:'criterion',title:'The call detector',desc:'Set a cutoff for a bird monitor. Can you catch every call without flooding the field team with false alarms?',time:'3 min',tag:'Perception'}
+ const calls=[3,4,5,5,6,7,8,9],noise=[1,2,2,3,4,4,5,7]
+ const levels=[
+ {title:'Catch every call',aim:'Record all eight bird calls. Among cutoffs that do that, find the one with the fewest false alarms.',
+ help:'Look at the bird with the lowest score. Set the cutoff as high as you can without missing that bird.',
+ cost:r=>9*r.misses+r.falseAlarms,
+ q:'An observer moves the cutoff from 6 to your setting. What changed?',
+ options:['The observer accepts weaker evidence, increasing hits and false alarms.','The sensor separates bird calls from noise more precisely.','False alarms fall as hits increase.','The recordings contain more birds than before.'],
+ why:'The same recordings are scored twice. Moving from 6 to 3 increases hits from 4 to 8 and false alarms from 1 to 5. This is a more liberal decision criterion.'},
+ {title:'Avoid false alarms',aim:'The team can only visit sites with confirmed calls. Find the cutoff that catches the most birds with zero false alarms.',
+ help:'Find the highest noise score. An alert includes the cutoff itself, so move one step above that score.',
+ cost:r=>r.misses+9*r.falseAlarms,
+ q:'Which observation would support improved sensitivity, given comparable samples?',
+ options:['A new sensor produces more hits at the same false alarm rate.','The same sensor produces fewer hits and fewer false alarms after a cutoff increase.','The observer decides to report a call on every recording.','The team assigns a larger penalty to false alarms.'],
+ why:'A higher hit rate at the same false alarm rate supports better discrimination. A stricter reporting rule can reduce both rates even if the signal and noise distributions stay the same.'},
+ {title:'Make the fewest mistakes',aim:'A missed call and a false alarm now cost one point each. Minimize their sum across all 16 recordings.',
+ help:'Try 4, 5 and 6. Compare misses plus false alarms at each cutoff.',
+ cost:r=>r.misses+r.falseAlarms,
+ q:'Using your cutoff, what are the hit rate and false alarm rate, respectively?',
+ options:['75% and 25%','37.5% and 12.5%','75% and 75%','25% and 75%'],
+ why:'Six of eight calls trigger an alert and two of eight noise clips trigger one. Use the eight trials in each actual condition as the denominator. With different penalties or different frequencies of calls, another cutoff might work better.'}
+ ]
+ const measure=value=>{
+  const hits=calls.filter(v=>v>=value).length,falseAlarms=noise.filter(v=>v>=value).length
+  return {hits,falseAlarms,misses:calls.length-hits,rejections:noise.length-falseAlarms}
+ }
+ const optimum=level=>Math.min(...Array.from({length:10},(_,j)=>level.cost(measure(j+1))))
+ const plotRow=(name,a,cl)=>'<div class="ct-row '+cl+'"><b>'+name+'</b>'+Array.from({length:9},(_,i)=>{
+  const count=a.filter(v=>v===i+1).length
+  const label='Score '+(i+1)+', '+count+(name==='Birds'?' bird':' noise')+' recording'+(count===1?'':'s')
+  return '<button type="button" data-cut="'+(i+1)+'" aria-label="'+label+'">'+'<i></i>'.repeat(count)+'</button>'
+ }).join('')+'</div>'
+ let run
+ function stop(){run?.events.abort();run=null}
+ function start(){
+  stop();run={events:new AbortController(),stage:0,value:6,rows:[],locked:false}
+  const signal=run.events.signal
+  area.innerHTML='<section class="ct-root panel" data-criterion></section>'
+  const node=area.querySelector('.ct-root'),get=s=>node.querySelector(s)
+  const jump=e=>{e.tabIndex=-1;e.focus({preventScroll:true});if(e.getBoundingClientRect().top<0||e.getBoundingClientRect().bottom>innerHeight)e.scrollIntoView({block:'nearest'})}
+  function draw(){
+   const s=run,d=levels[s.stage]
+   node.innerHTML='<div class="ct-body"><div class="p-line"><div class="eyebrow">Signal detection · Simulation</div><span class="p-chip">'+(s.stage+1)+' / 3</span></div>'+
+    '<h1>'+d.title+'</h1><p>'+d.aim+'</p><div class="ct-chart"><div class="ct-heading"><strong>16 recordings</strong><small>Shaded cells trigger alerts</small></div>'+
+    plotRow('Birds',calls,'ct-birds')+plotRow('Noise',noise,'ct-noise')+
+    '<div class="ct-row ct-scores"><b>Score</b>'+Array.from({length:9},(_,i)=>'<span>'+(i+1)+'</span>').join('')+'</div></div>'+
+    '<label class="ct-label" for="ct-slider"><strong><span id="ct-cutoff">Alert cutoff</span> · <output aria-hidden="true"></output> or above</strong></label>'+
+    '<div class="ct-control"><button type="button" data-step="-1" aria-label="Lower cutoff">−</button><input type="range" id="ct-slider" aria-labelledby="ct-cutoff" min="1" max="10" value="'+s.value+'" step="1"><button type="button" data-step="1" aria-label="Raise cutoff">+</button></div>'+
+    '<div class="ct-counts" role="status">'+['Hits','False alarms','Misses','Correct rejections'].map(x=>'<div><span>'+x+'</span><b data-count></b></div>').join('')+'</div>'+
+    '<div class="ct-status" aria-live="polite"></div><div class="ct-actions"><button class="secondary" aria-expanded="false" data-help>Hint</button><button class="primary" data-lock disabled>Lock cutoff →</button></div>'+
+    '<p class="ct-tip" hidden>'+d.help+'</p><div class="ct-pred"></div>'+
+    '<details><summary>How to read the monitor</summary><p>A sensor gives each clip a score. Each circle is a real bird call in this simulated set. Each diamond is background noise. The sensor flags any score at or above your cutoff. Drag the slider, tap a column or use the arrow keys.</p><p>A flagged bird is a hit. A flagged noise clip is a false alarm. When there is no alert, a bird is a miss and noise is a correct rejection.</p></details></div>'
+   refresh()
+   if(s.stage>0)jump(get('h1'))
+  }
+  function refresh(){
+   const s=run,d=levels[s.stage],v=s.value,r=measure(v),solved=d.cost(r)===optimum(d)
+   get('output').textContent=v
+   get('input').value=v
+   const slider=get('input')
+   slider.setAttribute('aria-valuetext',v===10?'10, no recordings flagged':v+' or above')
+   node.querySelectorAll('[data-cut]').forEach(b=>{
+    const on=Number(b.dataset.cut)>=v
+    b.classList.toggle('ct-on',on);b.tabIndex=-1
+    b.setAttribute('aria-description',(on?'Triggers an alert. ':'No alert. ')+'Set cutoff to '+b.dataset.cut+'.')
+   })
+   node.querySelectorAll('[data-step]').forEach(b=>{
+    const limit=v+Number(b.dataset.step)<1||v+Number(b.dataset.step)>10
+    if(limit&&b.matches(':focus'))slider.focus({preventScroll:true})
+    b.disabled=limit
+   })
+   node.querySelectorAll('[data-count]').forEach((b,i)=>b.textContent=Object.values(r)[i])
+   get('.ct-status').classList.toggle('ct-solved',solved)
+   get('.ct-status').textContent=(r.misses+r.falseAlarms)+' total errors. '+(solved?'Goal met.':s.stage===0?r.misses?'Some birds are still missed.':'Can you reduce the false alarms?':s.stage===1?r.falseAlarms?'Some noise still triggers alerts.':'Can you detect more birds?':'Try another cutoff.')
+   get('[data-lock]').disabled=!solved
+  }
+  function lock(){
+   const s=run,d=levels[s.stage]
+   if(s.locked||d.cost(measure(s.value))!==optimum(d))return
+   s.locked=true
+   node.querySelectorAll('.ct-chart button,.ct-control button,input').forEach(b=>b.disabled=true)
+   get('.ct-actions').hidden=true;get('.ct-tip').hidden=true
+   get('.ct-pred').innerHTML='<div class="eyebrow">MCAT practice · A–D</div><h2>'+d.q+'</h2>'+shuffle([0,1,2,3]).map((n,i)=>'<button data-predict="'+n+'"><b>'+'ABCD'[i]+'</b><span>'+d.options[n]+'</span></button>').join('')+'<div class="ct-explain" role="status"></div>'
+   jump(get('h2'))
+   if(get('.ct-pred').getBoundingClientRect().bottom>innerHeight)get('.ct-pred').scrollIntoView({block:'start'})
+  }
+  const total=()=>run.rows.filter(r=>r.correct).length
+  function grade(n){
+   const s=run,d=levels[s.stage]
+   if(!s.locked||s.rows.length>s.stage)return
+   s.rows.push({value:s.value,correct:n===0,...measure(s.value)})
+   node.querySelectorAll('[data-predict]').forEach(b=>{
+    const i=Number(b.dataset.predict)
+    b.disabled=true
+    if(!i||i===n){b.classList.add(i?'ct-wrong':'ct-right');b.querySelector('b').textContent=i?'×':'✓'}
+   })
+   const last=s.rows.length===levels.length
+   if(last)finish('lab/criterion',total(),levels.length)
+   get('.ct-explain').innerHTML='<p><b>'+(n?'Check the evidence.':'Correct.')+'</b> '+d.why+'</p><button class="primary" data-forward>'+(last?'Compare all cutoffs':'Next goal →')+'</button>'
+   jump(get('.ct-explain'))
+  }
+  function final(){
+   node.innerHTML='<div data-study-complete class="ct-body"><div class="eyebrow">The call detector · Results</div><h1>'+total()+' / 3 correct</h1><p>One sensor, three different goals. You changed the rule for calling a signal.</p><table><thead><tr><th>Cutoff</th><th>Hits</th><th>False alarms</th><th>Errors</th></tr></thead><tbody>'+run.rows.map(r=>'<tr><th>≥ '+r.value+'</th><td>'+r.hits+'/8</td><td>'+r.falseAlarms+'/8</td><td>'+(r.misses+r.falseAlarms)+'</td></tr>').join('')+'</tbody></table><p>A lower cutoff catches weak signals and lets more noise through. A higher cutoff screens out noise but can miss real signals. Changing the cutoff leaves the underlying scores unchanged.</p><div class="ct-actions"><button class="secondary" data-restart>Try again</button><button class="primary" data-grid>All experiments</button></div></div>'
+   jump(get('h1'))
+  }
+  node.addEventListener('input',e=>{if(!run.locked&&e.target.id==='ct-slider'){run.value=+e.target.value;refresh()}},{signal})
+  node.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b||b.disabled)return
+   const k=b.dataset
+   if(k.cut||k.step){if(!run.locked){run.value=k.cut?+k.cut:run.value+Number(k.step);refresh()}}
+   else if('help' in k){const hint=get('.ct-tip');hint.hidden=!hint.hidden;b.setAttribute('aria-expanded',!hint.hidden);b.textContent=hint.hidden?'Hint':'Hide hint'}
+   else if('lock' in k)lock()
+   else if('predict' in k)grade(+k.predict)
+   else if('forward' in k){
+    if(++run.stage===levels.length)final()
+    else{run.locked=false;draw()}
+   }
+   else if('restart' in k){start();window.scrollTo(0,0);jump(area.querySelector('.ct-root h1'))}
+   else if('grid' in k)home()
+  },{signal})
+  document.addEventListener('keydown',e=>{
+   if(e.repeat||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented||!run.locked||!/^[a-d]$/i.test(e.key))return
+   const btn=node.querySelectorAll('[data-predict]:enabled')['abcd'.indexOf(e.key.toLowerCase())]
+   if(btn){e.preventDefault();btn.click()}
+  },{signal})
+  draw()
+ }
+ return {item,start,stop}
+})()
+
+;
+// Simulated operant conditioning. Time advances only when the player chooses an action.
+const rewardLab=(()=>{
+ const item={id:'tokens',title:'Token machine',desc:'Earn three tokens and inspect the machine’s log. Does it care about time or how many times you press?',tag:'Learning',time:'4 min'}
+ const labels=['Fixed ratio','Fixed interval','Variable ratio','Variable interval']
+ const transfer=[
+  ['A workshop normally pays a bonus after exactly six finished parts. A worker takes twice as long per part. What happens under the same rule?','The same number of parts earns a bonus, but the wait doubles.','The worker earns a bonus after only three parts.','The bonus arrives after the same length of time.','The bonus begins arriving unpredictably.','The fixed requirement is six responses. The clock changes how soon those six responses occur.'],
+  ['A pigeon earns food on its first peck after a 30-second delay. Each food delivery starts the next delay. It pecks 10, 29, 34 and 57 seconds after the first delivery. Which pecks earn food?','Only the peck at 34 seconds','The pecks at 29 and 57 seconds','The pecks at 34 and 57 seconds','Only the peck at 57 seconds','The first eligible peck comes at 34 seconds. The next interval starts at that delivery and ends at 64 seconds.'],
+  ['In a game, a bonus appears after an unpredictable number of completed puzzles. Which edit changes the rule to a variable interval?','Give a bonus for the first solve after each unpredictable wait.','Give a bonus after every seventh solve.','Give a bonus on every solve.','Vary the size of the bonus after every seventh solve.','The waiting time must vary, and a response must still occur. Varying the amount of a reward leaves its schedule unchanged.'],
+  ['A lab schedules food for the first lever press after each unpredictable delay. What happens if food drops automatically as soon as each delay ends?','Food delivery no longer depends on the lever press.','The number of presses required becomes variable.','The delay becomes fixed.','Animals must press faster to earn food.','The original schedule requires a response after the delay. Automatic delivery occurs even when there is no response.']
+ ]
+ const action=(key,text,primary=false)=>'<button class="'+(primary?'primary':'secondary')+'" data-token="'+key+'">'+text+'</button>'
+ const icons=()=>Array.from({length:3},(_,i)=>'<span aria-hidden="true" class="rw-coin '+(i<game.log.length?'rw-gold':'')+'">✦</span>').join('')
+ let game
+ function stop(){game?.events.abort();game=null}
+ function start(){
+  stop()
+  game={events:new AbortController(),stage:0,order:shuffle([0,1,2,3]),results:[],score:0}
+  const signal=game.events.signal
+  area.innerHTML='<section class="rw-game"></section>'
+  const board=area.querySelector('.rw-game'),get=k=>board.querySelector(k)
+  function focus(el){
+   if(!el)return
+   el.tabIndex=-1;el.focus({preventScroll:true})
+   if(el.getBoundingClientRect().top<0||el.getBoundingClientRect().bottom>innerHeight)el.scrollIntoView({block:'nearest'})
+  }
+  function program(){
+   const s=game
+   s.key=s.order[s.stage]
+   s.timeRule=s.key%2===1
+   s.variable=s.key>=2
+   const options=shuffle([2,3,4,5,6])
+   s.levels=s.variable?options.slice(0,3):Array(3).fill(options[0])
+   reset()
+   focus(get('h1'))
+  }
+  function reset(){
+   Object.assign(game,{log:[],seconds:0,count:0,phase:'run',message:'Start with a press or wait a few seconds.'})
+   draw()
+  }
+  function execute(press){
+   const s=game
+   if(s.phase!=='run')return
+   if(!press){s.seconds++;s.message='One second passed. No press, no token.';return}
+   s.count++
+   const required=s.levels[s.log.length]
+   if((s.timeRule?s.seconds:s.count)>=required){
+    s.log.push({seconds:s.seconds,count:s.count,required})
+    s.seconds=0;s.count=0
+    s.message='Token '+s.log.length+' earned. Both counters reset.'
+    if(s.log.length===3){s.phase='identify';s.message='Log unlocked. Compare the three requirements.'}
+   }else s.message='No token on that press. Try adjusting the wait.'
+  }
+  function header(){return '<div class="p-line"><span class="eyebrow">Learning · Machine '+(game.stage+1)+' / 4</span><span class="p-chip">'+game.score+' / 8 points</span></div><h1>Token machine</h1>'}
+  function choices(opts,key){
+   return '<div class="rw-choices">'+shuffle([0,1,2,3]).map((x,i)=>'<button data-rw-'+key+'="'+x+'"><b>'+'ABCD'[i]+'</b>'+opts[x]+'</button>').join('')+'</div>'
+  }
+  function machine(){
+   return '<section class="rw-panel panel"><div class="rw-screen"><div class="p-line"><strong>Tokens</strong><span data-rw-earned></span></div><div class="rw-bank"></div>'+
+    '<div class="rw-meters"><div><b></b>Presses</div><div><b></b>Seconds</div></div></div>'+
+    '<p class="rw-info" role="status" aria-atomic="true"></p>'+
+    '<div class="rw-actions">'+action('press','Press',true)+action('wait','Wait 1 sec')+action('auto','Auto to next token')+action('reset','Reset')+'</div><small></small></section>'
+  }
+  function logTable(){
+   const s=game
+   return '<table><caption>Since the previous token</caption><thead><tr><th>Token</th><th>Presses</th><th>Sec</th><th>Rule</th></tr></thead><tbody>'+[0,1,2].map(i=>{
+    const row=s.log[i]
+    return '<tr><th>'+(i+1)+'</th><td>'+(row?.count??'·')+'</td><td>'+(row?.seconds??'·')+'</td>'+(s.log.length===3?'<td data-rw-rule>'+row.required+(s.timeRule?' sec':' presses')+'</td>':'<td>?</td>')+'</tr>'
+   }).join('')+'</tbody></table>'
+  }
+  function draw(){
+   const s=game
+   // Keep the live region and focused controls mounted throughout a machine.
+   if(!get('.rw-panel'))board.innerHTML=header()+'<p>Earn three tokens and identify the rule. Only <b>Wait</b> and <b>Auto</b> advance the clock. Each press is instant.</p><div class="rw-layout">'+machine()+'<div class="panel rw-observe"></div></div>'
+   get('[data-rw-earned]').textContent=s.log.length+' / 3'
+   get('.rw-bank').innerHTML=icons()
+   get('.rw-meters b').textContent=s.count
+   get('.rw-meters div:last-child b').textContent=s.seconds
+   get('.rw-info').innerHTML=s.message+'<span class="rw-readings"> Presses '+s.count+'. Seconds '+s.seconds+'. Tokens '+s.log.length+' of 3.</span>'
+   if(s.phase==='identify'){
+    get('.rw-actions').remove()
+    get('.rw-panel small').remove()
+    const summary=s.log.map(r=>r.required+(s.timeRule?' seconds':' presses')).join(', ')
+    get('.rw-observe').innerHTML=logTable()+'<div class="rw-question"><h2 aria-describedby="rw-rules">Which schedule paid out?</h2><span id="rw-rules" hidden>Requirements in order. '+summary+'.</span><p>The rule column shows the requirement set before each token. A time rule pays on the first press after the wait.</p>'+choices(labels,'type')+'</div>'
+    focus(get('h2'))
+   }else{
+    get('.rw-panel small').textContent='Auto runs until the next token. It '+['presses once every two seconds','presses twice each second','presses once each second'][s.log.length]+' on this trial.'
+    get('.rw-observe').innerHTML=logTable()+'<p>The programmed requirement appears after three tokens. Try waiting six seconds and pressing once. Then try several presses without waiting.</p>'
+   }
+  }
+  function apply(){
+   const s=game
+   s.phase='apply'
+   board.innerHTML=header()+'<section class="panel rw-transfer"><div class="eyebrow">Apply the same principle · '+labels[s.key]+'</div><h2>'+transfer[s.key][0]+'</h2>'+choices(transfer[s.key].slice(1,5),'pick')+'</section>'
+   focus(get('h2'))
+  }
+  function grade(id,expected,which){
+   const s=game,c=which==='type'
+   if(s.phase!==(c?'identify':'apply'))return
+   s.phase=c?'typeResult':'transferResult'
+   const correct=expected===id
+   if(correct)s.score++
+   get('.p-chip').textContent=s.score+' / 8 points'
+   if(c)s.results.push({name:labels[s.key],type:correct})
+   else s.results.at(-1).apply=correct
+   board.querySelectorAll('[data-rw-'+which+']').forEach(b=>{
+    const n=Number(b.getAttribute('data-rw-'+which))
+    b.disabled=true
+    if(n===expected||n===id){b.className=n===expected?'rw-correct':'rw-wrong';b.querySelector('b').textContent=n===expected?'✓':'×'}
+   })
+   const reason=c?((s.timeRule?'The first press after the wait earned the token. ':'Only the number of presses mattered. ')+(s.variable?'The requirement varied. This sample shows three different values. On a variable schedule a value can repeat by chance.':'The requirement stayed the same.')):transfer[s.key][5]
+   get('.rw-choices').insertAdjacentHTML('afterend','<div class="rw-explain"><strong>'+(correct?'Correct. ':c?labels[s.key]+'. ':'Check the rule. ')+'</strong>'+reason+(c?action('apply','Try a new situation →',true):action('next',s.stage===3?'See results':'Next machine →',true))+'</div>')
+   if(!c&&s.stage===3)finish('lab/tokens',s.score,8)
+   focus(get('.rw-explain'))
+  }
+  function summary(){
+   const s=game
+   board.innerHTML='<div data-study-complete class="panel rw-transfer"><div class="eyebrow">Token machine · Results</div><h1>'+s.score+' / 8 correct</h1><table><caption>Round by round</caption><thead><tr><th>Schedule</th><th>Rule</th><th>Application</th></tr></thead><tbody>'+s.results.map(r=>'<tr><th>'+r.name+'</th><td>'+(r.type?'✓':'Miss')+'</td><td>'+(r.apply?'✓':'Miss')+'</td></tr>').join('')+'</tbody></table><p>Ratio schedules count responses. Interval schedules pay on the first response after a wait. Fixed means the requirement stays the same. Variable means it changes.</p><div class="rw-actions">'+action('again','Run again')+action('home','All experiments',true)+'</div></div>'
+   focus(get('h1'))
+  }
+  board.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b||b.disabled||!board.contains(b))return
+   const k=b.dataset.token,s=game
+   if(b.dataset.rwType!=null)grade(+b.dataset.rwType,s.key,'type')
+   else if(b.dataset.rwPick!=null)grade(+b.dataset.rwPick,0,'pick')
+   else if(k==='press'||k==='wait'){execute(k==='press');draw()}
+   else if(k==='auto'){
+    const n=s.log.length
+    for(let i=0;i<6&&s.log.length===n;i++){
+      execute(false)
+      if(n===0)execute(false)
+      execute(true)
+      if(n===1&&s.log.length===n)execute(true)
+    }
+    draw()
+   }else if(k==='reset'){reset();get('[data-token="press"]').focus()}
+   else if(k==='apply')apply()
+   else if(k==='next'){if(++s.stage<4)program();else summary()}
+   else if(k==='again'){start();window.scrollTo(0,0)}
+   else if(k==='home')home()
+  },{signal})
+  document.addEventListener('keydown',e=>{
+   if(e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||!/^[a-d]$/i.test(e.key))return
+   const choice=board.querySelectorAll('.rw-choices button:enabled')['abcd'.indexOf(e.key.toLowerCase())]
+   if(choice){e.preventDefault();choice.click()}
+  },{signal})
+  program()
+ }
+ return {item,start,stop}
+})()
+
+;
+// Design and inference practice, AAMC scientific inquiry skills 3 and 4.
+// All participant choices, scores and effects are fictional. No personal data.
+const researchLab=(()=>{
+ const item={id:'study-design',title:'The study designer',desc:'Does self-quizzing beat rereading? Recruit 32 students and see how your choices change the headline.',time:'4 min',tag:'Research'}
+ const specs=[
+  ['Recruitment','Study club','Random draw','The study club supplies 24 experienced students and 8 beginners.','Draw 16 students at random from each experience group on the class roster.'],
+  ['Group assignment','Students choose','Randomize','Experienced students are more likely to choose self-quizzing.','Within each experience group, randomly assign half to each method.'],
+  ['Study time','20 vs. 10 min','10 min each','The quiz group gets 10 extra minutes.','Each group gets the same 10 minutes.'],
+  ['Outcome','Confidence','Recall test','Students predict their score immediately after study.','Students take the same 100-item test the next day.']
+ ]
+ const tasks=[
+  {title:'Write your first protocol',intro:'Does self-quizzing improve next-day recall compared with rereading? Half the class has studied the topic before. Try any design and inspect its results.',initial:[0,0,0,0],edit:[0,1,2,3]},
+  {title:'Who chose the method?',intro:'In a class sample, students chose how to study. Run the same comparison again with equal numbers of experienced students in each group.',initial:[1,0,1,1],edit:[1]},
+  {title:'Who got invited?',intro:'Both groups have the same mix of students, but three quarters of the study club has prior experience. Recruit a sample that reflects the whole class.',initial:[0,1,1,1],edit:[0]},
+  {title:'Submit a fair test',intro:'Estimate what the method alone does to next-day recall for this class. Match the class mix, prevent self-selection, and keep time equal.',initial:[0,0,0,0],edit:[0,1,2,3]}
+ ]
+ // Students within an experience stratum share scores. A permutation controls
+ // which individuals move, so random assignment within strata is reproducible
+ // for the current visit without adding noise to the expected group means.
+ function study([sample,assigned,equal,test],order=null){
+  const n=sample?16:24
+  const k=assigned?n/2:sample?12:15
+  const people=Array.from({length:32},(_,id)=>({id,exp:id<n,rank:order?order[id]:id}))
+  const allocate=(exp,count)=>people.filter(p=>p.exp===exp).sort((a,b)=>assigned?a.rank-b.rank:a.id-b.id).slice(0,count)
+  const quizIds=new Set([...allocate(true,k),...allocate(false,16-k)].map(p=>p.id))
+  function group(quiz){
+   const members=people.filter(p=>quizIds.has(p.id)===quiz).map(p=>{
+    const base=test?(p.exp?72:40):(p.exp?76:60)
+    const method=test?(p.exp?4:12):-6
+    const extra=equal?0:test?8:4
+    return {...p,score:base+(quiz?method+extra:0)}
+   })
+   const exp=members.filter(p=>p.exp).length
+   return {people:members,exp,nov:16-exp,mean:members.reduce((sum,p)=>sum+p.score,0)/16}
+  }
+  const q=group(true),r=group(false)
+  return {q,r,diff:q.mean-r.mean}
+ }
+ const signed=x=>x===0?'0':x>0?'+'+x:'−'+Math.abs(x)
+ function question(stage,d){
+  const x=study(d)
+  if(stage===0){
+   if(x.diff===0)return {
+    ask:'Which headline accurately reports your two group means?',
+    options:['Both groups predicted the same average score of '+x.q.mean+'%.','The two groups recalled the same number of answers the next day.','Every student predicted a score of '+x.q.mean+'%.','The study methods produced identical results at both experience levels.'],
+    why:'Both groups predicted an average of '+x.q.mean+'%. In this simulation, higher prior experience in the quiz group offsets a six-point confidence drop within each experience level. Equal group means can hide different subgroup scores. This survey did not test recall.'
+   }
+   const metric=d[3]?'next-day recall':'predicted scores'
+   const other=d[3]?'predicted scores':'next-day recall'
+   const compare=x.diff<0?'lower':'higher',reverse=x.diff<0?'higher':'lower'
+   const gap=Math.abs(x.diff)
+   return {ask:'Which headline accurately reports your two group means?',
+    options:['Self-quizzers’ '+metric+' averaged '+gap+' percentage points '+compare+'.',
+     'Self-quizzers’ '+other+' averaged '+gap+' percentage points '+compare+'.',
+     'Self-quizzers’ '+metric+' averaged '+gap+' percentage points '+reverse+'.',
+     'Every self-quizzer scored '+gap+' points '+compare+' than every rereader.'],
+    why:'The difference in means is '+x.q.mean+'% − '+x.r.mean+'% = '+signed(x.diff)+' percentage points. '+(d[3]?'The test measured recall a day later.':'The survey measured confidence. It cannot tell us how many answers students got right the next day.')+' A difference in averages need not hold for every individual.'}
+  }
+  if(stage===1)return {ask:'The gap fell from 22 points to 8. What distorted the original comparison?',
+   options:['Prior experience predicted both method choice and recall.','The class sample was missing experienced students.','The quiz group originally studied for twice as long.','The second study replaced a confidence survey with a test.'],
+   why:'When students chose, 12 experienced students joined the quiz group and only 4 joined the other group. Prior experience also raised recall. This confound favored quizzing. Random assignment within each experience level makes the split 8 and 8.'}
+  if(stage===2)return {ask:'Which feature supports applying this result to the whole class?',
+   options:['Drawing a random sample from each half of the class roster.','Randomly assigning the enrolled students to methods.','Keeping study time equal in both groups.','Giving both groups the same test.'],
+   why:'Sampling determines who enters the study. The roster sample reflects this class’s 50/50 mix. In this model beginners benefit more, so including more of them moves the gap from 6 to 8. Assignment helps isolate cause within the sample.'}
+  return {ask:'Which conclusion fits the strongest design?',
+   options:['The randomized comparison estimates an 8-point average recall benefit for this modeled class.','A student who self-quizzes will always recall 8 more answers.','The 8-point difference proves statistical significance.','The class sample establishes the effect at every college.'],
+   why:'Random assignment and equal study time isolate the method in the simulation. The roster sample supports a class-level estimate. Beginners gain 12 points and experienced students gain 4. Their mean gain is 8. This exercise supplies no significance test.'}
+ }
+ let s=null
+ function stop(){s?.events.abort();s=null}
+ function start(){
+  stop()
+  s={events:new AbortController(),stage:0,results:[],order:shuffle(Array.from({length:32},(_,k)=>k)),first:null}
+  const signal=s.events.signal
+  const at=q=>area.querySelector(q)
+  const btn=(k,t,c='secondary')=>'<button type="button" data-rs="'+k+'" class="'+c+'">'+t+'</button>'
+  const score=()=>s.results.filter(Boolean).length
+  function focus(el,scroll=true){
+   if(!el)return
+   el.focus({preventScroll:true})
+   if(scroll)el.scrollIntoView({block:'nearest'})
+  }
+  function launch(){
+   const task=tasks[s.stage]
+   s.design=task.initial.slice();s.phase='design'
+   const controls=task.edit.map(k=>{
+    const a=specs[k]
+    return '<fieldset class="rs-field"><legend>'+a[0]+'</legend><div>'+[0,1].map(v=>'<button type="button" data-rs-option="'+k+'-'+v+'" title="'+a[3+v]+'">'+a[v+1]+'</button>').join('')+'</div></fieldset>'
+   }).join('')
+   const before=s.stage===1?'Students chose · +22 points':s.stage===2?'Study club · +6 points':s.stage===3?'Your first design · '+signed(study(s.first).diff)+' points in '+(s.first[3]?'recall':'confidence'):''
+   const cards=['Self-quiz','Reread'].map((name,k)=>'<div class="rs-cohort"><h3 id="rs-name-'+k+'">'+name+'</h3><small data-rs-time="'+k+'"></small></div>').join('')
+   const meters=['q','r'].map((key,k)=>'<div class="rs-meter" data-group="'+key+'" role="group" aria-labelledby="rs-name-'+k+'"><span></span><div class="rs-track"><i></i></div><b></b></div>').join('')
+   area.innerHTML='<section class="rs-wrap"><div class="rs-top"><span class="eyebrow">Study design · Simulation</span><span class="rs-progress">Study '+(s.stage+1)+' / 4</span></div>'+
+    '<h1 tabindex="-1">'+task.title+'</h1><p class="rs-prompt">'+task.intro+'</p>'+
+    '<div class="rs-layout"><section class="rs-board panel"><div class="rs-board-top"><h2>32 students</h2><span class="rs-source"></span></div>'+
+    '<div class="rs-key"><span><i></i>Experienced</span><span><i></i>Beginner</span></div>'+
+    '<div class="rs-chart"><div class="rs-pair">'+cards+'</div><div class="rs-seats" aria-hidden="true">'+Array.from({length:32},(_,n)=>'<span data-rs-id="'+n+'"></span>').join('')+'</div>'+
+    '<div class="rs-pair rs-means">'+meters+'</div></div>'+
+    '<div class="rs-readout" role="status"><div><b class="rs-metric"></b><span>Quiz mean − reread mean</span></div><strong class="rs-gap"></strong></div>'+
+    (before?'<p class="rs-before">'+before+'</p>':'')+
+    '<details><summary>How the model works</summary><div class="rs-math"></div></details></section>'+
+    '<div class="rs-panel panel"><div class="rs-picks">'+controls+'</div><p class="rs-copy" aria-live="polite"></p>'+btn('run','Interpret results →','primary')+'</div></div>'+
+    '<p class="rs-foot">All scores and effects are invented for this exercise. Each correct interpretation earns one point.</p></section>'
+   update()
+  }
+  function update(){
+   const d=s.design,t=tasks[s.stage],m=study(d,s.order)
+   const metric=d[3]?'Next-day recall':'Predicted score'
+   const source=d[0]?'Roster draw':'Study club'
+   const assignment=d[1]?'Randomized':'Self-selected'
+   at('.rs-source').textContent=source+' · '+assignment
+   at('.rs-metric').textContent=metric
+   at('.rs-gap').dataset.value=m.diff
+   at('.rs-gap').textContent=signed(m.diff)+' pts'
+   at('.rs-gap').classList.toggle('rs-minus',m.diff<0)
+   for(const [i,key] of ['q','r'].entries()){
+    const group=m[key],row=at('[data-group="'+key+'"]')
+    at('[data-rs-time="'+i+'"]').textContent=(!d[2]&&i===0?20:10)+' min · 16 students'
+    row.querySelector('span').textContent=group.exp+' experienced · '+group.nov+' new'
+    row.querySelector('i').style.width=group.mean+'%'
+    row.querySelector('b').textContent=group.mean+'%'
+    group.people.forEach((person,j)=>{
+     const e=at('[data-rs-id="'+person.id+'"]')
+     e.classList.toggle('rs-prior',person.exp)
+     e.style.left=(i*50+4.5+j%8*5.85)+'%'
+     e.style.top=(j<8?25:75)+'%'
+     e.title=(person.exp?'Experienced':'Beginner')+' · '+(i===0?'Self-quiz':'Reread')+' · '+person.score+'%'
+    })
+   }
+   area.querySelectorAll('[data-rs-option]').forEach(el=>{
+    const [k,v]=el.dataset.rsOption.split('-').map(Number)
+    el.setAttribute('aria-pressed',String(d[k]===v))
+   })
+   const missing=t.edit.filter(k=>!d[k])
+   const canRun=s.stage===0||!missing.length
+   at('[data-rs="run"]').disabled=!canRun
+   at('.rs-copy').textContent=s.stage===0?'Change any setting to see the results. The default survey asks students to predict their own scores.':canRun?(s.stage===1?specs[1][4]:s.stage===2?specs[0][4]:'Your design meets the goal. Check both group means before answering.'):s.stage===3?
+    missing.length+' of 4 choices still need work. '+['The club has too many experienced students.','Students can still choose their own group.','The quiz group has extra time.','A confidence rating cannot measure recall.'][missing[0]]:specs[missing[0]][3]
+   const delta=d[2]?0:d[3]?8:4
+   const line=(exp)=>{
+    const base=d[3]?(exp?72:40):(exp?76:60)
+    const gain=d[3]?(exp?4:12):-6
+    return '<tr><th scope="row">'+(exp?'Experienced':'Beginner')+'</th><td>'+base+'%</td><td>'+(base+gain+delta)+'%</td></tr>'
+   }
+   at('.rs-math').innerHTML='<p>'+specs[0][3+d[0]]+' '+specs[1][3+d[1]]+' '+specs[2][3+d[2]]+' '+specs[3][3+d[3]]+'</p>'+
+    '<table><caption>'+metric+' by experience</caption><thead><tr><th scope="col">Group</th><th scope="col">Reread</th><th scope="col">Self-quiz</th></tr></thead><tbody>'+line(true)+line(false)+'</tbody></table>'+
+    '<p>'+(d[3]?'With equal time, quizzing adds 4 points for experienced students and 12 for beginners.':'With equal time, quizzing lowers predicted scores by 6 points for both groups.')+' '+(d[2]?'':'The extra 10 minutes add '+delta+' points to each quiz student’s score. ')+'Everyone in a row follows the same rule. Group means weight each score by the number of students in that row.</p>'
+  }
+  function interpret(){
+   if(s.phase!=='design'||at('[data-rs="run"]').disabled)return
+   s.phase='question'
+   if(s.stage===0)s.first=s.design.slice()
+   s.q=question(s.stage,s.design)
+   const panel=at('.rs-panel')
+   panel.innerHTML='<div class="eyebrow">Interpret the study</div><h2 tabindex="-1">'+s.q.ask+'</h2><div class="rs-options">'+shuffle([0,1,2,3]).map((n,i)=>'<button data-rs="answer" data-rs-index="'+n+'"><b>'+String.fromCharCode(65+i)+'</b>'+s.q.options[n]+'</button>').join('')+'</div><div class="rs-feedback" role="status"></div>'
+   focus(panel.querySelector('h2'))
+  }
+  function answer(b){
+   if(s.phase!=='question')return
+   s.phase='feedback'
+   const hit=b.dataset.rsIndex==='0'
+   s.results.push(hit)
+   if(s.stage===3)finish('lab/study-design',score(),4)
+   area.querySelectorAll('[data-rs-index]').forEach(el=>{
+    el.disabled=true
+    const right=el.dataset.rsIndex==='0'
+    if(right||el===b){
+     el.classList.add(right?'rs-right':'rs-wrong')
+     el.querySelector('b').textContent=right?'✓':'×'
+    }
+   })
+   at('.rs-feedback').innerHTML='<p><strong>'+(hit?'Correct. ':'Review. ')+'</strong>'+s.q.why+'</p>'+btn('next',s.stage<3?'Next study →':'See results','primary')
+   focus(at('[data-rs="next"]'),false);at('.rs-feedback').scrollIntoView({block:'nearest'})
+  }
+  function summary(){
+   s.phase='done'
+   const d=s.first
+   const diagnosis=[
+    'Recruiting from the study club overrepresented experienced students.',
+    'Letting students choose created an imbalance in prior experience.',
+    'The extra 10 minutes made it impossible to separate time from method.',
+    'The survey tested confidence, so the first gap cannot estimate recall.'
+   ].filter((x,k)=>d[k]===0)
+   area.innerHTML='<section data-study-complete class="rs-wrap rs-end panel"><span class="eyebrow">Study designer</span><h1 tabindex="-1">'+score()+' of 4 interpretations correct</h1><p>Your first design measured '+(d[3]?'next-day recall':'confidence')+' and found a gap of '+signed(study(d).diff)+' points. The fair test found an average recall difference of +8 points in this simulation.</p>'+
+    (diagnosis.length?'<details class="rs-diagnose"><summary>Review your first design</summary><ul>'+diagnosis.map(n=>'<li>'+n+'</li>').join('')+'</ul></details>':'')+
+    '<h2>Change one design choice</h2><p>Start with the fair test. Each row below it changes one setting.</p><div class="rs-compare">'+
+    ['Fair test','Recruit from the club','Let students choose','Give quizzers extra time','Ask about confidence'].map((label,i)=>{
+     const d=[1,1,1,1];if(i)d[i-1]=0
+     return '<div><span>'+label+'</span><b>'+signed(study(d).diff)+' pts</b></div>'
+    }).join('')+'</div><small>The last row measures confidence. All other rows measure next-day recall.</small><div class="rs-actions">'+btn('restart','Try a new design','primary')+btn('home','All experiments')+'</div></section>'
+   focus(at('h1'))
+  }
+  area.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b||b.disabled||!area.contains(b))return
+   if(b.dataset.rsOption&&s.phase==='design'){
+    const [k,v]=b.dataset.rsOption.split('-').map(Number)
+    s.design[k]=v;update()
+    if(s.stage===0)at('.rs-copy').textContent=specs[k][3+v]
+    return
+   }
+   switch(b.dataset.rs){
+    case 'run':interpret();break
+    case 'answer':answer(b);break
+    case 'next':
+     if(s.phase!=='feedback')return
+     if(s.stage===3)summary()
+     else{s.stage++;launch();window.scrollTo(0,0);focus(at('h1'),false)}
+     break
+    case 'restart':start();window.scrollTo(0,0);focus(at('h1'),false);break
+    case 'home':home();break
+   }
+  },{signal})
+  document.addEventListener('keydown',e=>{
+   if(s.phase!=='question'||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing||!/^[a-d]$/i.test(e.key))return
+   const answer=area.querySelectorAll('[data-rs-index]')['abcd'.indexOf(e.key.toLowerCase())]
+   if(answer){e.preventDefault();answer.click()}
+  },{signal})
+  launch()
+ }
+ return {item,start,stop}
+})()
+
+;
+const perceptionLab=(()=>{
+ const item={id:'perception',title:'Perception studio',tag:'Perception',time:'3 min',desc:'Slide between two drawings. Find the visual cue that groups marks together or gives a flat scene depth.'}
+ const cues=[
+  ['Proximity','Why do these identical dots appear in pairs of columns?','All the dots stay the same. Within each pair, the columns move closer together.','Spacing changes which marks appear to belong together.','Six columns of dots. The gaps between neighboring columns become alternately narrow and wide.'],
+  ['Similarity','What groups the equally spaced symbols into alternating rows?','Spacing stays fixed. Every other row takes on a different shape and fill.','Shared appearance can group objects even when the distances are equal.','Evenly spaced dots. Alternate rows change to outlined squares.'],
+  ['Closure','Why can you still see a whole outline when pieces are missing?','Only the corners are drawn at the right end of the slider. You can still supply the missing edges.','The viewer mentally completes a boundary.','More of the middle of each edge of a polygon disappears, leaving separate corners.'],
+  ['Good continuation','Why might a viewer trace two smooth paths through the crossing instead of turning sharply?','Follow the stroke from the upper left. The smooth route continues across the junction.','A contour tends to be followed along a smooth trajectory.','Two paths straighten at a junction. Each can be traced through the crossing without changing direction.'],
+  ['Interposition','What tells you which tile is in front, even without knowing the real sizes?','The orange tile covers part of the blue one. The interrupted outline belongs to the tile behind.','One visible surface hides part of another.','The orange tile moves over the blue tile, hiding part of its edge.'],
+  ['Relative size','These two balls have the same diameter in real life. Why does one look farther away?','The smaller image suggests greater distance because you know the objects are equally large.','Retinal image sizes provide a distance cue when object sizes are comparable.','Two balls start the same size. One shrinks without moving or overlapping the other.'],
+  ['Linear perspective','These two long rails are parallel in the world. Why might one end seem far away?','The rails get closer together toward the top of the drawing. The physical tracks stay the same distance apart.','Parallel edges appear to approach a common vanishing point.','The gap between the rails narrows toward the top of the picture.'],
+  ['Texture gradient','Which depth cue describes the gradual change in spacing and scale across the whole surface?','At the top, the individual marks become finer and more densely packed. Look across the surface as a whole.','A gradual change in the scale and density of a repeated pattern suggests depth.','A field of scattered pebbles gets progressively finer and denser near the top.']
+ ]
+ const tag=i=>i<4?'Gestalt grouping':'Monocular depth'
+ const ink='#154c51',orange='#faac65',blue='#88c4fb',sea='#138574'
+ function draw(i,t,v){
+  const arr=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
+  const circle=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
+  const path=(d,c=ink,width=6,fill='none')=>'<path stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+width+'" fill="'+fill+'" d="'+d+'"/>'
+  const tile=(x,y,r,fill)=>'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+r*.18+'" fill="'+fill+'" stroke="'+ink+'" stroke-width="3"/>'
+  const ball=(x,r)=>circle(x,105,r,ink)+circle(x,105,r-3,blue)+circle(x-r*.3,105-r*.3,r*.2,'#e6f7ff')
+  let picture=''
+  switch(i){
+   case 0:picture=arr(30,n=>circle(70+40*(n%6)+(n%2?-1:1)*9*t,25+40*Math.floor(n/6),8,v?sea:ink));break
+   case 1:picture=arr(35,n=>{
+    const x=70+40*(n%7),y=25+40*Math.floor(n/7),row=Math.floor(n/7)
+    return (row+v)%2?'<rect x="'+(x-9)+'" y="'+(y-9)+'" width="18" height="18" rx="'+(9-7*t)+'" fill="'+ink+'"/><rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" rx="'+(6-5*t)+'" fill="'+orange+'" opacity="'+t+'"/>':circle(x,y,9,ink)
+   });break
+   case 2:{
+    const pts=v?[[190,20],[288,178],[92,178]]:[[97,34],[283,34],[283,176],[97,176]]
+    picture=arr(pts.length,j=>{
+     const a=pts[j],b=pts[(j+1)%pts.length],at=f=>[a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1])].join(' ')
+     return path('M'+at(0)+'L'+at(.5-t*.26)+'M'+at(.5+t*.26)+'L'+at(1),ink,8)
+    });break
+   }
+   case 3:{
+    const x=190,y=34+25*v,offset=31*(1-t)
+    picture=path('M42 '+y+'L190 105L338 '+(210-y-offset)+'M42 '+(210-y)+'L'+x+' 105L338 '+(y+offset),ink,7)
+    break
+   }
+   case 4:picture=tile(240,90,55,blue)+tile(104+t*95,122,55,orange);break
+   case 5:picture=ball(v?273:107,54)+ball(v?107:273,54-31*t);break
+   case 6:picture=path('M86 189L'+(86+t*83)+' 21M294 189L'+(294-t*83)+' 21',ink,8);break
+   case 7:picture=arr(11,j=>{
+    const u=j/10,y=17+174*((1-t)*u+t*(.25*u+.75*u*u))
+    const density=j<3?3: j<7?2:1
+    return arr(12*density,k=>{
+     const size=5-3.45*t*(1-u),x=26+28*(k/density)+3*Math.sin(k+7*j+v)
+     return '<g opacity="'+(k%density?t:1)+'">'+circle(x,y+Math.sin(k*5+j+v)*1.7,size,sea)+'</g>'
+    })
+   });break
+  }
+  return '<svg viewBox="0 0 380 210" aria-hidden="true">'+picture+'</svg>'
+ }
+ let s
+ function stop(){s?.controller.abort();s=null}
+ function start(){
+  stop()
+  s={controller:new AbortController(),order:shuffle([0,1,2,3,4,5,6,7]),idx:0,variant:Math.random()>.5?1:0,mistakes:[],score:0}
+  const {signal}=s.controller
+  const el=q=>area.querySelector(q)
+  function paint(){
+   const slider=el('.pc-range'),v=Number(slider.value)
+   el('.pc-art').innerHTML=draw(s.id,v/100,s.variant)
+   slider.setAttribute('aria-valuetext',v===100?'Changed drawing':!v?'Starting drawing':v+'% of change')
+  }
+  function frame(i){
+   return '<div class="pc-stage" data-figure="'+i+'"><div class="pc-art"></div><div class="pc-ruler"><button data-pc-value="0">Before</button><input type="range" aria-label="Change the drawing" class="pc-range" min="0" max="100" value="100"><button data-pc-value="100">After</button></div><details><summary>Describe the change</summary><p>'+cues[i][4]+'</p></details></div>'
+  }
+  function next(){
+   const i=s.id=s.order[s.idx]
+   s.phase='choose'
+   const opts=shuffle(i<4?[0,1,2,3]:[4,5,6,7])
+   area.innerHTML='<section class="pc-wrap"><div class="p-line"><span class="eyebrow">Perception studio</span><span>Figure '+(s.idx+1)+' of 8</span></div>'+
+    '<h1 tabindex="-1">Find the visual cue</h1><p>Move the slider back and forth to see what changes. Name the principle that best explains the effect.</p>'+
+    '<div class="pc-layout panel">'+frame(i)+'<div class="pc-quiz"><div class="eyebrow">'+tag(i)+'</div><h2>'+cues[i][1]+'</h2>'+
+    opts.map((k,j)=>'<button data-pc-guess="'+k+'"><span>'+('ABCD'[j])+'</span>'+cues[k][0]+'</button>').join('')+
+    '<div class="pc-feedback" role="status"></div></div></div></section>'
+   paint();window.scrollTo(0,0);el('h1').focus({preventScroll:true})
+  }
+  function answer(k){
+   if(s.phase!=='choose')return
+   s.phase='result'
+   const id=s.id,ok=k===id
+   if(ok)s.score++;else s.mistakes.push(id)
+   if(s.idx===7)finish('lab/perception',s.score,8)
+   area.querySelectorAll('[data-pc-guess]').forEach(b=>{
+    const n=Number(b.dataset.pcGuess)
+    b.disabled=true
+    if(n===id||n===k){
+     b.className=n===id?'pc-right':'pc-wrong'
+     b.querySelector('span').textContent=n===id?'✓':'×'
+    }
+   })
+   el('.pc-range').value=100;paint()
+   el('.pc-feedback').innerHTML='<div class="pc-answer"><p><strong>'+(ok?'Correct. ':cues[id][0]+'. ')+'</strong>'+cues[id][2]+'</p>'+(ok?'':'<p><b>'+cues[k][0]+'</b> · '+cues[k][3]+'</p>')+'</div><button data-pc-next class="primary">'+(s.idx===7?'See results':'Next figure →')+'</button>'
+   el('[data-pc-next]').focus({preventScroll:true})
+   el('.pc-feedback').scrollIntoView({block:'nearest'})
+  }
+  function gallery(){
+   s.phase='gallery'
+   area.innerHTML='<section class="pc-wrap"><span class="eyebrow">Perception studio</span><h1 tabindex="-1">'+s.score+' of 8 cues identified</h1><p>'+(s.score===8?'Explore all eight drawings again.':'Revisit the figures you missed, marked with a dot. Switch cues to compare the drawings.')+'</p><div class="pc-layout panel"><div data-study-complete class="pc-view"></div><div class="pc-index">'+[0,4].map(k=>'<h2>'+tag(k)+'</h2>'+cues.slice(k,k+4).map(([c],j)=>'<button data-pc-study="'+(j+k)+'">'+c+(s.mistakes.includes(j+k)?' <span aria-label="missed">●</span>':'')+'</button>').join('')).join('')+'</div></div><div class="pc-actions"><button class="primary" data-pc-again>Play again</button><button class="secondary" data-back>All experiments</button></div></section>'
+   review(s.mistakes[0]??0)
+   el('h1').focus({preventScroll:true});window.scrollTo(0,0)
+  }
+  function review(i,move=false){
+   s.id=i
+   el('.pc-view').innerHTML='<h2 tabindex="-1" aria-describedby="pc-summary">'+cues[i][0]+'</h2>'+frame(i)+'<p id="pc-summary">'+cues[i][3]+'</p>'
+   area.querySelectorAll('[data-pc-study]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pcStudy===i)))
+   paint()
+   if(move){
+    const view=el('.pc-view'),rect=view.getBoundingClientRect()
+    view.querySelector('h2').focus({preventScroll:true})
+    if(rect.top<0||rect.bottom>innerHeight)view.scrollIntoView({block:rect.height>innerHeight?'start':'nearest'})
+   }
+  }
+  area.addEventListener('input',e=>{if(e.target.matches('.pc-range'))paint()},{signal})
+  area.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b||b.disabled||!area.contains(b)||(e.pointerType==='mouse'&&e.detail>1&&b.dataset.pcGuess!==undefined))return
+   const d=b.dataset
+   if(d.pcGuess!==undefined)answer(+d.pcGuess)
+   else if(d.pcValue!==undefined){el('.pc-range').value=d.pcValue;paint()}
+   else if(d.pcNext!==undefined&&s.phase==='result'){s.idx++;if(s.idx===8)gallery();else next()}
+   else if(d.pcStudy!==undefined)review(+d.pcStudy,true)
+   else if(d.pcAgain!==undefined)start()
+  },{signal})
+  document.addEventListener('keydown',e=>{
+   if(s.phase!=='choose'||e.defaultPrevented||e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey||!/^([abcd])$/i.test(e.key))return
+   e.preventDefault();area.querySelectorAll('[data-pc-guess]')['abcd'.indexOf(e.key.toLowerCase())].click()
+  },{signal})
+  next()
+ }
+ return {item,start,stop}
+})()
+
+;
+const filters={}
+let scienceActive
+function includesCategory(tag,d){return !tag||tag==='All'||(tag==='Science'?!!d.table:tag===d.tag)}
+const scienceGames=[...circuitGames,...fluidGames,...opticsGames,...inheritanceGames,...enzymeGames,...endocrineGames,...aminoGames]
+function startScience(id){
+ scienceActive=scienceGames.find(x=>x.id===id)
+ scienceActive?.start(id)
+}
+function stopScience(){scienceActive?.stop();scienceActive=null}
+function deckEntries(){return Object.entries(sections).flatMap(([k,t])=>t.deck.map(d=>({d,id:k+'/'+d.id,k})))}
+function gridScores(id){
+ const key=id.slice(5)
+ const parts=[[record[id],'Examples'],[record['terms/'+key],'Terms']].filter(([v])=>v)
+ return '<span class="g-scores">'+parts.map(([r,k])=>'<span>'+k+' '+(Number(r.best)||0)+'/'+(Number(r.total)||0)+'</span>').join('')+'</span>'
+}
+function needsWork(r){return !!r&&(Array.isArray(r.remaining)?r.remaining.length>0:r.last<r.total)}
+function reviewAction(entry){return entry.id===entry.base?'Replay':'Review'}
+function reviewEntries(all){
+ return all.flatMap(entry=>{
+  const {id,d,k}=entry
+  const make=(key=id)=>({...entry,base:id,when:Number(record[key]?.played)||0})
+  if(k==='passage'&&needsWork(record[id])){
+   const r=record[id],ids=passageMisses(d,r)
+   if(ids.length)return [{...make(),id:id+'/review',footer:missedLabel(r,d,ids)}]
+  }
+  if(k==='case'&&needsWork(record[id])&&Array.isArray(record[id].remaining)){
+   const n=caseSavedPairs(d,record[id].remaining).length
+   if(n)return [{...make(),id:id+'/review',footer:'<span>Review '+n+(n===1?' scene':' scenes')+'</span>'}]
+  }
+  if(k!=='grid')return needsWork(progressFor(id))?[make()]:[]
+  return [['terms/'+d.id,'Terms','terms'],[id,'Examples','examples']].flatMap(([key,label,variant])=>{
+   const r=record[key]
+   if(!needsWork(r))return []
+   return [{...make(key),id:id+'/review-'+variant,footer:'<span>'+label+' · '+(r.remaining?.length?r.remaining.length+' to review':'Retry set')+'</span>'}]
+  })
+ })
+}
+const subjectColors={
+ 'Bio/Biochem':0,'Psych/Soc':1,'Chem/Phys':3,CARS:2,
+ Attention:1,Perception:3,Memory:0,Learning:2,Research:4,
+ 'Memory & attention':0,'Social psychology':1,'Research methods':4,
+ Sociology:3,Society:3,Attribution:5,'Population health':0,'Emotion & stress':4,
+ 'Culture & inequality':5,Development:2
+}
+function card(d,index,id,footer=''){
+ const m=progressFor(id)
+ if(!footer&&m&&id.startsWith('grid/'))footer=gridScores(id)
+ return '<button class="p-tile" data-game="'+id+'">'+miniArt(d.id,subjectColors[d.tag]??0)+'<div><div class="eyebrow">'+d.tag+'</div><h3>'+d.title+'</h3><p>'+d.desc+'</p><div class="p-tile-footer">'+(footer|| (m?'<span class="p-complete">'+glyph('done',16)+(id.startsWith('grid/')&&!record[id]?'Terms ':'Best ')+(Number(m.best)||0)+' / '+(Number(m.total)||0)+'</span>':'<span>'+glyph('time',15)+d.time+'</span>'))+glyph('arrow')+'</div></div></button>'
+}
+function missedLabel(r,d,ids){
+ let skills=Array.isArray(ids||r.missed)&&d.qs?[...new Set((ids||r.missed).map(i=>(d.table?skillNames:carsNames)[d.qs[i]?.[0]]).filter(Boolean))]:[]
+ if(ids)return '<span>'+ids.length+' to review · '+skills.join(', ')+'</span>'
+ return '<span>Replay full activity · Last '+(Number(r.last)||0)+' / '+(Number(r.total)||0)+(skills.length?' · '+skills.join(', '):'')+'</span>'
+}
+function hub(){
+ const all=deckEntries(),misses=pendingWork(all),mixPending=mixMisses().length
+ const reviewCount=misses.length+(mixPending?1:0)
+ const sectionsList=[
+ ['science','Science games','Chem/Phys & Bio/Biochem','Explore proteins, inheritance, hormones, circuits, fluids and lenses.','circuit'],
+ ['lab','Psych Lab','Psych/Soc','Run an experiment and interpret the results.','stroop'],
+ ['grid','Concept grids','Psych/Soc','Compare similar concepts by sorting short examples.','operant'],
+ ['case','Change the story','Psych/Soc','Identify what explains a behavior. Change one clue and rethink your answer.','crowd'],
+ ['passage','Science passages','Science reasoning','Interpret a table, critique an experiment and use the result to make a prediction.','inference','Science'],
+ ['passage','CARS passages','Critical analysis','Read a short essay. Defend an interpretation using evidence from the text.','varnish','CARS']]
+ area.innerHTML='<div class="p-hero p-plan"></div>'+
+ '<div class="p-hub-tools"><div class="p-search" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="p-finder" type="search" aria-label="Find a topic or activity" placeholder="Find a topic or activity" autocomplete="off"><button type="button" data-clean-query hidden>Clear</button></div>'+(reviewCount?'<button class="secondary" data-see-review>Review'+(mixPending?'':' ('+misses.length+')')+glyph('arrow',15)+'</button>':'')+'</div><div class="p-sr" id="p-search-status" role="status"></div><div class="p-hits" hidden></div><div class="p-groups">'+
+ draftLinks(passages)+'<div class="p-line p-list"><h2>Choose a session</h2><button class="p-back" data-return>Return to '+(document.body.classList.contains('quick')?'Challenges':modes2[mode])+glyph('arrow')+'</button></div><div class="p-cards">'+sectionsList.map(([k,title,label,desc,icon,filter],i)=>{
+ let deck=sections[k].deck.filter(x=>filter==='Science'?x.table:filter==='CARS'?!x.table:true)
+ return '<button class="p-tile" data-tab="'+k+'" data-filter="'+(filter||'All')+'">'+miniArt(icon,i)+'<div><div class="eyebrow">'+label+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="p-tile-footer"><span>'+deck.filter(d=>progressFor(k+'/'+d.id)).length+' / '+deck.length+' complete</span>'+glyph('arrow')+'</div></div></button>'
+ }).join('')+'</div></div>'+
+ '<div class="p-line p-list"><h2>Pathway maps</h2></div><div class="p-maps">'+modes2.map((label,i)=>'<button class="secondary" data-map="'+i+'">'+label+glyph('arrow',16)+'</button>').join('')+'</div>'+
+ '<div class="p-line p-list"><h2 id="p-missed" tabindex="-1">Review and replay</h2></div>'+mixProgress(true)+(misses.length?'<div class="p-cards">'+misses.map(({d,id,footer},i)=>card(d,i,id,footer||missedLabel(progressFor(id),d))).join('')+'</div>':'<p>'+(all.some(x=>progressFor(x.id))?(mixPending?'No other activities to review.':'Your review list is clear.'):'Activities with missed questions will appear here after you check your answers.')+'</p>')+
+ '<footer>These are original study activities. Scores reflect practice only. '+saveMessage()+' <button data-open-copy>Save or import progress</button></footer>'
+ showPlan()
+ wireHub()
+ const jump=area.querySelector('[data-see-review]')
+ if(jump)jump.onclick=()=>{const el=area.querySelector('#p-missed');el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}
+}
+function showLibrary(){
+ if(tab==='study')return hub()
+ const t=sections[tab],all=t.deck
+ const isPass=tab==='passage'
+ const f=isPass?['All','Science','Psych/Soc','Bio/Biochem','Chem/Phys','CARS']:['lab','science'].includes(tab)?['All',...new Set(all.map(x=>x.tag))]:[]
+ area.innerHTML='<div class="p-hero"><div><div class="eyebrow">'+(solo?'MCAT  /  Psychology':isPass?'MCAT  /  Reasoning':tab==='science'?'MCAT  /  Natural sciences':'MCAT  /  Psych & Soc')+'</div><h1>'+t.title+'</h1><p>'+t.desc+'</p><button id="p-start" class="primary"></button></div>'+poster(tab)+'</div>'+
+ '<div class="p-line p-list"><h2 id="p-subhead">All '+t.noun+'</h2><span id="p-total" role="status">'+all.length+' '+t.noun+'</span></div>'+
+ (f.length?'<div class="p-filters" role="group" aria-label="Filter by subject">'+f.map(a=>'<button data-category="'+a+'"'+(subjectColors[a]==null?'':' style="--subject:'+palettes[subjectColors[a]][1]+'"')+'>'+a+'</button>').join('')+'</div>':'')+
+ (isPass?'<div id="p-pass-resume"></div><div id="p-skill-report"></div>':'')+'<div class="p-cards"></div><footer>'+(tab==='lab'?'Your results describe this session only. These experiments are for practice. ':isPass?'Original short passages. Study data are simulated. ':'')+saveMessage()+' <button data-open-copy>Save or import progress</button></footer>'
+ filterLibrary()
+}
+function filterLibrary(){
+ const t=sections[tab],category=filters[tab]||'All',all=t.deck.filter(x=>includesCategory(category,x))
+ area.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.category===category))
+ area.querySelector('.p-cards').innerHTML=all.map((d,i)=>card(d,i,tab+'/'+d.id)).join('')
+ area.querySelector('#p-total').textContent=all.length+' '+(all.length===1?t.noun.slice(0,-1):t.noun)
+ area.querySelector('#p-subhead').textContent=category==='All'?'All '+t.noun:category
+ if(tab==='passage'){
+  area.querySelector('#p-pass-resume').innerHTML=draftLinks(all)
+  const container=area.querySelector('#p-skill-report')
+  const expanded=[...container.querySelectorAll('details[open]')].map(d=>d.className)
+  container.innerHTML=skillReport(all)+paperLinks(all)
+  for(const panel of container.children)panel.open=expanded.includes(panel.className)
+ }
+ const unplayed=all.find(x=>!progressFor(tab+'/'+x.id))
+ const pending=pendingWork(all.map(d=>({d,k:tab,id:tab+'/'+d.id})))[0]
+ const next=pending?.d||unplayed||all[0]
+ const cta=area.querySelector('#p-start')
+ if(!next){cta.hidden=true;return}
+ cta.hidden=false
+ cta.dataset.game=pending?pending.id:tab+'/'+next.id
+ cta.innerHTML=(pending?reviewAction(pending)+' · ':!unplayed?'Revisit ':all.some(x=>progressFor(tab+'/'+x.id))?'Next up · ':'Start with ')+next.title+glyph('arrow')
+}
+
+;
+// Each row names a short route through existing activities. An activity can
+// participate in several routes. The underlying scores always use one key.
+const topicPaths=[
+ ['signal','Signal detection','Spot a signal, sort the outcomes, then test a new reporting rule.','lab/signal grid/detection lab/criterion passage/ticket'],
+ ['memory','Memory and retrieval','Try holding a sequence in mind, then separate recognition from recall.','lab/span lab/lure case/recall passage/rain'],
+ ['focus','Attention','See when competing words, arrows and interruptions affect a response.','lab/stroop lab/flanker lab/change'],
+ ['vision','Vision and perception','Compare visual cues, then interpret a lens experiment.','lab/weber lab/perception passage/optics'],
+ ['consequences','Operant conditioning','Sort consequences, compare reward schedules and test a hidden rule.','grid/operant grid/schedules lab/tokens'],
+ ['learning','Classical conditioning','Learn a cue, change the evidence and test what extinction means.','lab/conditioning case/training passage/feeder'],
+ ['research','Research design','Change who enters a study and how they’re assigned. Then spot threats to validity.','lab/study-design case/methods grid/inference passage/discussion'],
+ ['development','Development and identity','Compare theories of development and sort examples of identity formation.','case/development grid/identity grid/parenting'],
+ ['influence','Social influence','Separate a person’s reasons from social pressure, then interpret voting behavior.','grid/attribution case/crowd passage/ballot'],
+ ['social','Society and opportunity','Compare social roles, track status and explain who gets access to a job.','case/community grid/mobility case/society passage/referrals'],
+ ['population','Health and inequality','Compare risks across groups and look for unequal access to resources.','case/population case/society passage/referrals'],
+ ['feedback','Hormones and feedback','Trace a stress response, change a feedback signal and interpret pituitary output.','case/emotion science/endocrine passage/thyroid-loop'],
+ ['muscle','Nerve and muscle','Compare the signals that trigger muscle contraction with those that control the heartbeat.','passage/muscle-signal passage/heart-flow'],
+ ['metabolic','Energy metabolism','Trace electrons through glycolysis and see what happens when enzymes limit the rate.','passage/carbon-flow science/enzyme passage/enzyme-rates'],
+ ['heart','Heart and lungs','Track each beat through the heart, then follow carbon dioxide into the lungs.','passage/heart-flow passage/gas-transfer'],
+ ['inheritance','Patterns of inheritance','Use a family tree to reason about chance. Then compare inheritance in families and populations.','science/family passage/pattern passage/frequencies'],
+ ['optics','Lenses and images','Predict where the rays meet, then interpret an optical bench experiment.','science/lens passage/optics'],
+ ['proteins','Amino acids','Identify structures, group side chains and calculate a peptide’s net charge.','science/amino science/sidechains science/peptide'],
+ ['enzymes','Enzyme kinetics','Manipulate a reaction curve, then use a table to identify an inhibitor.','science/enzyme passage/enzyme-rates'],
+ ['acid','Acids, bases and buffers','Change a peptide’s pH, then predict how a buffer responds to acid.','science/peptide passage/buffers'],
+ ['mixtures','Identifying organic compounds','Compare absorption bands and follow two suspects across chromatography plates.','passage/ir-signals passage/silica-plate'],
+ ['circuits','Circuits and cells','Wire a circuit, interpret a current reading and predict the sign of a voltage.','science/circuit passage/circuits passage/cell-voltage'],
+ ['fluids','Pressure and flow','Adjust the pipe, then predict how strongly radius changes flow.','science/fluids passage/viscosity'],
+ ['water','Water balance','Contrast pressure-driven flow in pipes with water movement across a membrane.','science/fluids passage/duct-water'],
+ ['cars','CARS','Trace an author’s argument, test an inference and apply it to a new situation.','passage/varnish passage/queue passage/pause passage/ledger']
+]
+const soloTopics=[
+ ['signal','Perception','Compare what observers detect with how they decide to report it.','lab/signal lab/criterion lab/weber lab/perception'],
+ ['memory','Attention and memory','Compare memory tasks, then see how distractions change a response.','lab/span lab/lure lab/change lab/stroop lab/flanker'],
+ ['learning','Learning and experiments','Learn a cue, investigate a reward rule and design a study of learning.','lab/conditioning lab/tokens lab/study-design']
+]
+let chosenTopic='',searchText=''
+function initTopic(){if(!solo)try{
+ const k=localStorage.getItem('pd-topic-1')
+ if(topicPaths.some(p=>p[0]===k)){chosenTopic=k;topicExpanded=true}
+}catch{}}
+function rememberTopic(key){
+ chosenTopic=key
+ if(!solo)try{if(key)localStorage.setItem('pd-topic-1',key);else localStorage.removeItem('pd-topic-1')}catch{}
+}
+function studyPaths(){
+ const dict=new Map(deckEntries().map(x=>[x.id,x]))
+ return (solo?soloTopics:topicPaths).map(([key,title,goal,list])=>({key,title,goal,items:list.split(' ').map(id=>dict.get(id)).filter(Boolean)})).filter(p=>p.items.length)
+}
+function entryTime(id){
+ return Math.max(Number(record[id]?.played)||0,id.startsWith('grid/')?Number(record['terms/'+id.slice(5)]?.played)||0:0)
+}
+function pendingWork(items){
+ return reviewEntries(items).sort((a,b)=>b.when-a.when)
+}
+function followTopic(id){
+ const paths=studyPaths().filter(path=>path.items.some(x=>x.id===id))
+ return paths.find(p=>p.key===chosenTopic)||paths.find(p=>p.items.some(x=>!progressFor(x.id)))||paths[0]
+}
+function pathButton(x,n){
+ const count=progressFor(x.id),pending=pendingWork([x])[0]
+ const label=pending?reviewAction(pending):count?'Done':x.d.time
+ return '<button class="p-stop" data-game="'+(pending?.id||x.id)+'"><span class="p-step '+(pending?'p-due':count?'p-did':'')+'">'+(pending?'↻':count?'✓':n+1)+'</span><span><small>'+sections[x.k].label+'</small><b>'+x.d.title+'</b></span><span>'+label+'</span></button>'
+}
+let topicExpanded=false
+function showPlan(){
+ const all=deckEntries(),paths=studyPaths(),pending=pendingWork(all),missing=all.filter(x=>!progressFor(x.id))
+ const last=all.filter(x=>entryTime(x.id)).sort((a,b)=>entryTime(b.id)-entryTime(a.id))[0]
+ let path=paths.find(p=>p.key===chosenTopic)
+ if(!path&&pending.length)path=followTopic(pending[0].base)
+ if(!path&&last){
+  const recent=followTopic(last.id)
+  if(recent?.items.some(x=>!progressFor(x.id)))path=recent
+ }
+ path=path||paths.find(p=>p.items.some(x=>!progressFor(x.id)))||paths[0]
+ const todo=pendingWork(path.items),unplayed=path.items.filter(x=>!progressFor(x.id))
+ const next=todo[0]||unplayed[0]||path.items[0]
+ const allDone=!missing.length&&!pending.length
+ const lead=allDone?'You’ve finished all '+all.length+' activities. Choose a topic to revisit.':path.goal
+ const progress=path.items.length-unplayed.length
+ const btn=(todo.length?reviewAction(next):!unplayed.length?'Revisit':progress?'Continue with':'Try')
+ const node=area.querySelector('.p-plan')
+ // Keep the native control mounted when switching topics by keyboard.
+ if(!node.firstElementChild)node.innerHTML='<div class="p-plan-info"><div class="eyebrow">Pathway Detective</div><h1>MCAT study hub</h1><p></p><div class="mx-actions"><button class="primary"></button>'+mixButton()+'</div></div><div class="p-route"><label for="p-topic">Study by topic</label><select id="p-topic">'+['Psych/Soc','Bio/Biochem','Chem/Phys','CARS'].map((group,j)=>{
+  const labels=paths.filter(p=>p.key==='cars'?j===3:['acid','circuits','fluids','water','mixtures','optics'].includes(p.key)?j===2:['feedback','heart','proteins','enzymes','inheritance','muscle','metabolic'].includes(p.key)?j===1:j===0)
+  return '<optgroup label="'+group+'">'+labels.map(p=>'<option value="'+p.key+'">'+p.title+'</option>').join('')+'</optgroup>'
+ }).join('')+'</select><div class="p-path"><button class="p-fold" aria-controls="p-stops" aria-expanded="false"></button><div id="p-stops" aria-live="polite"></div></div></div>'
+ node.querySelector('#p-topic').value=path.key
+ node.querySelector('.p-plan-info p').textContent=lead
+ const cta=node.querySelector('.primary')
+ cta.dataset.game=next.id
+ cta.innerHTML=btn+' '+next.d.title+glyph('arrow')
+ const fold=node.querySelector('.p-fold')
+ const duration=path.items.reduce((t,x)=>t+parseInt(x.d.time,10),0)
+ function describe(){
+   fold.setAttribute('aria-expanded',topicExpanded)
+   fold.innerHTML='<span>'+(topicExpanded?'Hide':'View')+' '+path.items.length+' activities · '+duration+' min</span>'+glyph('arrow',16)
+ }
+ fold.onclick=()=>{topicExpanded=!topicExpanded;describe()}
+ describe()
+ node.querySelector('#p-stops').innerHTML=path.items.map(pathButton).join('')
+}
+function afterActivity(id){
+ const path=followTopic(id)
+ if(!path)return ''
+ const at=path.items.findIndex(x=>x.id===id)
+ const related=path.items.slice(at+1).concat(path.items.slice(0,at))
+ const next=pendingWork(related)[0]||related.find(x=>!progressFor(x.id))||related[0]
+ if(!next)return ''
+ const action=next.base?reviewAction(next):progressFor(next.id)?'Revisit':'Next'
+ return '<aside class="p-related"><div><div class="eyebrow">'+path.title+'</div><p>'+next.d.desc+'</p></div><button class="secondary" data-game="'+next.id+'">'+action+' · '+next.d.title+glyph('arrow')+'</button></aside>'
+}
+function observeResults(){
+ const foot=document.createElement('div')
+ foot.id='p-follow'
+ area.after(foot)
+ let previous=null
+ // The games render independently. Only add a link once a result appears,
+ // never while a timer is active or a question is still open.
+ const observer=new MutationObserver(()=>{
+  const done=game&&area.querySelector('[data-study-complete]')
+  if(done===previous)return
+  previous=done
+  foot.innerHTML=done?afterActivity(game):''
+ })
+ observer.observe(area,{subtree:true,childList:true})
+}
+function atlasMatches(text){
+ if(solo||canon(text).length<2)return []
+ const seen=new Set(),needle=canon(text)
+ const score=x=>canon(x.label)===needle?0:canon(x.label).startsWith(needle)?1:x.j==null?2:3
+ return indexEntries.filter(x=>matchesLabel(x.label,text)||x.j==null&&matchesLabel(x.path,text))
+  .sort((a,b)=>score(a)-score(b)).filter(x=>{
+   const id=x.a+'-'+x.i
+   if(seen.has(id))return false
+   seen.add(id);return true
+  }).map(x=>'<button data-atlas-entry="'+indexEntries.indexOf(x)+'"><span>Atlas · '+x.path+'</span><b>'+x.label+'</b></button>')
+}
+function findSessions(text){
+ const list=area.querySelector('.p-hits'),group=area.querySelector('.p-groups')
+ const words=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—-]/g,' ')
+ const query=words(text).trim().split(/\s+/).filter(Boolean)
+ searchText=text
+ area.querySelector('[data-clean-query]').hidden=!text
+ list.hidden=!query.length;group.hidden=!list.hidden
+ const status=area.querySelector('#p-search-status')
+ if(list.hidden){list.replaceChildren();status.textContent='';return}
+ const paths=studyPaths()
+ const tags={'muscle-signal':'action potential neuromuscular junction acetylcholine contraction','carbon-flow':'LDH lactate dehydrogenase NADH redox pyruvate fermentation glucose glycolysis',enzyme:'michaelis menten vmax km competitive uncompetitive noncompetitive',endocrine:'thyroid adrenal gonad negative feedback hormone',circuit:'voltage current resistor ohm resistance power',fluids:'bernoulli viscosity continuity poiseuille',peptide:'pka amino acid ionic net charge',perception:'gestalt depth grouping closure',criterion:'false alarm hit miss',tokens:'ratio interval operant reinforcement schedule','study-design':'random sampling allocation confounder independent variable',stroop:'selective attention',lure:'false memory recognition',span:'working short term memory',signal:'false alarm detection',weber:'difference threshold',conditioning:'pavlov classical conditioning extinction'}
+ tags.lens='optics thin lens focal length rays magnification real virtual image light refraction'
+ tags.family='genetics mendelian autosomal recessive dominant pedigree punnett squares conditional probability alleles'
+ tags.frequencies='genetics hardy weinberg population equilibrium allele frequency'
+ tags.discussion='personality extraversion social cognitive theory interrater reliability'
+ tags['cell-voltage']='electrochemistry cells galvanic redox potentials anode cathode'
+ tags['ir-signals']='organic chemistry spectroscopy IR functional groups infrared spectra'
+ tags['silica-plate']='TLC organic chemistry chromatography separations retention factor'
+ const hits=deckEntries().filter(({d,id,k})=>{
+  const keys=[d.title,d.tag,d.desc,sections[k].label,tags[d.id],...paths.filter(p=>p.items.some(e=>e.id===id)).map(p=>p.title)]
+  if(k==='case')keys.push(...d.items.flat(Infinity))
+  if(k==='grid')keys.push(...d.names,...d.axes)
+  if(k==='passage')keys.push(...d.text,...d.qs.flat())
+  const corpus=words(keys.join(' '))
+  return query.every(w=>corpus.includes(w))
+ })
+ const maps=atlasMatches(text.trim()),total=maps.length+hits.length
+ const groupLinks=arr=>'<div class="p-atlas-matches">'+arr.join('')+'</div>'
+ const links=maps.length?groupLinks(maps.slice(0,3))+(maps.length>3?'<details><summary>More pathways ('+(maps.length-3)+')</summary>'+groupLinks(maps.slice(3))+'</details>':''):''
+ status.textContent=total?total+(total===1?' match':' matches'):'No matches. Try “memory”, “enzyme” or “circuits”.'
+ list.innerHTML='<p aria-hidden="true">'+status.textContent+'</p>'+links+'<div class="p-cards">'+hits.map(({d,id},i)=>card(d,i,id)).join('')+'</div>'
+}
+function wireHub(){
+ const field=area.querySelector('#p-finder')
+ field.value=searchText
+ field.oninput=()=>findSessions(field.value)
+ function clear(){field.value='';findSessions('');field.focus()}
+ field.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();clear()}}
+ area.querySelector('[data-clean-query]').onclick=clear
+ area.querySelector('#p-topic').onchange=e=>{rememberTopic(e.target.value);topicExpanded=true;showPlan()}
+ if(searchText)findSessions(searchText)
+}
+
+;
+// Local JSON only. Import reconstructs known records from typed fields. Keep
+// current attempts, review queues, occupied slots and nonempty canvases intact.
+const backupType='pathway-detective-progress', backupVersion=1
+const backupAssert=ok=>{if(!ok)throw Error('Unsupported progress data')}
+const backupDict=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+const backupInt=(x,limit=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=0&&x<=limit
+const backupCount=x=>Object.keys(x).length
+function copyActivity(d,kind,r){
+ backupAssert(backupDict(r)&&backupInt(r.total,100)&&r.total>0&&backupInt(r.best,r.total)&&backupInt(r.last,r.best)&&backupInt(r.times)&&r.times>0)
+ const result={total:r.total,best:r.best,last:r.last,times:r.times}
+ if(r.played!==undefined){backupAssert(backupInt(r.played,8640000000000000));result.played=r.played}
+ if(kind==='passage'||kind==='grid'||kind==='terms'){
+  const n=kind==='passage'?d.qs.length:kind==='grid'?d.rows.length:d.names.length
+  backupAssert(r.total===n)
+  for(const k of kind==='passage'?['missed','remaining']:['remaining']){
+   const items=r[k];if(items===undefined)continue
+   backupAssert(Array.isArray(items)&&items.every(i=>backupInt(i,n-1))&&new Set(items).size===items.length)
+   result[k]=[...items]
+  }
+  if(result.missed){
+   backupAssert(result.missed.length===n-r.last&&(!result.remaining||result.remaining.every(i=>result.missed.includes(i))))
+  }
+  if(kind==='passage'&&r.paper!==undefined){
+   const paper=copyPaper(d,result,r.paper)
+   if(paper)result.paper=paper
+  }
+ }else if(kind==='case'){
+  backupAssert(r.total===d.items.length*2)
+  for(const k of ['draw','remaining'])if(r[k]!==undefined){
+   backupAssert(Array.isArray(r[k])&&caseSavedPairs(d,r[k]).length===r[k].length)
+   result[k]=r[k].map(triple=>[...triple])
+  }
+ }else{
+  const counts={amino:20,sidechains:5,peptide:6,circuit:5,fluids:5,lens:6,enzyme:6,endocrine:12,family:12,
+   criterion:3,perception:8,tokens:8,'study-design':4}
+  backupAssert(r.total===(counts[d.id]??1))
+ }
+ return result
+}
+// Imports remain strict. While reading local data, use valid scores even
+// if one entry is damaged. Unknown activities stay in the original store.
+function copyStudy(raw,{local=false,damaged=null}={}){
+ backupAssert(backupDict(raw))
+ const out={}
+ for(const [id,r] of Object.entries(raw)){
+  if(solo&&!id.startsWith('lab/'))continue
+  const [k,name]=id.split('/'),group=k==='terms'?'grid':k
+  const deck=id===k+'/'+name&&Object.hasOwn(sections,group)?sections[group].deck:null
+  const d=deck?.find(x=>x.id===name)
+  if(local&&!d)continue
+  backupAssert(d)
+  try{out[id]=copyActivity(d,k,r)}
+  catch(error){
+   if(!damaged)throw error
+   damaged()
+   // Preserve a readable grade if only its review list or timestamp is bad.
+   if(!backupDict(r))continue
+   const {total,last,best,times}=r
+   try{
+    const core={total,last,best,times}
+    out[id]=copyActivity(d,k,core)
+    for(const field of ['played','missed','draw','remaining']){
+     if(r[field]===undefined)continue
+     try{out[id]=copyActivity(d,k,{...out[id],[field]:r[field]})}catch{}
+    }
+   }catch{}
+  }
+ }
+ return out
+}
+function copyAtlas(raw){return mapStore.copyAtlas(raw)}
+function copyChallenges(raw){return mapStore.copyChallenges(raw)}
+function backupSnapshot(){
+ if(saved)readRecord()
+ const payload={format:backupType,version:backupVersion,app:solo?'lab':'full',study:copyStudy(record)}
+ if(!solo){
+  const map=atlasProgress()
+  payload.atlas=copyAtlas(map.atlas)
+  payload.stars=copyChallenges(map.stars)
+  const mix=readMix()
+  if(backupCount(mix))payload.mix=copyMix(mix)
+ }
+ return payload
+}
+function backupPreview(raw){
+ backupAssert(backupDict(raw)&&raw.format===backupType&&raw.version===backupVersion&&['lab','full'].includes(raw.app))
+ const full=!solo&&raw.app==='full'
+ const copies=copyStudy(raw.study),staged=[],prior={}
+ let newScores=0,newMix=0,raised=0,starsAdded=0,labels=0,canvases=0,skipped=0
+ function read(key){
+  prior[key]=localStorage.getItem(key)
+  const obj=JSON.parse(prior[key]??'{}')
+  backupAssert(backupDict(obj));return obj
+ }
+ const results=read(storeKey)
+ copyStudy(results,{local:true})
+ for(const [id,r] of Object.entries(copies)){
+  const current=results[id]
+  if(!current){results[id]=r;newScores++}
+  else if(current.total===r.total&&current.best<r.best){current.best=r.best;raised++}
+ }
+ if(newScores||raised)staged.push([storeKey,JSON.stringify(results)])
+ if(full){
+  if(raw.mix!==undefined){
+   const extra=copyMix(raw.mix),current=read(mixKey)
+   copyMix(current)
+   for(const [id,r] of Object.entries(extra)){
+    if(!Object.hasOwn(current,id)){current[id]=r;newMix++}
+   }
+   if(newMix)staged.push([mixKey,JSON.stringify(current)])
+  }
+  const currentStars=read('pathdet1'),maps=read('atlas-v2')
+  copyChallenges(currentStars);copyAtlas(maps)
+  for(const [id,value] of Object.entries(copyChallenges(raw.stars))){
+   if((currentStars[id]||0)<value){starsAdded+=value-(currentStars[id]||0);currentStars[id]=value}
+  }
+  for(const [id,b] of Object.entries(copyAtlas(raw.atlas))){
+   const target=maps[id]??={guided:{},blank:{}}
+   for(const [k,v] of Object.entries(b.guided)){
+    if(!Object.hasOwn(target.guided,k)){target.guided[k]=v;labels++}
+    else if(target.guided[k]!==v)skipped++
+   }
+   for(const [k,v] of Object.entries(b.blank)){
+    if(!v.nodes.length)continue
+    if(!target.blank[k]?.nodes.length){target.blank[k]=v;canvases++}
+    else skipped++
+   }
+  }
+  if(starsAdded)staged.push(['pathdet1',JSON.stringify(currentStars)])
+  if(labels||canvases)staged.push(['atlas-v2',JSON.stringify(maps)])
+ }
+ let summary=[[newScores,'New score records'],[raised,'Improved best scores']]
+ if(full)summary.push([starsAdded,'Additional stars'],[labels,'Empty Rebuild slots filled'],[canvases,'New canvases'])
+ if(newMix)summary.push([newMix,'New mixed practice records'])
+ return {prior,staged,summary,skipped}
+}
+function backupCommit(preview){
+ const {prior,staged}=preview,done=[]
+ if(Object.keys(prior).some(k=>localStorage.getItem(k)!==prior[k]))throw Error('changed')
+ try{
+  for(const [key,data] of staged){localStorage.setItem(key,data);done.push(key)}
+ }catch(e){
+  for(const key of done.reverse()){
+   if(prior[key]==null)localStorage.removeItem(key)
+   else localStorage.setItem(key,prior[key])
+  }
+  throw e
+ }
+}
+function saveLimit(){
+ if(!saved)return 'Session only'
+ if(!solo&&(!mixPersistent||!atlasProgress().enabled))return 'Limited saves'
+ return ''
+}
+function saveMessage(){
+ if(!saveLimit())return 'Progress stays in this browser.'
+ return 'Some results stay in this tab. Save a copy before reloading.'
+}
+function progressButton(done,size){
+ const warning=saveLimit()
+ const label=warning||'<span style="--p:'+done*100/size+'%"></span>'+done+' / '+size+' complete'
+ if(game)return '<div class="p-count">'+label+'</div>'
+ return '<button class="p-count" data-backup title="Save or import progress" aria-label="Progress, '+(warning||done+' out of '+size+' complete')+'. Save or import a copy">'+label+'<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>'
+}
+function openProgress(){
+ if(game||root.querySelector('dialog[open]'))return
+ const popup=document.createElement('dialog')
+ popup.id='p-backup';popup.setAttribute('aria-labelledby','p-b-title')
+ readRecord()
+ if(!solo)readMix()
+ const allowed=!saveLimit()
+ const unavailable=[]
+ if(!saved)unavailable.push('activity scores')
+ if(!solo&&!mixPersistent)unavailable.push('mixed practice history')
+ if(!solo&&!atlasProgress().enabled)unavailable.push('map or challenge progress')
+ const status=allowed?'This browser saves progress for this file.':
+  'This tab can’t save '+unavailable.join(', ')+'. Storage is unavailable or a saved record is unreadable. Save a copy before reloading. The copy includes only readable results.'
+ const library=solo?'Psych Lab':'Pathway Detective'
+ popup.innerHTML='<div class="p-line"><h2 id="p-b-title">Your progress</h2><button class="secondary" data-close aria-label="Close progress">✕</button></div>'+
+ '<p>'+status+(allowed?(solo?' The two files may save separately. You can import lab results from either game.':' You can bring in scores from the separate Psych Lab game.'):'')+'</p>'+
+ '<div class="p-b-row"><button class="primary" data-export>Save a copy</button><button class="secondary" data-import '+(allowed?'':'disabled')+'>Import a copy</button><input data-file type="file" accept=".json,application/json" hidden></div>'+
+ '<small>'+(solo?'A copy includes completed lab scores.':'A copy includes scores, passage answers, review lists, mixed question history, stars, Rebuild answers and Blank canvases.')+' You can’t resume a round or undo a move from a copy.</small><div class="p-b-status" role="status"></div><div class="p-b-preview"></div>'
+ popup.insertAdjacentHTML('beforeend',answerKeys.setting())
+ answerKeys.bind(popup)
+ root.append(popup)
+ const $=sel=>popup.querySelector(sel),notice=$('.p-b-status'),body=$('.p-b-preview'),input=$('[data-file]')
+ let ticket=0
+ popup.onclose=()=>{ticket++;popup.remove()}
+ $('[data-close]').onclick=()=>popup.close()
+ $('[data-export]').onclick=()=>{
+  ticket++;body.replaceChildren()
+  try{
+   const payload=backupSnapshot()
+   const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}))
+   link.download=library.replace(' ','-')+'-'+new Date().toISOString().slice(0,10)+'.json'
+   link.href=url;popup.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+   notice.textContent='Check your downloads for '+link.download+'.'
+  }catch{notice.textContent='Some progress could not be read. No file was created.'}
+ }
+ $('[data-import]').onclick=()=>{ticket++;body.replaceChildren();notice.textContent='';input.value='';input.click()}
+ input.onchange=async()=>{
+  const f=input.files[0],request=++ticket
+  if(!allowed||!f)return
+  notice.textContent='Checking the copy…'
+  try{
+   backupAssert(f.size>0&&f.size<=2000000)
+   const data=await f.text()
+   if(request!==ticket||!popup.open)return
+   const p=backupPreview(JSON.parse(data))
+   notice.textContent=p.staged.length?'Review changes':'No new progress to add.'
+   body.innerHTML='<dl>'+p.summary.map(([n,s])=>'<div><dt>'+s+'</dt><dd>'+n+'</dd></div>').join('')+'</dl>'+
+    (p.skipped?'<small>Kept '+p.skipped+' existing labels or canvases.</small>':'')
+   if(!p.staged.length)return
+   body.insertAdjacentHTML('beforeend','<p>Existing answers and recent attempts stay as they are. The higher best score wins. Merging reloads the game and clears undo history.</p><div class="p-b-row"><button class="primary" data-merge>Merge and reload</button><button class="secondary" data-cancel>Cancel</button></div>')
+   $('[data-cancel]').onclick=()=>popup.close()
+   $('[data-merge]').onclick=()=>{
+    try{
+     backupCommit(p)
+     notice.textContent='Progress merged. Reloading…';body.replaceChildren()
+     location.reload()
+    }catch(e){
+     notice.textContent=e.message==='changed'?'Progress changed in another tab. Import the copy again to review the changes.':'Could not finish the merge. Check your browser storage.'
+     body.replaceChildren()
+    }
+   }
+   $('[data-cancel]').focus()
+  }catch{if(request===ticket)notice.textContent='Couldn’t read that copy. Choose a compatible progress JSON file under 2 MB. No changes made.'}
+ }
+ popup.showModal()
+}
+
+;
+// A setting for single-character shortcuts, independent of scores and backups.
+const answerKeys=(()=>{
+ const key='pd-keys-1'
+ let enabled=true
+ try{enabled=localStorage.getItem(key)!=='off'}catch{}
+ const setting=()=>'<label class="key-setting"><input type="checkbox" data-shortcuts '+(enabled?'checked':'')+'><span>Use letter and number shortcuts</span></label>'
+ function set(value){
+  enabled=value
+  try{localStorage.setItem(key,enabled?'on':'off')}catch{}
+ }
+ const bind=where=>{
+  const checkbox=where.querySelector('[data-shortcuts]')
+  if(!checkbox)return
+  checkbox.onchange=()=>set(checkbox.checked)
+ }
+ function note(){
+  if(enabled)return ''
+  return '<button class="p-back key-notice" data-keys-on>Enable shortcuts</button>'
+ }
+ // Let native controls handle their own keys. Do not consume typing, menu
+ // navigation, browser shortcuts, or the default click on Enter and Space.
+ window.addEventListener('keydown',event=>{
+   if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return
+   const k=event.key,one=/^[a-z0-9]$/i.test(k)
+   const field=event.composedPath()[0]
+   if(!inStudy){
+    if(document.body.classList.contains('quick')&&one&&(!enabled||field?.matches?.('select,input,textarea,summary')))event.stopPropagation()
+    return
+   }
+   if(!game||(!one&&!['Backspace','ArrowLeft','ArrowRight','Enter'].includes(k)))return
+   const outside=root.activeElement&&!area.contains(root.activeElement)
+   const protectedControl=field?.matches?.('input,textarea,select,summary,[contenteditable="true"]')
+   if(outside||protectedControl||one&&!enabled)event.stopPropagation()
+ },true)
+ const popup=document.getElementById('modal')
+ popup?.addEventListener('beforetoggle',e=>{
+  if(e.newState!=='open'||!popup.matches('[aria-label="Using the atlas"],[aria-label="How to play"]'))return
+  popup.insertAdjacentHTML('beforeend',setting())
+  bind(popup)
+ })
+ return {setting,bind,note,set,get enabled(){return enabled}}
+})()
+
+;
+const host=document.getElementById('psyRoot'),solo=host.hasAttribute('data-solo')
+const root=host.attachShadow({mode:'open'})
+root.append(document.getElementById('psyTemplate').content.cloneNode(true))
+const topbar=root.querySelector('#p-top'),area=root.querySelector('#p-area'),back=root.querySelector('#p-back')
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const storeKey='pd-study-1'
+let record={},saved=true,tab='',game='',scrolls={},lastGame='',inStudy=false
+let storedScores={}
+function readRecord(){
+ if(!saved)return
+ try{
+  const raw=JSON.parse(localStorage.getItem(storeKey)??'{}')
+  const scores=copyStudy(raw,{local:true,damaged:()=>{saved=false}})
+  storedScores=raw
+  record=saved?scores:{...record,...scores}
+ }catch{saved=false}
+}
+function saveScore(id){
+ if(!saved)return
+ // Update just this entry. Keep scores for other or newer game versions.
+ storedScores[id]=record[id]
+ try{localStorage.setItem(storeKey,JSON.stringify(storedScores))}catch{saved=false}
+}
+function progressFor(id){return record[id]||(id.startsWith('grid/')&&record['terms/'+id.slice(5)])}
+function finish(id,correct,total,details={}){
+ if(saved)readRecord()
+ let previous=record[id]
+ record[id]={best:Math.max(Number(previous?.best)||0,correct),last:correct,total,times:(Number(previous?.times)||0)+1,played:Date.now(),...details}
+ saveScore(id)
+ renderBar()
+}
+function updateReview(id,remaining,stamp,attempted){
+ if(saved)readRecord()
+ const r=record[id]
+ if(!r||stamp!==r.times)return
+ if(attempted){
+   const d=passages.find(x=>'passage/'+x.id===id)
+   remaining=passageMisses(d,r).filter(i=>!attempted.includes(i)||remaining.includes(i))
+ }
+ r.remaining=remaining; r.played=Date.now()
+ saveScore(id)
+ renderBar()
+}
+const glyphs={
+study:'M3 10L12 3l9 7v11h-6v-7H9v7H3Z',
+science:'M3 12h4l3-9 4 18 3-9h4',
+lab:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+case:'M5 9h14m-5-5 5 5-5 5m5 2H5m5 5-5-5 5-5',
+passage:'M3 5q4-2 9 0 5-2 9 0v15q-4-2-9 0-5-2-9 0zM12 5v15',
+arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6 6-6-6 6-6',
+time:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
+done:'M4 12l5 5L20 6', history:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2'
+}
+function glyph(id,size=18){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[id]+'"/></svg>'}
+const palettes=[['#d6f2e6','#086052','#6cd3a9'],['#e7e5fd','#484892','#a89af3'],['#ffebd9','#873d24','#ff9977'],['#def0fb','#215979','#6bbde0'],['#f7e3ed','#853259','#e788aa'],['#f9efbe','#704e15','#ecbb4d']]
+function miniArt(id,index){
+ let [bg,c,a]=palettes[index%palettes.length], parts=''
+ const path=(d,color=c,fill='none',width=3)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" fill="'+fill+'"/>'
+ const dot=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'
+ const word=(text,y,fill=c,size=17)=>'<text x="48" y="'+y+'" fill="'+fill+'" font-weight="800" text-anchor="middle" font-size="'+size+'">'+text+'</text>'
+ const rect=(x,y,w,h,r,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>'
+ switch(id){
+ case 'lens':case 'optics':parts=path('M47 9Q27 40 47 71Q67 40 47 9Z',c,'white')+path('M11 23H47L84 57M11 57H47L84 23',a,'none',3.5)+dot(65.5,40,4,c);break
+ case 'family':case 'pattern':parts=path('M29 20H68M48 20V40M24 54V40H72V54M48 40V54')+rect(19,10,20,20,3,c)+dot(67,20,11,a)+dot(24,60,9,c)+rect(40,52,16,16,2,'white')+dot(72,60,9,a);break
+ case 'frequencies':parts=Array.from({length:15},(_,n)=>dot(18+n%5*15,20+Math.floor(n/5)*19,6,[0,3,5,8,10].includes(n)?c:[1,4,12].includes(n)?'white':a)).join('');break
+ case 'discussion':parts=path('M17 13H66Q71 13 71 18V37H41L28 49V37H17Z',c,'white')+path('M47 43H79V62H70V71L59 62H47Z',c,a)+path('M27 24H60');break
+ case 'cell-voltage':parts=path('M11 37V65H40V37M56 37V65H85V37',c,'white')+path('M18 49V17H78V49M31 51V32H65V51',c)+dot(48,17,11,a)+path('M44 13l4 9 4-9',c);break
+ case 'ir-signals':parts=path('M12 13V66H84')+path('M16 21H22Q30 73 38 22L46 20L50 57L54 23L61 30L63 19L69 43L72 24L78 33L82 20',c,'none',3.2);break
+ case 'silica-plate':parts=rect(17,8,62,64,4,'white')+path('M23 61H73M23 17H73',a)+dot(31,50,5,c)+dot(49,32,5,a)+dot(66,50,5,c)+dot(66,32,5,a);break
+ case 'perception':parts=Array.from({length:16},(_,n)=>n%2?rect(12+n%4*20,9+Math.floor(n/4)*17,12,12,3,a):dot(18+n%4*20,15+Math.floor(n/4)*17,6,c)).join('');break
+ case 'development':parts=rect(12,45,23,21,4,a)+rect(38,45,23,21,4,c)+rect(64,45,20,21,4,'white')+dot(23,31,11,c)+path('M39 41l11-21 11 21Z',c,a);break
+ case 'enzyme':case 'enzyme-rates':parts=path('M16 14V65H82')+path('M20 58Q32 17 79 17',c,'none',5)+path('M20 60Q44 33 79 32',a,'none',5);break
+ case 'endocrine':case 'thyroid-loop':case 'duct-water':parts=path('M37 19V61H75V19H54M54 13V25')+dot(37,18,10,a)+dot(37,40,8,c)+dot(37,61,10,a);break
+ case 'ticket':parts=rect(17,20,62,40,5,c)+path('M55 22V58M28 33H43M28 43H40','white');break
+ case 'feeder':parts=path('M23 45H73Q70 63 48 63T23 45Z',c,a)+dot(47,26,10,'white')+path('M24 26h7m32 0h7M47 8v5');break
+ case 'population':parts=[19,39,59].map((x,i)=>rect(x,43-11*i,17,21+11*i,3,i===1?a:c)+dot(x+8.5,34-11*i,5,i===1?a:c)).join('');break
+ case 'heart-flow':case 'gas-transfer':case 'emotion':parts=path('M48 66Q7 37 21 20Q34 7 48 24Q62 7 75 20Q89 37 48 66Z',c,'white')+path('M10 40h25l6-10 9 19 6-9h29',a,undefined,4);break
+ case 'study-design':parts=rect(34,8,28,17,5,c)+path('M48 25V37H24V51M48 37H72V51')+rect(10,49,28,19,5,a)+rect(58,49,28,19,5,c);break
+ case 'fluids':case 'viscosity':parts=path('M13 17H27Q38 17 47 26T69 35H83V45H69Q56 45 47 54T27 63H13',c,'white')+path('M10 40H84m-10-7 10 7-10 7',c)+dot(22,28,4,a)+dot(34,48,4,a);break
+ case 'circuit':case 'circuits':parts=path('M21 47V20H75V60H21V52M12 47h18m-13 5h10')+rect(33,14,30,12,3,a)+dot(55,60,11,c)+path('M51 56l8 8m0-8-8 8','white');break
+ case 'amino':case 'peptide':case 'sidechains':parts=path('M16 49l22-16 22 16 20-16M38 33V16M60 49v17')+dot(16,49,8,a)+dot(38,16,8,c)+dot(60,66,8,'white')+dot(80,33,8,a);break
+ case 'varnish':case 'ledger':case 'queue':case 'pause':parts=path('M16 19q15-5 32 3 17-8 32-3v42q-15-5-32 3-17-8-32-3ZM48 22v42',c,'white')+path('M26 31l12 2M26 41l12 2M58 33l12-2M58 43l12-2',a);break
+ case 'rain':parts=path('M27 42C6 38 18 18 34 24 48 2 71 19 69 27Q89 30 75 42Z',c,'white')+path('M29 51l-5 10M49 51l-5 10M69 51l-5 10',a,undefined,5);break
+ case 'stroop':parts=word('BLUE',34,'#be493e',19)+word('RED',55,'#3461c9',19);break
+ case 'tokens':parts=dot(37,32,19,c)+dot(37,32,13,'#fde4a1')+dot(57,47,21,a)+dot(57,47,16,'#ffd169')+path('M57 38l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z',c,c,1);break
+ case 'signal':case 'detection':parts=dot(48,40,25,c)+dot(48,40,22,a)+dot(48,40,14,bg)+path('M48 40L65 23M48 15v6M23 40h6m38 0h6M48 59v6')+dot(39,35,3.6,c)+dot(53,50,3,c);break
+ case 'change':parts=dot(35,26,10,c)+rect(51,16,20,20,4,a)+rect(25,43,20,20,4,'white')+path('M61 44l11 18H50Z',c,c);break
+ case 'lure':parts=rect(20,19,48,32,7,c)+rect(28,29,48,33,6,'white')+path('M38 40h22M38 48h16',a,undefined,4);break
+ case 'span':parts=word('3 8 1',32,c,20)+path('M23 47h48M33 38l-10 9 10 9',c,undefined,4);break
+ case 'flanker':parts=path('M17 30l9 10-9 10M30 30l9 10-9 10M61 30l9 10-9 10M74 30l9 10-9 10',a,undefined,5)+path('M54 30L45 40l9 10',c,undefined,5);break
+ case 'conditioning':case 'training':parts=dot(48,58,7,c)+path('M25 53h46q-8-5-8-17a15 15 0 0 0-30 0q0 12-8 17Z',c,a)+path('M48 16v4M24 22l-5 7m53-7 5 7');break
+ case 'criterion':case 'weber':case 'inference':case 'buffers':parts=rect(21,38,14,25,3,c)+rect(41,27,14,36,3,'white')+rect(61,16,14,47,3,a);break
+ case 'operant':parts=dot(36,31,17,c)+dot(60,49,17,a)+path('M28 31h16M36 23v16M52 49h16','white',undefined,4);break
+ case 'schedules':parts=dot(48,40,26,a)+dot(48,40,22,'white')+path('M48 24v16l11 5M43 10h10',c,undefined,4)+dot(48,40,3,c);break
+ case 'mobility':case 'society':parts=path('M18 62h18V47h19V32h19V17',c,undefined,5)+path('M19 39l23-22M27 17h15v15',a,undefined,5);break
+ case 'identity':case 'recall':parts=dot(39,40,22,c)+dot(57,40,22,a)+path('M48 20q26 20 0 40-26-20 0-40','white','white',1);break
+ case 'attribution':case 'methods':parts=dot(42,33,20,'white')+dot(42,33,12,a)+path('M56 48l15 15',c,undefined,7)+path('M62 33a20 20 0 1 1-40 0 20 20 0 0 1 40 0');break
+ case 'crowd':case 'parenting':case 'community':parts=[26,70,48].map((x,i)=>dot(x,i<2?34:26,9,i<2?a:c)+rect(x-12,i<2?46:38,24,i<2?16:24,10,i<2?a:c)).join('');break
+ default:parts=path('M18 58Q36 58 40 40T78 18',c,undefined,5)+dot(20,58,7,a)+dot(48,29,7,c)+dot(77,18,7,a)
+ }
+ return '<svg class="p-art" aria-hidden="true" viewBox="0 0 96 80" style="background:'+bg+'">'+parts+'</svg>'
+}
+function poster(type){
+ let obj=type==='lab'||type==='science'?'<path d="M116 28h44v46l40 67q6 15-11 15H88q-18 0-11-15l39-67Z" fill="#eafdf3" stroke="#173d40" stroke-width="4"/><path d="M88 140l20-34q14-9 29 0t31 0l21 34q3 6-5 6H95q-10 0-7-6" fill="#36ae97"/><path d="M111 28h54" stroke="#173d40" stroke-linecap="round" stroke-width="8"/><g fill="#faffab"><circle cx="119" cy="133" r="6"/><circle cx="138" cy="120" r="4"/><circle cx="159" cy="131" r="7"/></g>':
+ type==='case'?'<g stroke="#173d40" stroke-width="3"><path d="M63 38h116v77H98l-24 18v-18H63z" fill="#fff"/><path d="M121 74h102v65h-18v14l-20-14h-64Z" fill="#ffc790"/><path d="M83 58h68m-9 38h59m-59 17h32" stroke-linecap="round" stroke-width="6"/></g>':
+ type==='passage'?'<rect x="79" y="22" width="131" height="138" rx="8" fill="white" stroke="#173d40" stroke-width="4"/><path d="M99 45h86m-86 14h55" stroke="#173d40" stroke-width="6" stroke-linecap="round"/><path d="M107 141V110m29 31V92m29 49V77" stroke="#529ce8" stroke-width="20"/>':
+ '<g stroke="#173d40" stroke-width="3.5"><rect x="80" y="30" width="58" height="58" rx="9" fill="#ffbd89"/><rect x="146" y="30" width="58" height="58" rx="9" fill="#fff"/><rect x="80" y="96" width="58" height="58" rx="9" fill="#fff"/><rect x="146" y="96" width="58" height="58" rx="9" fill="#afa6fa"/><circle cx="109" cy="59" r="13" fill="#fff"/><path d="M175 43l15 26h-30z" fill="#79d9ae"/><path d="M95 125h28m-14-14v28m52-14h28" stroke-width="6" stroke-linecap="round"/></g>'
+ return '<svg class="p-poster" viewBox="0 0 284 184" aria-hidden="true"><circle cx="142" cy="92" r="83" fill="#ffffff" opacity=".09"/><ellipse cx="142" cy="92" rx="140" ry="54" transform="rotate(-18 142 92)" stroke="#a1dac6" stroke-dasharray="4 6" fill="none"/><g transform="rotate(-9 142 92)">'+obj+'</g><path d="M36 41v22M25 52h22m191 67v24m-12-12h24" stroke="#c9f9ac" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="131" r="7" fill="#ffad80"/><circle cx="238" cy="52" r="8" fill="#ac9ffd"/></svg>'
+}
+const sections={
+ study:{label:'Study hub',title:'MCAT study hub',deck:[]},
+ science:{label:'Science',title:'Science games',deck:scienceGames,desc:'Explore a model, make a prediction and use the evidence to check it.',run:startScience,noun:'games'},
+ grid:{label:'Grids',title:'Concept grids',deck:grids,desc:'Sort eight examples into four cells. Use both clues to separate terms that sound alike.',run:startGrid,noun:'grids'},
+ case:{label:'Cases',title:'Change the story',deck:cases,desc:'Read a scene, name the concept, then change one detail to make a different explanation fit.',run:startCase,noun:'case sets'},
+ lab:{label:'Psych Lab',title:'Psych Lab',deck:[...labs,thresholdLab.item,rewardLab.item,researchLab.item,perceptionLab.item],desc:'Try a short experiment, inspect your own results and apply the idea to a new situation.',run:id=>id===thresholdLab.item.id?thresholdLab.start():id===rewardLab.item.id?rewardLab.start():id===researchLab.item.id?researchLab.start():id===perceptionLab.item.id?perceptionLab.start():startLab(id),noun:'experiments'},
+ passage:{label:'Passages',title:'Passage practice',deck:passages,desc:'Practice with a short science study or a CARS essay. Flag questions, cross out options and review the evidence behind each answer.',run:startPassage,noun:'passages'}
+}
+function renderBar(){
+ const list=tab==='study'?deckEntries().map(x=>x.id):sections[tab].deck.map(x=>tab+'/'+x.id)
+ const size=list.length,complete=list.filter(id=>progressFor(id)).length
+ topbar.innerHTML='<div class="p-limit p-head">'+(solo?'<button class="p-brand" data-tab="lab"><span>'+glyph('lab',25)+'</span>Psych Lab</button>':'<button class="p-back" data-return>'+glyph('back')+'<span>'+(document.body.classList.contains('quick')?'Challenges':'Pathway Detective')+'</span></button>')+
+ (!solo?'<nav aria-label="Practice">'+Object.entries(sections).map(([k,v])=>'<button data-tab="'+k+'" '+(k===tab?'aria-current="page"':'')+'>'+glyph(k)+v.label+'</button>').join('')+'</nav>':'')+
+ progressButton(complete,size)+'</div>'
+}
+function route(){
+ let [kind,id,variant]=location.hash.slice(1).split('/')
+ if(kind==='psych')kind='grid'
+ if(solo&&kind!=='lab'){kind='lab';id=''}
+ if(!solo&&!Object.hasOwn(sections,kind)){
+ if(inStudy){
+ clean();host.hidden=true;document.body.classList.remove('psych');document.title='Pathway Detective';inStudy=false
+ if(savedWidth!==window.innerWidth||savedHeight!==window.innerHeight)window.dispatchEvent(new Event('resize'))
+ if(pendingAtlas){
+ const dest=pendingAtlas;pendingAtlas=null
+ if(mode!==0){historyStack=[];redoStack=[];mode=0}
+ document.body.classList.remove('quick')
+ jumpHere(dest)
+ if(dest.j==null)document.getElementById('traceAt')?.focus({preventScroll:true})
+ return
+ }
+ if(pendingMap!=null){
+ const m=pendingMap;pendingMap=null
+ if(m!==mode||document.body.classList.contains('quick')){document.body.classList.remove('quick');setMode(m)}
+ if(m===3)return
+ }
+ if(document.body.classList.contains('quick')){challengeGo(false);return}
+ document.getElementById(tab==='passage'?'openPassages':tab==='study'||tab==='science'?'openStudy':'openPsych')?.focus({preventScroll:true})
+ }
+ return
+ }
+ if(!inStudy){savedWidth=innerWidth;savedHeight=innerHeight}
+ const wasPlaying=inStudy&&game,wasTab=tab
+ if(inStudy&&!game)scrolls[tab]=scrollY
+ clean();inStudy=true;host.hidden=false;document.body.classList.add('psych')
+ readRecord()
+ if(!solo)readMix()
+ tab=kind;const t=sections[kind],mix=kind==='study'&&id==='mix',item=mix?{title:'Mixed practice'}:t.deck.find(x=>x.id===id)
+ game=item?kind+'/'+id:'';host.toggleAttribute('data-playing',!!game)
+ document.title=(item?item.title+' · ':'')+t.title+(solo?'':' | Pathway Detective')
+ renderBar()
+ back.innerHTML=item?'<button data-back class="p-back">'+glyph('back')+'All '+t.noun+'</button>'+(solo?'':'<button class="p-back" data-tab="study">'+glyph('study',16)+'Study hub</button>'):''
+ if(mix){
+  lastGame=game
+  startMix(variant)
+ }else if(item){
+  lastGame=game
+  if(!includesCategory(filters[tab],item))filters[tab]='All'
+  if(!solo&&chosenTopic&&!studyPaths().find(p=>p.key===chosenTopic)?.items.some(x=>x.id===game))rememberTopic('')
+  if(kind==='grid')startGrid(id,variant==='review-terms'||variant==='terms',variant==='review-terms'||variant==='review-examples')
+  else if(kind==='case')startCase(id,variant==='review')
+  else if(kind==='passage'){
+    const skill=/^skill-[1-4]$/.test(variant)?Number(variant.slice(6)):0
+    startPassage(id,variant==='review'||skill!==0,skill,variant==='answers')
+  }
+  else t.run(id)
+ }else showLibrary()
+ if(item&&!answerKeys.enabled){
+  back.insertAdjacentHTML('beforeend',answerKeys.note())
+  const enable=back.querySelector('[data-keys-on]')
+  enable.onclick=()=>{
+   answerKeys.set(true)
+   enable.remove();area.focus({preventScroll:true})
+  }
+ }
+ const returning=!item&&wasPlaying&&wasTab===tab
+ const originButton=returning&&tab==='passage'&&passageOrigin?.game.split('/').slice(0,2).join('/')===wasPlaying
+  ?restoreList(passageOrigin):null
+ if(!item||tab!=='passage')passageOrigin=null
+ if(!mix)window.scrollTo(0,!item&&wasPlaying&&wasTab===tab?scrolls[tab]||0:0)
+ let target=returning?area.querySelector((lastGame==='study/mix'?'.mx-launch':'.p-tile')+'[data-game="'+lastGame+'"]'):null
+ if(originButton){
+  target=originButton
+  const pos=target.getBoundingClientRect()
+  if(pos.top<4||pos.bottom>innerHeight-4)target.scrollIntoView({block:'center'})
+ }
+ if(target&&(target.getBoundingClientRect().bottom>innerHeight||target.getBoundingClientRect().top<0))target=null
+ if(!root.activeElement||!area.contains(root.activeElement))(target||area).focus({preventScroll:true})
+}
+let savedWidth,savedHeight,pendingMap,pendingAtlas,passageOrigin=null
+function clean(){
+ root.querySelector('#p-backup')?.close()
+ stopGrid();stopCase();stopLab();thresholdLab.stop();rewardLab.stop();researchLab.stop();perceptionLab.stop();stopPassage();stopScience()
+ for(const key of ['onclick','ondragstart','ondragover','ondragleave','ondrop','oninput','onkeydown','onchange'])area[key]=null
+ area.replaceChildren()
+}
+function travel(key){if(location.hash.slice(1)===key){if(!game)window.scrollTo(0,0);return}location.hash=key}
+function home(){travel(tab)}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if('backup' in d||'openCopy' in d)openProgress()
+ else if(d.game){
+   passageOrigin=tab==='passage'&&!game?rememberList(b):null
+   travel(d.game)
+ }
+ else if(d.tab){filters[d.tab]=d.filter||'All';if(d.tab===tab&&!game&&tab!=='study')filterLibrary();travel(d.tab)}
+ else if(d.category){filters[tab]=d.category;filterLibrary()}
+ else if(d.atlasEntry!=null&&!solo){pendingAtlas=indexEntries[+d.atlasEntry];pendingMap=null;travel('')}
+ else if(d.map!=null){pendingAtlas=null;pendingMap=+d.map;travel('')}
+ else if('back' in d)home()
+ else if('return' in d)travel('')
+})
+// Holding Enter through a re-render must not activate the next control.
+document.addEventListener('keydown',e=>{
+ if(e.repeat&&e.key==='Enter'&&(inStudy||document.body.classList.contains('quick'))){
+   e.preventDefault();e.stopPropagation()
+ }
+},true)
+initTopic()
+observeResults()
+window.addEventListener('hashchange',route)
+route()
+
+})();
+</script>
+</html>
