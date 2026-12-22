@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pathway Detective</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MCAT Study Hub</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#192942;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--blue:#5145cf;--muted:#596983;--border:#dbe1ec}
 button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--border);border-radius:12px;padding:11px 15px;font-weight:600;transition:.15s}
@@ -666,11 +666,10 @@ body.quick #card .notice p{margin-top:5px;color:inherit}
 </style><style>body.psych #studio,body.psych main,body.psych header,#psyRoot[hidden]{display:none!important}
 body.psych{overflow:auto;height:auto;overscroll-behavior:auto}
 #mast nav button{white-space:nowrap;padding:11px 13px}
-#mast #openPsych,#mast #openPassages{color:#116457}
 @media(max-width:1260px){#mast nav button{padding:10px 8px;gap:5px;font-size:13px}#status span{display:none}}
 @media(max-width:1020px){#mast #studioNav button svg{display:none}#mast nav button{padding:10px 7px}}
 @media(max-width:860px){#mast nav button{flex:1;font-size:12px;padding:10px 3px}}
-@media(max-width:535px){#studio{grid-template-rows:138px minmax(0,1fr)}#mast #studioNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}#mast #studioNav button{padding:8px 2px;min-height:34px}}
+@media(max-width:535px){#studio{grid-template-rows:100px minmax(0,1fr)}#mast #studioNav{display:grid;grid-template-columns:1fr 1fr 1.5fr 1.3fr;gap:1px}#mast #studioNav button{padding:8px 1px;min-height:38px;font-size:clamp(11px,3.35vw,13px)}}
 @media(max-height:540px) and (min-width:536px) and (max-width:860px){#studio{grid-template-rows:86px minmax(0,1fr)}#mast nav button{padding:7px 1px}#mast .wordmark svg{height:26px}}
 #mast #openStudy{white-space:nowrap;display:inline-flex;align-items:center;background:#e3f3e9;color:#125c50;font-size:13px;padding:10px 13px;border:1px solid #c7e8d9}
 #mast #openStudy:hover{background:#c3efdb}
@@ -689,10 +688,10 @@ body.psych{overflow:auto;height:auto;overscroll-behavior:auto}
  #paper .selected,#paper .traced,#paper :focus-visible,#studio button:focus-visible,#laneList .current{outline:3px solid Highlight}
  #laneList .current,#studioNav .selected{text-decoration:underline}
 }
-</style><div id="studio">
+</style><div id="studio" style="visibility:hidden">
 <div id="mast"><div class="center wordmark"><button id="jump" class="plain" aria-controls="left" aria-expanded="false" onclick="toggleLeft()" aria-label="Pathway menu">☰</button>
 <svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" fill="#0e6056" rx="12"/><g fill="none" stroke="#c5f5bc" stroke-width="2.5"><path d="M8 26Q9 16 17 20T30 12M18 20L14 11M24 21L29 29"/><g fill="#fff"><circle cx="9" cy="26" r="2.6"/><circle cx="14" cy="10" r="3"/><circle cx="30" cy="11" r="3"/><circle cx="29" cy="29" r="3"/></g></g></svg>Pathway Detective</div>
-<nav id="studioNav" aria-label="Study mode"></nav><div class="center"><button id="openStudy" onclick="location.hash='study'">Study hub</button><div id="status" role="status"></div><button class="plain" id="studioHelp" onclick="manual()" aria-label="Instructions"></button></div></div>
+<nav id="studioNav" aria-label="Study mode"></nav><div class="center"><button id="openStudy" onclick="location.hash='study'">Study Hub</button><div id="status" role="status"></div><button class="plain" id="studioHelp" onclick="manual()" aria-label="Instructions"></button></div></div>
 <div id="workspace"><aside id="left" aria-label="Pathway menu"><select id="subject" aria-label="System"></select><button id="findPath" onclick="openIndex()" aria-keyshortcuts="Control+k Meta+k" aria-label="Find a pathway or label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Find a pathway<kbd id="findHint">⌘ K</kbd></button><div id="cover"></div><button id="homeButton" onclick="homeFlow()">Metabolism overview</button><div class="label">Pathways</div><div id="laneList"></div><div id="overview"><button onclick="fitAll()">View whole map</button></div></aside>
 <span id="canvasStatus" role="status"></span><span hidden id="buildKeyHelp">Arrow keys move between labels. Enter opens search. Escape returns to the map.</span><section id="stage"><nav id="atlasTrace" aria-label="Step through pathway" hidden>
 <button id="tracePrev" aria-label="Previous pathway step" title="Previous step (←)" onclick="traceMove(-1)">←</button>
@@ -2169,7 +2168,7 @@ $('overview').hidden=mode===1||overviewOpen
 $('overview').firstElementChild.textContent=bookId===0&&mode===0?'← Metabolism overview':'View whole map'
 $('homeButton').hidden=bookId!==0||mode!==0
 $('homeButton').classList.toggle('atHome',overviewOpen)
-$('studioNav').innerHTML=modes2.map((s,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="setMode('+i+')">'+icon(['atlas','grid','free','challenge'][i])+s+'</button>').join('')+'<button id="openPsych" onclick="location.hash=&quot;psych&quot;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Psych/Soc</button><button id="openPassages" onclick="location.hash=&quot;passage&quot;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5q4-2 9 0 5-2 9 0v15q-4-2-9 0-5-2-9 0zM12 5v15"/></svg>Passages</button>'
+$('studioNav').innerHTML=modes2.map((s,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="setMode('+i+')">'+icon(['atlas','grid','free','challenge'][i])+s+'</button>').join('')
 $('subject').value=bookId
 let cnt=routes().map((l,i)=>completed(i)),tot=routes().map(l=>parts(l).length),add=a=>a.reduce((x,y)=>x+y,0)
 $('cover').innerHTML=art+'<div id="caption"><b>'+add(cnt)+'<small style="font-size:15px;font-weight:500;color:#b4e6d4"> / '+add(tot)+'</small></b>'+(mode===2?'Blank canvas':'Rebuild')+' progress</div>'
@@ -4352,6 +4351,29 @@ footer{text-align:center;padding:30px 0 0;color:var(--muted);font-size:13px}
  .p-head nav button{padding:0;font-size:12px}
 }
 
+
+/* The home button stays available while the activity fills a small screen. */
+.p-head .p-brand{white-space:nowrap}
+.p-head nav button{white-space:nowrap;padding-inline:10px}
+.p-head nav [data-tab="lab"]{margin-left:6px;background:#e8e7fb;color:#494484}
+.p-head nav [data-tab="lab"]:hover{background:#dad7f7}
+.p-head nav [data-tab="lab"][aria-current]{background:#524c93;color:white}
+.p-mobile-return{display:none}
+@media(max-width:1210px){.p-head nav button{padding-inline:9px}.p-head nav button svg{display:none}}
+@media(max-width:1030px){
+ .p-head{flex-wrap:wrap;gap:6px;padding:8px 0;min-height:58px}
+ .p-head nav{order:3;width:100%}
+ .p-head nav button{flex:1;padding-inline:5px;min-height:40px}
+}
+@media(max-width:850px){.p-mobile-return{display:flex}}
+@media(max-width:735px){
+ .p-head nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .p-head nav button{white-space:normal;text-align:center;line-height:1.15;padding:4px 3px;font-size:13px;min-height:42px}
+ .p-head nav [data-tab="lab"]{margin:0}
+ .p-head .p-brand{font-size:18px}
+ .p-head .p-brand>span{width:34px;height:34px}
+}
+@media(max-width:380px){.p-head nav button{font-size:12px}.p-head .p-count{font-size:12px}}
 
 #p-back:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:8px}
 .p-plan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,1fr);gap:42px;padding:29px clamp(22px,3.8vw,50px);background-image:radial-gradient(circle at 85% 40%,#2c897346,transparent 52%),radial-gradient(#ffffff14 1px,transparent 1.1px);background-size:100% 100%,17px 17px}
@@ -12821,7 +12843,7 @@ function mixProgress(hub=false){
 }
 function mixText(text){return text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function startMix(variant){
- back.innerHTML='<button data-back class="p-back">'+glyph('back')+'Study hub</button>'
+ back.innerHTML='<button data-back class="p-back">'+glyph('back')+'Study Hub</button>'
  const all=new Map(deckEntries().map(e=>[e.id,e]))
  readMix()
  let s=(variant==='results'&&readMixSet(true))||readMixSet()||newMixSet(variant==='retry')
@@ -12888,7 +12910,7 @@ function startMix(variant){
   }).join('')
   area.innerHTML='<div class="mx-wrap"><div class="mx-header"><h1 tabindex="-1">'+(s.retry?'Retry':'Mixed practice')+' · '+score+'/'+s.items.length+' correct</h1></div>'+
    '<div class="panel mx-results"><p>Open a question to review the explanation or try the related activity. Your activity scores stay separate.</p>'+
-   '<div class="mx-rows">'+reviews+'</div>'+mixProgress()+'<div class="mx-controls"><button class="primary" data-again-mix>'+(readMixSet()?'Resume current mix':'Try another five')+glyph('arrow')+'</button><button class="secondary" data-back>Study hub</button></div></div>'+notice()+'</div>'
+   '<div class="mx-rows">'+reviews+'</div>'+mixProgress()+'<div class="mx-controls"><button class="primary" data-again-mix>'+(readMixSet()?'Resume current mix':'Try another five')+glyph('arrow')+'</button><button class="secondary" data-back>Study Hub</button></div></div>'+notice()+'</div>'
   focusStart('h1')
  }
  function answer(i){
@@ -12985,18 +13007,19 @@ function hub(){
  const reviewCount=misses.length+(mixPending?1:0)
  const sectionsList=[
  ['science','Science games','Chem/Phys & Bio/Biochem','Explore proteins, inheritance, hormones, circuits, fluids and lenses.','circuit'],
- ['lab','Psych Lab','Psych/Soc','Run an experiment and interpret the results.','stroop'],
- ['grid','Concept grids','Psych/Soc','Compare similar concepts by sorting short examples.','operant'],
+ ['grid','Psych/Soc Grids','Concept practice','Compare similar concepts by sorting short examples.','operant'],
  ['case','Change the story','Psych/Soc','Identify what explains a behavior. Change one clue and rethink your answer.','crowd'],
  ['passage','Science passages','Science reasoning','Interpret a table, critique an experiment and use the result to make a prediction.','inference','Science'],
  ['passage','CARS passages','Critical analysis','Read a short essay. Defend an interpretation using evidence from the text.','varnish','CARS']]
  area.innerHTML='<div class="p-hero p-plan"></div>'+
  '<div class="p-hub-tools"><div class="p-search" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="p-finder" type="search" aria-label="Find a topic or activity" placeholder="Find a topic or activity" autocomplete="off"><button type="button" data-clean-query hidden>Clear</button></div>'+(reviewCount?'<button class="secondary" data-see-review>Review'+(mixPending?'':' ('+misses.length+')')+glyph('arrow',15)+'</button>':'')+'</div><div class="p-sr" id="p-search-status" role="status"></div><div class="p-hits" hidden></div><div class="p-groups">'+
- draftLinks(passages)+'<div class="p-line p-list"><h2>Choose a session</h2><button class="p-back" data-return>Return to '+(document.body.classList.contains('quick')?'Challenges':modes2[mode])+glyph('arrow')+'</button></div><div class="p-cards">'+sectionsList.map(([k,title,label,desc,icon,filter],i)=>{
+ draftLinks(passages)+'<div class="p-line p-list"><h2>Choose a mode</h2></div><div class="p-cards p-modes">'+
+ '<button class="p-tile" data-return>'+miniArt('pathways',0)+'<div><div class="eyebrow">Bio/Biochem</div><h3>Pathway Detective</h3><p>Trace a pathway, then rebuild it from memory with enzymes and cofactors.</p><div class="p-tile-footer"><span>'+books.length+' systems · '+modes2.length+' modes</span>'+glyph('arrow')+'</div></div></button>'+
+ sectionsList.map(([k,title,label,desc,icon,filter],i)=>{
  let deck=sections[k].deck.filter(x=>filter==='Science'?x.table:filter==='CARS'?!x.table:true)
- return '<button class="p-tile" data-tab="'+k+'" data-filter="'+(filter||'All')+'">'+miniArt(icon,i)+'<div><div class="eyebrow">'+label+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="p-tile-footer"><span>'+deck.filter(d=>progressFor(k+'/'+d.id)).length+' / '+deck.length+' complete</span>'+glyph('arrow')+'</div></div></button>'
+ return '<button class="p-tile" data-tab="'+k+'" data-filter="'+(filter||'All')+'">'+miniArt(icon,i+1)+'<div><div class="eyebrow">'+label+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="p-tile-footer"><span>'+deck.filter(d=>progressFor(k+'/'+d.id)).length+' / '+deck.length+' complete</span>'+glyph('arrow')+'</div></div></button>'
  }).join('')+'</div></div>'+
- '<div class="p-line p-list"><h2>Pathway maps</h2></div><div class="p-maps">'+modes2.map((label,i)=>'<button class="secondary" data-map="'+i+'">'+label+glyph('arrow',16)+'</button>').join('')+'</div>'+
+ '<div class="p-line p-list"><h2>Pathway Detective shortcuts</h2></div><div class="p-maps">'+modes2.map((label,i)=>'<button class="secondary" data-map="'+i+'">'+label+glyph('arrow',16)+'</button>').join('')+'</div>'+
  '<div class="p-line p-list"><h2 id="p-missed" tabindex="-1">Review and replay</h2></div>'+mixProgress(true)+(misses.length?'<div class="p-cards">'+misses.map(({d,id,footer},i)=>card(d,i,id,footer||missedLabel(progressFor(id),d))).join('')+'</div>':'<p>'+(all.some(x=>progressFor(x.id))?(mixPending?'No other activities to review.':'Your review list is clear.'):'Activities with missed questions will appear here after you check your answers.')+'</p>')+
  '<footer>These are original study activities. Scores reflect practice only. '+saveMessage()+' <button data-open-copy>Save or import progress</button></footer>'
  showPlan()
@@ -13120,7 +13143,7 @@ function showPlan(){
  const btn=(todo.length?reviewAction(next):!unplayed.length?'Revisit':progress?'Continue with':'Try')
  const node=area.querySelector('.p-plan')
  // Keep the native control mounted when switching topics by keyboard.
- if(!node.firstElementChild)node.innerHTML='<div class="p-plan-info"><div class="eyebrow">Pathway Detective</div><h1>MCAT study hub</h1><p></p><div class="mx-actions"><button class="primary"></button>'+mixButton()+'</div></div><div class="p-route"><label for="p-topic">Study by topic</label><select id="p-topic">'+['Psych/Soc','Bio/Biochem','Chem/Phys','CARS'].map((group,j)=>{
+ if(!node.firstElementChild)node.innerHTML='<div class="p-plan-info"><h1>MCAT Study Hub</h1><p></p><div class="mx-actions"><button class="primary"></button>'+mixButton()+'</div></div><div class="p-route"><label for="p-topic">Study by topic</label><select id="p-topic">'+['Psych/Soc','Bio/Biochem','Chem/Phys','CARS'].map((group,j)=>{
   const labels=paths.filter(p=>p.key==='cars'?j===3:['acid','circuits','fluids','water','mixtures','optics'].includes(p.key)?j===2:['feedback','heart','proteins','enzymes','inheritance','muscle','metabolic'].includes(p.key)?j===1:j===0)
   return '<optgroup label="'+group+'">'+labels.map(p=>'<option value="'+p.key+'">'+p.title+'</option>').join('')+'</optgroup>'
  }).join('')+'</select><div class="p-path"><button class="p-fold" aria-controls="p-stops" aria-expanded="false"></button><div id="p-stops" aria-live="polite"></div></div></div>'
@@ -13194,14 +13217,16 @@ function findSessions(text){
  tags['ir-signals']='organic chemistry spectroscopy IR functional groups infrared spectra'
  tags['silica-plate']='TLC organic chemistry chromatography separations retention factor'
  const hits=deckEntries().filter(({d,id,k})=>{
-  const keys=[d.title,d.tag,d.desc,sections[k].label,tags[d.id],...paths.filter(p=>p.items.some(e=>e.id===id)).map(p=>p.title)]
+  const keys=[d.title,d.tag,d.desc,sections[k].label,sections[k].title,tags[d.id],...paths.filter(p=>p.items.some(e=>e.id===id)).map(p=>p.title)]
   if(k==='case')keys.push(...d.items.flat(Infinity))
   if(k==='grid')keys.push(...d.names,...d.axes)
   if(k==='passage')keys.push(...d.text,...d.qs.flat())
   const corpus=words(keys.join(' '))
   return query.every(w=>corpus.includes(w))
  })
- const maps=atlasMatches(text.trim()),total=maps.length+hits.length
+ const maps=atlasMatches(text.trim())
+ if(query.every(w=>'pathway detective atlas rebuild blank canvas challenges'.includes(w)))maps.unshift('<button data-return><b>Pathway Detective</b><br>Atlas, Rebuild, Blank canvas and Challenges</button>')
+ const total=maps.length+hits.length
  const groupLinks=arr=>'<div class="p-atlas-matches">'+arr.join('')+'</div>'
  const links=maps.length?groupLinks(maps.slice(0,3))+(maps.length>3?'<details><summary>More pathways ('+(maps.length-3)+')</summary>'+groupLinks(maps.slice(3))+'</details>':''):''
  status.textContent=total?total+(total===1?' match':' matches'):'No matches. Try “memory”, “enzyme” or “circuits”.'
@@ -13539,6 +13564,7 @@ function updateReview(id,remaining,stamp,attempted){
  renderBar()
 }
 const glyphs={
+pathways:'M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M15 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 5h8M6.5 8l4 8M17.5 8l-4 8',
 study:'M3 10L12 3l9 7v11h-6v-7H9v7H3Z',
 science:'M3 12h4l3-9 4 18 3-9h4',
 lab:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
@@ -13558,6 +13584,7 @@ function miniArt(id,index){
  const word=(text,y,fill=c,size=17)=>'<text x="48" y="'+y+'" fill="'+fill+'" font-weight="800" text-anchor="middle" font-size="'+size+'">'+text+'</text>'
  const rect=(x,y,w,h,r,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>'
  switch(id){
+ case 'pathways':parts=path('M14 40H34L54 16H82M34 40L54 64H82')+dot(14,40,8,c)+dot(34,40,6,a)+dot(57,16,8,c)+dot(57,64,8,c)+dot(82,16,7,a)+dot(82,64,7,a);break
  case 'lens':case 'optics':parts=path('M47 9Q27 40 47 71Q67 40 47 9Z',c,'white')+path('M11 23H47L84 57M11 57H47L84 23',a,'none',3.5)+dot(65.5,40,4,c);break
  case 'family':case 'pattern':parts=path('M29 20H68M48 20V40M24 54V40H72V54M48 40V54')+rect(19,10,20,20,3,c)+dot(67,20,11,a)+dot(24,60,9,c)+rect(40,52,16,16,2,'white')+dot(72,60,9,a);break
  case 'frequencies':parts=Array.from({length:15},(_,n)=>dot(18+n%5*15,20+Math.floor(n/5)*19,6,[0,3,5,8,10].includes(n)?c:[1,4,12].includes(n)?'white':a)).join('');break
@@ -13606,27 +13633,32 @@ function poster(type){
  return '<svg class="p-poster" viewBox="0 0 284 184" aria-hidden="true"><circle cx="142" cy="92" r="83" fill="#ffffff" opacity=".09"/><ellipse cx="142" cy="92" rx="140" ry="54" transform="rotate(-18 142 92)" stroke="#a1dac6" stroke-dasharray="4 6" fill="none"/><g transform="rotate(-9 142 92)">'+obj+'</g><path d="M36 41v22M25 52h22m191 67v24m-12-12h24" stroke="#c9f9ac" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="131" r="7" fill="#ffad80"/><circle cx="238" cy="52" r="8" fill="#ac9ffd"/></svg>'
 }
 const sections={
- study:{label:'Study hub',title:'MCAT study hub',deck:[]},
+ study:{label:'Study Hub',title:'MCAT Study Hub',deck:[]},
  science:{label:'Science',title:'Science games',deck:scienceGames,desc:'Explore a model, make a prediction and use the evidence to check it.',run:startScience,noun:'games'},
- grid:{label:'Grids',title:'Concept grids',deck:grids,desc:'Sort eight examples into four cells. Use both clues to separate terms that sound alike.',run:startGrid,noun:'grids'},
+ grid:{label:'Psych/Soc Grids',title:'Psych/Soc Grids',deck:grids,desc:'Sort eight examples into four cells. Use both clues to separate terms that sound alike.',run:startGrid,noun:'grids'},
  case:{label:'Cases',title:'Change the story',deck:cases,desc:'Read a scene, name the concept, then change one detail to make a different explanation fit.',run:startCase,noun:'case sets'},
- lab:{label:'Psych Lab',title:'Psych Lab',deck:[...labs,thresholdLab.item,rewardLab.item,researchLab.item,perceptionLab.item],desc:'Try a short experiment, inspect your own results and apply the idea to a new situation.',run:id=>id===thresholdLab.item.id?thresholdLab.start():id===rewardLab.item.id?rewardLab.start():id===researchLab.item.id?researchLab.start():id===perceptionLab.item.id?perceptionLab.start():startLab(id),noun:'experiments'},
+ lab:{label:'Experiments',title:'Psych Lab',deck:[...labs,thresholdLab.item,rewardLab.item,researchLab.item,perceptionLab.item],desc:'Try a short experiment, inspect your own results and apply the idea to a new situation.',run:id=>id===thresholdLab.item.id?thresholdLab.start():id===rewardLab.item.id?rewardLab.start():id===researchLab.item.id?researchLab.start():id===perceptionLab.item.id?perceptionLab.start():startLab(id),noun:'experiments'},
  passage:{label:'Passages',title:'Passage practice',deck:passages,desc:'Practice with a short science study or a CARS essay. Flag questions, cross out options and review the evidence behind each answer.',run:startPassage,noun:'passages'}
 }
 function renderBar(){
  const list=tab==='study'?deckEntries().map(x=>x.id):sections[tab].deck.map(x=>tab+'/'+x.id)
  const size=list.length,complete=list.filter(id=>progressFor(id)).length
- topbar.innerHTML='<div class="p-limit p-head">'+(solo?'<button class="p-brand" data-tab="lab"><span>'+glyph('lab',25)+'</span>Psych Lab</button>':'<button class="p-back" data-return>'+glyph('back')+'<span>'+(document.body.classList.contains('quick')?'Challenges':'Pathway Detective')+'</span></button>')+
- (!solo?'<nav aria-label="Practice">'+Object.entries(sections).map(([k,v])=>'<button data-tab="'+k+'" '+(k===tab?'aria-current="page"':'')+'>'+glyph(k)+v.label+'</button>').join('')+'</nav>':'')+
- progressButton(complete,size)+'</div>'
+ const brand=solo?'lab':'study'
+ const home='<button class="p-brand" data-tab="'+brand+'" '+(tab===brand&&!game?'aria-current="page"':'')+'><span>'+glyph(brand,23)+'</span>'+(solo?'Psych Lab':'Study Hub')+'</button>'
+ const nav=solo?'':'<nav aria-label="Practice"><button data-return>'+glyph('pathways')+'Pathway Detective</button>'+
+  ['science','grid','case','passage','lab'].map(k=>'<button data-tab="'+k+'" '+(k===tab?'aria-current="page"':'')+'>'+glyph(k)+sections[k].label+'</button>').join('')+'</nav>'
+ topbar.innerHTML='<div class="p-limit p-head">'+home+nav+progressButton(complete,size)+'</div>'
 }
 function route(){
  let [kind,id,variant]=location.hash.slice(1).split('/')
  if(kind==='psych')kind='grid'
  if(solo&&kind!=='lab'){kind='lab';id=''}
- if(!solo&&!Object.hasOwn(sections,kind)){
+ if(!solo&&kind!=='pathways'&&!Object.hasOwn(sections,kind)){kind='study';id=''}
+ if(kind==='pathways'){
+ document.title='Pathway Detective'
+ cameFromMap=true
  if(inStudy){
- clean();host.hidden=true;document.body.classList.remove('psych');document.title='Pathway Detective';inStudy=false
+ clean();host.hidden=true;document.body.classList.remove('psych');inStudy=false
  if(savedWidth!==window.innerWidth||savedHeight!==window.innerHeight)window.dispatchEvent(new Event('resize'))
  if(pendingAtlas){
  const dest=pendingAtlas;pendingAtlas=null
@@ -13642,11 +13674,12 @@ function route(){
  if(m===3)return
  }
  if(document.body.classList.contains('quick')){challengeGo(false);return}
- document.getElementById(tab==='passage'?'openPassages':tab==='study'||tab==='science'?'openStudy':'openPsych')?.focus({preventScroll:true})
+ document.getElementById('openStudy')?.focus({preventScroll:true})
  }
  return
  }
  if(!inStudy){savedWidth=innerWidth;savedHeight=innerHeight}
+ const fromMap=!solo&&!inStudy&&cameFromMap
  const wasPlaying=inStudy&&game,wasTab=tab
  if(inStudy&&!game)scrolls[tab]=scrollY
  clean();inStudy=true;host.hidden=false;document.body.classList.add('psych')
@@ -13654,9 +13687,9 @@ function route(){
  if(!solo)readMix()
  tab=kind;const t=sections[kind],mix=kind==='study'&&id==='mix',item=mix?{title:'Mixed practice'}:t.deck.find(x=>x.id===id)
  game=item?kind+'/'+id:'';host.toggleAttribute('data-playing',!!game)
- document.title=(item?item.title+' · ':'')+t.title+(solo?'':' | Pathway Detective')
+ document.title=(item?item.title+' · ':'')+t.title+(solo||tab==='study'?'':' | MCAT Study Hub')
  renderBar()
- back.innerHTML=item?'<button data-back class="p-back">'+glyph('back')+'All '+t.noun+'</button>'+(solo?'':'<button class="p-back" data-tab="study">'+glyph('study',16)+'Study hub</button>'):''
+ back.innerHTML=item?'<button data-back class="p-back">'+glyph('back')+'All '+t.noun+'</button>'+(fromMap?'<button class="p-back p-mobile-return" data-return>'+glyph('back',16)+(document.body.classList.contains('quick')?'Challenges':'Pathway Detective')+'</button>':''):''
  if(mix){
   lastGame=game
   startMix(variant)
@@ -13694,7 +13727,7 @@ function route(){
  if(target&&(target.getBoundingClientRect().bottom>innerHeight||target.getBoundingClientRect().top<0))target=null
  if(!root.activeElement||!area.contains(root.activeElement))(target||area).focus({preventScroll:true})
 }
-let savedWidth,savedHeight,pendingMap,pendingAtlas,passageOrigin=null
+let savedWidth,savedHeight,pendingMap,pendingAtlas,passageOrigin=null,cameFromMap=false
 function clean(){
  root.querySelector('#p-backup')?.close()
  stopGrid();stopCase();stopLab();thresholdLab.stop();rewardLab.stop();researchLab.stop();perceptionLab.stop();stopPassage();stopScience()
@@ -13713,10 +13746,10 @@ root.addEventListener('click',e=>{
  }
  else if(d.tab){filters[d.tab]=d.filter||'All';if(d.tab===tab&&!game&&tab!=='study')filterLibrary();travel(d.tab)}
  else if(d.category){filters[tab]=d.category;filterLibrary()}
- else if(d.atlasEntry!=null&&!solo){pendingAtlas=indexEntries[+d.atlasEntry];pendingMap=null;travel('')}
- else if(d.map!=null){pendingAtlas=null;pendingMap=+d.map;travel('')}
+ else if(d.atlasEntry!=null&&!solo){pendingAtlas=indexEntries[+d.atlasEntry];pendingMap=null;travel('pathways')}
+ else if(d.map!=null){pendingAtlas=null;pendingMap=+d.map;travel('pathways')}
  else if('back' in d)home()
- else if('return' in d)travel('')
+ else if('return' in d)travel('pathways')
 })
 // Holding Enter through a re-render must not activate the next control.
 document.addEventListener('keydown',e=>{
@@ -13728,6 +13761,7 @@ initTopic()
 observeResults()
 window.addEventListener('hashchange',route)
 route()
+if(!solo)document.getElementById('studio').style.visibility=''
 
 })();
 </script>

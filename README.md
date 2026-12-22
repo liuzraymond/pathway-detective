@@ -1,19 +1,20 @@
 # Pathway Detective
 
-[Open the map](https://liuzraymond.github.io/pathway-detective/) · [Browse the Study hub](https://liuzraymond.github.io/pathway-detective/#study) · [Play Psych Lab](https://liuzraymond.github.io/pathway-detective/Psych-Lab.html)
+[Open MCAT Study Hub](https://liuzraymond.github.io/pathway-detective/) · [Pathway Detective](https://liuzraymond.github.io/pathway-detective/#pathways) · [Experiments](https://liuzraymond.github.io/pathway-detective/#lab) · [Standalone Psych Lab](https://liuzraymond.github.io/pathway-detective/Psych-Lab.html)
 
 Practice for the MCAT by rebuilding pathways from memory, running short psychology experiments and working through passages across all four sections.
 
 ## Where to start
 
-- **Atlas** lets you trace a pathway. Select a branch to see its reactions.
-- **Rebuild** lets you fill in missing molecules, enzymes and cofactors. Use **Connections** in metabolism to jump between pathways.
-- **Blank canvas** lets you place pieces freely or follow a suggested layout.
-- **Challenges** has 37 puzzles about missing labels, changes in a pathway and hidden faults.
-- **Study hub** groups 64 activities by topic. Search for a concept, try five mixed questions or revisit missed questions.
-- **Psych Lab** has 12 experiments. Play them in the Study hub or open the standalone game.
+The site opens in **Study Hub**. Search for a topic, start five mixed questions or scroll to **Choose a mode**.
 
-For a first session, choose **Signal detection** in the Study hub. Try spotting a faint ring in a field of dots, sort hits and false alarms, then adjust a bird call detector. Finish with **The missing ticket** to test the same idea in a passage.
+- [Pathway Detective](https://liuzraymond.github.io/pathway-detective/#pathways) opens the maps. Trace a reaction in **Atlas**, fill in enzymes and cofactors in **Rebuild**, draw from memory in **Blank canvas** or solve one of 37 **Challenges**.
+- [Science](https://liuzraymond.github.io/pathway-detective/#science) has interactive models for biology, biochemistry, chemistry and physics.
+- [Psych/Soc Grids](https://liuzraymond.github.io/pathway-detective/#grid) lets you sort examples and compare related concepts. In [Cases](https://liuzraymond.github.io/pathway-detective/#case), change one clue and reconsider what explains a behavior.
+- [Passages](https://liuzraymond.github.io/pathway-detective/#passage) has 26 original passages across all four MCAT sections.
+- The [Experiments](https://liuzraymond.github.io/pathway-detective/#lab) tab opens all 12 Psych Lab experiments.
+
+For a first session, choose **Signal detection** in the Study Hub. Try spotting a faint ring in a field of dots, sort hits and false alarms, then adjust a bird call detector. Finish with **The missing ticket** to test the same idea in a passage.
 
 ## Offline play and progress
 
