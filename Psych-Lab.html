@@ -1930,7 +1930,7 @@ const soloTopics=[
 let chosenTopic='',searchText=''
 function initTopic(){if(!solo)try{
  const k=localStorage.getItem('pd-topic-1')
- if(topicPaths.some(p=>p[0]===k)){chosenTopic=k;topicExpanded=true}
+ if(k==='pathways'||topicPaths.some(p=>p[0]===k)){chosenTopic=k;topicExpanded=true}
 }catch{}}
 function rememberTopic(key){
  chosenTopic=key
@@ -1955,6 +1955,16 @@ function pathButton(x,n){
  const label=pending?reviewAction(pending):count?'Done':x.d.time
  return '<button class="p-stop" data-game="'+(pending?.id||x.id)+'"><span class="p-step '+(pending?'p-due':count?'p-did':'')+'">'+(pending?'↻':count?'✓':n+1)+'</span><span><small>'+sections[x.k].label+'</small><b>'+x.d.title+'</b></span><span>'+label+'</span></button>'
 }
+const mapPlan=[
+ ['Glycolysis','Glucose → pyruvate'],
+ ['Pyruvate dehydrogenase','Pyruvate → acetyl-CoA'],
+ ['Citric acid cycle','NADH and FADH₂ production'],
+ ['Electron transport','Electrons from NADH to oxygen']
+]
+function mapStop([label,detail],n){
+ const entry=indexEntries.findIndex(x=>x.a===0&&x.label===label)
+ return '<button class="p-stop" data-atlas-entry="'+entry+'"><span class="p-step">'+(n+1)+'</span><span><small>'+detail+'</small><b>'+label+'</b></span><span>'+glyph('arrow',16)+'</span></button>'
+}
 let topicExpanded=false
 function showPlan(){
  const all=deckEntries(),paths=studyPaths(),pending=pendingWork(all),missing=all.filter(x=>!progressFor(x.id))
@@ -1965,6 +1975,7 @@ function showPlan(){
   const recent=followTopic(last.id)
   if(recent?.items.some(x=>!progressFor(x.id)))path=recent
  }
+ const featureMap=chosenTopic==='pathways'||(!chosenTopic&&!path)
  path=path||paths.find(p=>p.items.some(x=>!progressFor(x.id)))||paths[0]
  const todo=pendingWork(path.items),unplayed=path.items.filter(x=>!progressFor(x.id))
  const next=todo[0]||unplayed[0]||path.items[0]
@@ -1974,12 +1985,11 @@ function showPlan(){
  const btn=(todo.length?reviewAction(next):!unplayed.length?'Revisit':progress?'Continue with':'Try')
  const node=area.querySelector('.p-plan')
  // Keep the native control mounted when switching topics by keyboard.
- if(!node.firstElementChild)node.innerHTML='<div class="p-plan-info"><h1>MCAT Study Hub</h1><p></p><div class="mx-actions"><button class="primary"></button>'+mixButton()+'</div></div><div class="p-route"><label for="p-topic">Study by topic</label><select id="p-topic">'+['Psych/Soc','Bio/Biochem','Chem/Phys','CARS'].map((group,j)=>{
+ if(!node.firstElementChild)node.innerHTML='<div class="p-plan-info"><h1>MCAT Study Hub</h1><p></p><div class="mx-actions"><button class="primary"></button>'+mixButton()+'</div></div><div class="p-route"><label for="p-topic">Study by topic</label><select id="p-topic"><option value="pathways">Pathway Detective</option>'+['Psych/Soc','Bio/Biochem','Chem/Phys','CARS'].map((group,j)=>{
   const labels=paths.filter(p=>p.key==='cars'?j===3:['acid','circuits','fluids','water','mixtures','optics'].includes(p.key)?j===2:['feedback','heart','proteins','enzymes','inheritance','muscle','metabolic'].includes(p.key)?j===1:j===0)
   return '<optgroup label="'+group+'">'+labels.map(p=>'<option value="'+p.key+'">'+p.title+'</option>').join('')+'</optgroup>'
  }).join('')+'</select><div class="p-path"><button class="p-fold" aria-controls="p-stops" aria-expanded="false"></button><div id="p-stops" aria-live="polite"></div></div></div>'
- node.querySelector('#p-topic').value=path.key
- const featureMap=next.id==='lab/signal'&&!todo.length&&!progress
+ node.querySelector('#p-topic').value=featureMap?'pathways':path.key
  node.querySelector('.p-plan-info p').textContent=featureMap?'Follow a molecule through a pathway, then rebuild each step from memory.':lead
  const cta=node.querySelector('.primary')
  cta.toggleAttribute('data-return',featureMap)
@@ -1990,11 +2000,11 @@ function showPlan(){
  const duration=path.items.reduce((t,x)=>t+parseInt(x.d.time,10),0)
  function describe(){
    fold.setAttribute('aria-expanded',topicExpanded)
-   fold.innerHTML='<span>'+(topicExpanded?'Hide':'View')+' '+path.items.length+' activities · '+duration+' min</span>'+glyph('arrow',16)
+   fold.innerHTML='<span>'+(topicExpanded?'Hide':'View')+' '+(featureMap?mapPlan.length+' pathway steps':path.items.length+' activities · '+duration+' min')+'</span>'+glyph('arrow',16)
  }
  fold.onclick=()=>{topicExpanded=!topicExpanded;describe()}
  describe()
- node.querySelector('#p-stops').innerHTML=path.items.map(pathButton).join('')
+ node.querySelector('#p-stops').innerHTML=featureMap?mapPlan.map(mapStop).join(''):path.items.map(pathButton).join('')
 }
 function afterActivity(id){
  const path=followTopic(id)
