@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pathway Detective</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#192942;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--blue:#5145cf;--muted:#596983;--border:#dbe1ec}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--border);border-radius:12px;padding:11px 15px;font-weight:600;transition:.15s}
+button:hover{border-color:#8c82ec;background:#f7f6ff}button:active{transform:scale(.98)}:focus-visible{outline:3px solid #988bf5;outline-offset:2px}
+header,.row,nav,.center,.icon{display:flex;align-items:center}header,.row{justify-content:space-between;gap:10px}header{padding:15px 3.6%;background:white;border-bottom:1px solid var(--border)}
+.logo{font-size:21px;letter-spacing:-.9px;font-weight:800;gap:10px}.logo span{color:var(--blue)}
+nav{background:#f1f3f9;padding:4px;border-radius:14px;gap:3px}nav button,.plain{border:none;background:none;color:var(--muted);font-size:14px}
+nav button,.center{gap:8px;justify-content:center;display:flex;align-items:center}
+nav button{padding:10px 22px}nav .on{background:white;color:var(--blue);box-shadow:0 2px 5px #1929421a}
+.icon{justify-content:center}button svg{flex-shrink:0}.progress{border:none;font-size:14px;background:#fff6dc;color:#854a07}
+main{max-width:1570px;width:93%;margin:auto;padding:26px 0}.toolbar{margin-bottom:20px}h1,h2,h3,p{margin:0}h1{letter-spacing:-1px;font-size:28px}h2{font-size:24px;letter-spacing:-.7px;line-height:1.2}p{line-height:1.5;color:var(--muted)}
+#picker{font-size:24px;letter-spacing:-.7px;border:none;padding:4px 26px 4px 0;background:transparent;font-weight:750;max-width:100%}
+#rounds{display:flex;gap:6px}#rounds button{font-size:13px;width:34px;height:34px;padding:0;border-radius:10px}
+#rounds .done{color:#06745c;background:#def8ea}#rounds .active{color:white;background:var(--blue);border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,29vw,430px);gap:20px;align-items:stretch}
+.map,.card,dialog{background:white;border:1px solid var(--border);box-shadow:0 4px 12px #21365706;border-radius:21px;overflow:hidden}
+.map{display:flex;flex-direction:column;background:radial-gradient(#e0e5ef .95px,transparent 1px) 0 0/18px 18px,#fff;position:relative}
+.mapbar{padding:15px 19px 0}.label{font-size:11px;letter-spacing:1.45px;font-weight:750;color:var(--muted);text-transform:uppercase}
+#viewport{overflow:auto;margin:auto 0;scrollbar-width:thin}#graph{display:block;width:100%;min-width:615px;max-height:calc(100vh - 305px);min-height:420px;margin:auto}
+.foot{padding:12px 18px;color:var(--muted);font-size:12px;background:#ffffffeb}.foot button,.square{padding:7px;border-radius:9px}
+.card{padding:25px;display:flex;flex-direction:column;gap:17px}.tag{border-radius:8px;background:#efedff;color:#5145cf;padding:7px 10px;font-size:11px;letter-spacing:1px;font-weight:750;text-transform:uppercase}
+.answers{display:grid;gap:9px}.answers button,.choice{display:flex;align-items:center;gap:12px;text-align:left;line-height:1.3;padding:12px;font-size:15px}
+.key{background:#f0f3f9;padding:5px 8px;border-radius:7px;color:#536581;font-size:13px}
+.answers button:hover .key{background:#e8e4ff;color:var(--blue)}.answers .wrong{background:#fff4ee;border-color:#ffb29c}
+.notice{font-size:14px;line-height:1.45;border-radius:12px;background:#f3f5fc;padding:13px;color:#465773}
+.success{color:#07674f;background:#e2f9ed}.error{color:#963a21;background:#fff0e9}
+.primary{background:var(--blue);color:white;border:none;padding:15px}.primary:hover{background:#4235ba}
+.bottom{margin-top:auto;padding-top:14px;border-top:1px solid #e7ebf3}
+.bottom button{padding:8px}.small{font-size:13px;color:var(--muted)}.pip{display:inline-block;height:6px;width:27px;background:#e6e9f4;border-radius:8px;margin-left:4px}.fill{background:#19aa86}
+.node{cursor:pointer}.node:hover .shape,.node:focus .shape{stroke-width:2.6}.wire{stroke-linecap:round;fill:none;stroke-width:2.6}
+.pulse{animation:halo 2.4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{50%{opacity:.35}}
+dialog{padding:25px;width:min(460px,94vw);color:inherit;max-height:90vh;overflow:auto}dialog::backdrop{background:#19244161;backdrop-filter:blur(3px)}dialog p,dialog h3,dialog button.choice{margin-top:15px}dialog .choice{width:100%}a{color:var(--blue)}
+@media(max-width:1000px){main{width:96%}.grid{gap:12px;grid-template-columns:minmax(0,1fr) 312px}.card{padding:18px}header{padding:12px 2%}nav button{padding:10px 14px}}
+@media(max-width:900px){.grid{display:flex;flex-direction:column}.map{order:0}.card{order:1;gap:12px}header{flex-wrap:wrap}nav{width:100%;order:3}nav button{flex:1}main{padding-top:15px}.toolbar{margin-bottom:12px}#picker{font-size:19px;padding-right:2px;max-width:59vw}.logo{font-size:18px}.mapbar{padding:6px 12px 0}.foot{padding:6px 10px}.foot .small{font-size:10px}#graph{min-height:0;min-width:0;max-height:47vh}.answers{grid-template-columns:1fr 1fr}.answers button{padding:9px;font-size:14px;gap:6px}h2{font-size:21px}.toolbar .label{display:none}.plain{font-size:13px}#rounds button{width:28px;height:30px}.key{padding:4px}.progress{padding:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+body{--pine:#0b554e;--teal:#117767;--ink:#173737;--paper:#f7faf8;--border:#dce7e2;--blue:#126f61;--muted:#617374;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}header{display:none}body.quick header{display:flex}body.quick #studio{display:none}body:not(.quick) main{display:none}
+button,select{border-radius:10px;letter-spacing:-.18px}
+button:hover{border-color:#8abfb1;background:#eff9f5}button:focus-visible{outline-color:#109889}button:disabled{opacity:.42;cursor:default}#studio{height:100dvh;display:grid;grid-template-rows:72px 1fr;overflow:hidden}
+#mast{z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:white;border-bottom:1px solid var(--border);gap:15px}
+.wordmark{font-weight:750;letter-spacing:-.8px;font-size:19px;white-space:nowrap;gap:10px}
+#mast nav{background:#f1f5f3;border-radius:13px;gap:1px}#mast nav button{padding:10px 16px;font-weight:580;color:#506363}#mast nav .on{color:var(--pine);box-shadow:0 1px 5px #1a39251a,0 1px 2px #1a392511}
+#mast .plain{padding:9px}#workspace{display:grid;grid-template-columns:270px 1fr;min-height:0}
+#left{z-index:3;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--border);overflow:auto;min-height:0;padding:18px 15px 12px;gap:14px}
+#subject{width:100%;font-weight:700;font-size:16px;background:#fff;padding:12px 11px}
+#cover{position:relative;min-height:130px;border-radius:15px;overflow:hidden;background:linear-gradient(125deg,#103d40,#075953);color:white}
+#cover svg{position:absolute;right:-4px;top:0;width:100%;height:100%}
+#caption{position:absolute;left:15px;bottom:14px;font-size:12px;color:#b8e7d7;font-weight:500}#caption b{display:block;font-size:30px;color:white;letter-spacing:-1px;margin:0 0 2px}
+#left .label{font-size:10px;margin:5px 6px 0;letter-spacing:1.5px}#laneList{display:grid;gap:2px}
+#laneList button{border:none;display:flex;align-items:center;gap:10px;padding:10px;text-align:left;font-weight:500;font-size:13.5px;width:100%;background:transparent;border-radius:8px}
+#laneList button:hover{background:#f6f8f7}#laneList .current{background:#e8f5ef;font-weight:650;color:#105447}
+#laneList span{margin-left:auto;font-size:11px;color:#657c79;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;flex-shrink:0;background:var(--tone);border-radius:50%}
+#stage{position:relative;min-width:0;overflow:hidden;background:radial-gradient(#cadad7 .8px,transparent .9px) 0 0/19px 19px,#f7faf9;isolation:isolate}
+#canvas{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none}#canvas:active{cursor:grabbing}
+#paper{transform-origin:0 0;position:absolute;top:0;left:0;width:0;height:0}
+#paper>*{position:absolute}#wires{overflow:visible;top:0;left:0;pointer-events:none}
+.lanehead{width:366px;display:flex;align-items:center;gap:12px;pointer-events:none}
+.lanehead strong{font-size:23px;font-weight:720;letter-spacing:-.85px}
+.badge{display:grid;place-items:center;background:var(--pale);color:var(--tone);border-radius:13px;width:43px;height:43px;font-weight:750;font-size:14px;border:1px solid var(--edge)}
+#paper button{display:flex;align-items:center;justify-content:center;white-space:nowrap;transform:translate(-50%,-50%);color:var(--ink);font-size:16px;font-weight:630;padding:4px 10px;height:48px;min-width:211px;border:1.6px solid var(--edge);background:white;border-radius:15px;box-shadow:0 3px 0 var(--pale),0 6px 14px #18382408;gap:10px}
+#paper .chem{background:linear-gradient(105deg,var(--pale),white 115%);padding:4px 18px}
+#paper button:hover{outline:2px solid var(--tone);outline-offset:2px;z-index:2}
+#paper .enz,#paper .co,#paper .bridge{height:30px;min-width:0;font-size:14px;box-shadow:none;letter-spacing:-.1px;font-weight:580;border:none;border-radius:8px;color:var(--tone);background:var(--pale)}
+#paper .co{color:#8c5011;background:#fff0d1;font-size:13px}
+#paper .bridge{font-size:12px;border:1px solid var(--edge);background:#fff;z-index:1}
+#paper .empty{background:#fff;border:1.6px dashed var(--tone);color:var(--tone);font-size:13px;min-width:208px;font-weight:500}
+#paper .empty.co{color:#90500c;border-color:#c3852f}
+#paper .selected{outline:3px solid var(--tone);outline-offset:3px;z-index:2}
+#paper .ok{box-shadow:0 0 0 3px #0ea676}#paper .bad{box-shadow:0 0 0 3px #e16243}
+.float{background:#fff;border:1px solid #dce5e2;border-radius:13px;box-shadow:0 2px 4px #233e3506,0 5px 16px #233e350a;position:absolute;z-index:2;padding:5px}
+.float button,#drawer .plain{padding:9px;color:#365753;font-size:13px;border:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px}
+#tools{left:18px;bottom:18px;display:flex;align-items:center}#tools span{font-size:12px;min-width:47px;text-align:center;font-weight:650}
+#tools hr{height:21px;margin:0 5px;border:0;border-left:1px solid var(--border)}
+#startbar{bottom:18px;right:18px;display:flex;align-items:center;gap:5px}
+#studio button.green{background:#0d6458;color:white;padding:11px 16px;display:flex;align-items:center;justify-content:center;gap:8px;border:none;font-size:14px}
+#studio button.green:hover{background:#094b40}
+#drawer{right:15px;top:15px;width:307px;padding:17px;max-height:calc(100% - 99px);overflow:auto;box-shadow:0 12px 38px #143f3514}
+#drawer h3{letter-spacing:-.5px;font-size:18px}#drawer p{font-size:13px;margin:9px 0 13px}
+#drawer input,#drawer select{border:1px solid #cbdcd6;border-radius:9px;padding:10px;width:100%;font:inherit;margin:5px 0 8px;background:white}
+#bucket{display:grid;gap:4px;max-height:35vh;overflow:auto}
+#bucket button{text-align:left;border:1px solid #dde8e4;background:#f9fbfa;color:#224b45;font-size:13px;font-weight:520;padding:9px;border-radius:7px}
+#bucket button:hover{border-color:#0c7b65;background:#edf8f2}#drawer .row{gap:6px}#drawer .row button{font-size:12px;padding:8px}
+#note{bottom:83px;left:50%;transform:translateX(-50%);padding:11px 16px;font-size:13px;background:#123d38;color:white;max-width:90%;width:max-content;pointer-events:none}
+#jump{display:none}#overview{margin-top:auto;border-top:1px solid var(--border);padding-top:10px}#overview button{font-size:13px;width:100%}
+#track{height:5px;border-radius:9px;overflow:hidden;background:#e4ede9}#track div{background:#11a381;height:100%}
+#studio .mini{font-size:12px;color:#627874;line-height:1.45}#studio .bld{font-weight:650;color:#135449}
+#status{display:flex;align-items:center;gap:9px;font-size:12px;color:#456560}
+#modehelp{font-size:12px}
+#paper .pin{cursor:move}
+#paper .pin.connecting{cursor:crosshair}
+@media(max-width:1120px){#workspace{grid-template-columns:225px 1fr}#left{padding:12px 9px}#laneList button{font-size:12px;padding:9px 5px}#mast nav button{padding:10px 9px}#mast{padding:0 12px}.wordmark{font-size:17px}#status span{display:none}#drawer{width:265px}}
+@media(max-width:860px){#studio{grid-template-rows:108px 1fr}#mast{flex-wrap:wrap;gap:0;padding:4px 9px}#mast nav{order:5;width:100%;margin-bottom:3px}#mast nav button{font-size:12px;padding:8px 4px;gap:4px}#mast nav svg{display:none}#workspace{display:block;position:relative}#left{position:absolute;inset:0 auto 0 0;width:245px;box-shadow:4px 6px 15px #18362c19}#left:not(.open){display:none}#jump{display:flex}#stage{width:100%;height:100%}#tools,#startbar{bottom:8px}#tools{left:6px}#startbar{right:6px}#tools button{padding:7px}#tools hr,#status,#flowbutton{display:none!important}#drawer{width:calc(100% - 16px);right:8px;top:auto;bottom:70px;max-height:39%}#bucket{max-height:17vh}#note{bottom:auto;top:5px}#studio button.green{font-size:12px;padding:10px}#startbar button{padding:6px;font-size:11px}#startbar .hideSmall{display:none}.wordmark svg{width:30px}}
+#paper .mutedLane{filter:grayscale(1);opacity:.27}
+#paper button.mutedLane:hover,#paper button.mutedLane:focus-visible{opacity:.75}
+#paper g.mutedLane circle:has(animateMotion){display:none}
+#paper .hub{width:236px;font-size:17px}
+#paper .routeName{height:29px;min-width:0;background:#fff;color:var(--tone);font-size:14px;padding:4px 9px;border:1px solid var(--edge);box-shadow:none;border-radius:8px}
+#homeButton{color:var(--pine);font-size:14px}#homeButton.atHome{background:#e6f6ed}
+#left{gap:10px}#laneList button{padding-block:8px}
+
+.mapPreview{position:relative;margin:12px auto 0}.mapLayer{position:absolute;left:50%;margin-left:-530px;width:1060px;height:738px;transform-origin:top center}
+.mapLayer>*{position:absolute}.mapLayer button{display:flex;justify-content:center;align-items:center;gap:8px;transform:translate(-50%,-50%);color:var(--tone);background:var(--pale);border-color:var(--edge);font-size:17px;width:236px;height:48px;white-space:nowrap}
+.mapLayer button.routeName{width:auto;background:white;padding:4px 8px;font-size:14px;height:28px}
+.mapLayer button:hover,#paper button.jumpPath:hover{outline:2px solid var(--tone)}
+</style>
+<div id="studio">
+<div id="mast"><div class="center wordmark"><button id="jump" class="plain" onclick="$('left').classList.toggle('open')" aria-label="Pathway menu">☰</button>
+<svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" fill="#0e6056" rx="12"/><g fill="none" stroke="#c5f5bc" stroke-width="2.5"><path d="M8 26Q9 16 17 20T30 12M18 20L14 11M24 21L29 29"/><g fill="#fff"><circle cx="9" cy="26" r="2.6"/><circle cx="14" cy="10" r="3"/><circle cx="30" cy="11" r="3"/><circle cx="29" cy="29" r="3"/></g></g></svg>Pathway Detective</div>
+<nav id="studioNav"></nav><div class="center"><div id="status"></div><button class="plain" id="studioHelp" onclick="manual()" aria-label="Instructions"></button></div></div>
+<div id="workspace"><aside id="left"><select id="subject" aria-label="System"></select><div id="cover"></div><button id="homeButton" onclick="homeFlow()">Metabolism overview</button><div class="label">Pathways</div><div id="laneList"></div><div id="overview"><button onclick="fitAll()">View whole map</button></div></aside>
+<section id="stage"><div id="canvas"><div id="paper"></div></div>
+<div class="float" id="tools"></div><div class="float" id="startbar"></div>
+<section class="float" id="drawer" hidden></section><div class="float" id="note" role="status" hidden></div>
+</section></div></div>
+<header><button class="center" onclick="setMode(mode)">← Atlas</button><div class="center logo"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" fill="#5145cf" rx="13"/><g stroke="white" fill="none"><circle cx="17" cy="17" r="10" stroke-width="2.6"/><path d="M25 25L32 32" stroke-width="4" stroke-linecap="round"/><path d="M12 19L17 14L22 18"/></g><g fill="#8dffdf"><circle cx="12" cy="19" r="2"/><circle cx="17" cy="14" r="2.4"/><circle cx="22" cy="18" r="2"/></g></svg><div>Pathway <span>Detective</span></div></div><nav id="modes"></nav><div class="center"><button class="progress center" id="score" onclick="stats()"></button><button class="square icon" id="help" aria-label="How to play" onclick="help()"></button></div></header>
+<main>
+<div class="row toolbar"><select id="picker" aria-label="Choose a pathway"></select><div class="center"><div class="label" id="roundLabel">Level</div><div id="rounds"></div></div></div>
+<div class="grid">
+<section class="map"><div class="row mapbar"><div class="label" id="mapname"></div><button class="plain center" id="pause" onclick="motion()"></button></div>
+<div id="viewport"><svg xmlns="http://www.w3.org/2000/svg" id="graph" viewBox="0 0 860 558" aria-label="Interactive pathway map"></svg></div>
+<div class="foot row"><div class="small" id="legend"></div><div class="center"><button class="icon" onclick="zoom(-.25)" aria-label="Zoom out">−</button><button onclick="zoom(0)" id="percent">100%</button><button class="icon" onclick="zoom(.25)" aria-label="Zoom in">+</button></div></div></section>
+<section class="card" id="card" aria-live="polite"></section></div>
+</main>
+<dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id), graph=$('graph'), modal=$('modal')
+const paths={Build:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M17 14v6m-3-3h6',Break:'M14 2L4 14h7l-1 8 10-13h-7z',Solve:'M17 17l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',help:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',pause:'M8 5v14M16 5v14',play:'M6 4l13 8-13 8z',hint:'M9 21h6M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z',retry:'M4 4v6h6M4 10a8 8 0 1 1 1 7',next:'M3 12h18m-7-7 7 7-7 7'}
+function icon(n){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="'+(n==='star'?'#ffbf28':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'}
+const modes=['Build','Break','Solve'],topics=[]
+// Each node is a label, column, row, color group, and teaching note. Links summarize net routes.
+function topic(name,caption,source,nodes,links,build,br,solve){topics.push({name,caption,source,nodes,links,levels:[build,br,solve]})}
+topic('Metabolism','Fuel pathways','Pathways · pp. 1–4, 10',[
+['Glucose',1,0,0,'Hexokinase or glucokinase uses ATP to phosphorylate this six-carbon sugar.'],
+['Glucose-6-P',1,1,0,'Glucose-6-phosphate connects glycolysis with glycogen metabolism and the pentose phosphate pathway.'],
+['Glycogen',0,1,1,'Glucose units are stored here. The link summarizes several steps through glucose-1-phosphate.'],
+['Pentose pathway',2,1,3,'The oxidative branch produces NADPH. The pathway also supplies ribose-5-phosphate.'],
+['Pyruvate',1,2,0,'Glycolysis yields two of these three-carbon molecules per glucose.'],
+['Lactate',0,2,1,'Lactate dehydrogenase can reduce pyruvate while regenerating NAD⁺.'],
+['Acetyl-CoA',1,3,2,'Pyruvate dehydrogenase makes this two-carbon donor, releasing CO₂ and producing NADH.'],
+['Fatty acids',2,3,3,'Beta oxidation yields acetyl-CoA and reduced electron carriers. Fatty acid synthesis uses a separate route.'],
+['TCA cycle',1,4,2,'Acetyl-CoA combines with oxaloacetate to make citrate. Each turn yields 3 NADH, 1 FADH₂ and 1 GTP or ATP.'],
+['Electron transport',2,4,4,'Electrons ultimately reach oxygen. The resulting proton gradient powers ATP synthase.'],
+['NADPH',2,2,3,'This carrier supplies reducing power for biosynthesis and antioxidant defenses.'],
+['ATP synthase',0,4,4,'Protons flowing back into the mitochondrial matrix drive ATP synthesis.']
+],[[0,1,'Phosphorylation'],[1,2,'Storage',1],[1,3,'Oxidation'],[1,4,'Glycolysis'],[4,5,'LDH',1],[4,6,'PDH'],[7,6,'β-oxidation'],[6,8,'Citrate synthase'],[8,9,'e⁻ carriers'],[3,10,'Produces'],[9,11,'H⁺ gradient',2]],
+[[1,4,6],[2,3,10],[7,8,9],[5,11,0]],
+[[4,'Glycolysis slows','Flux through glycolysis suddenly falls. Other sources and sinks stay fixed. What happens to the rate of pyruvate production from glucose?',1,'Less glucose passes through glycolysis per second, so less pyruvate forms through this route.','Focus on production per second, not the size of a stored pool.'],[9,'No oxygen','Oxygen is removed. Once electron transport stops and the gradient dissipates, what happens to ATP production by oxidative phosphorylation?',1,'Oxygen is the final electron acceptor. Without electron flow, the chain cannot maintain the gradient.','What keeps pumping protons across the inner membrane?'],[6,'A closed exit','PDH stops consuming pyruvate. Production and all other sinks initially stay fixed. How does the pyruvate pool change from steady state?',0,'Input now exceeds output. Pyruvate begins to accumulate.','Imagine a sink with one drain closed.']],
+[['A carbon bottleneck','Only one route is blocked. Pyruvate builds up and glucose-derived acetyl-CoA falls.',['Glycolysis','PDH','TCA cycle'],1,[['Trace glucose','Labeled glucose still reaches pyruvate.'],['Supply acetyl-CoA in the model','The cycle uses it normally.'],['Check pyruvate conversion','Pyruvate produces no acetyl-CoA.']],'PDH links pyruvate to acetyl-CoA. The other two routes still work.','Find the link between the growing pool and the depleted product.'],['Missing reducing power','Glucose-6-P is available but its conversion into NADPH has stopped. Which route failed?',['Glycogen storage','Oxidative pentose pathway','Lactate production'],1,[['Check lactate','Lactate still forms from pyruvate.'],['Check storage','Glycogen synthesis continues.'],['Trace the pentose branch','No oxidative product appears.']],'The oxidative pentose phosphate pathway produces NADPH from glucose-6-P.','Look for the branch supplying reducing power for biosynthesis.']])
+topic('Hormones','Thyroid & adrenal axes','Pathways · p. 3 / Bio · pp. 13–15',[
+['Hypothalamus',1,0,2,'Releases factors that regulate the anterior pituitary.'],
+['TRH',0,1,0,'Thyrotropin-releasing hormone stimulates TSH release.'],
+['CRH',2,1,3,'Corticotropin-releasing hormone stimulates ACTH release.'],
+['Anterior pituitary',1,2,2,'Different cells release TSH in response to TRH and ACTH in response to CRH.'],
+['TSH',0,2,0,'Thyroid-stimulating hormone acts on thyroid follicular cells.'],
+['ACTH',2,2,3,'Adrenocorticotropic hormone stimulates the adrenal cortex.'],
+['Thyroid',0,3,0,'Follicular cells make and secrete thyroid hormones.'],
+['Adrenal cortex',2,3,3,'Its zona fasciculata secretes cortisol.'],
+['T₃ and T₄',0,4,1,'Thyroid hormones reduce upstream TRH and TSH secretion.'],
+['Cortisol',2,4,4,'This glucocorticoid reduces upstream CRH and ACTH secretion.'],
+['Feedback',1,4,2,'Each end hormone inhibits its own axis at the hypothalamus and anterior pituitary.']
+],[[0,1,'Releases'],[0,2,'Releases'],[1,3,'Stimulates'],[2,3,'Stimulates'],[3,4,'Releases'],[3,5,'Releases'],[4,6,'Targets'],[5,7,'Targets'],[6,8,'Releases'],[7,9,'Releases'],[8,10,'Negative'],[9,10,'Negative'],[10,3,'Inhibits',3]],
+[[1,4,8],[2,5,9],[0,3,6,7]],
+[[6,'Thyroid output falls','The thyroid alone stops releasing hormones. After feedback adjusts, what happens to TSH?',0,'Less thyroid hormone means weaker negative feedback. The intact pituitary releases more TSH.','The end hormones normally restrain the pituitary.'],[9,'Extra cortisol','Cortisol rises from an outside source. With intact feedback, what happens to ACTH release?',1,'Cortisol suppresses the upstream signals that stimulate its production.','Trace the negative feedback line.']],
+[['The silent thyroid','TSH and T₄ are low. One gland cannot release its hormone. All others respond normally. Where is the fault?',['Hypothalamus','Anterior pituitary','Thyroid'],1,[['Supply TSH','T₄ rises. The thyroid responds.'],['Supply TRH','TSH stays low despite direct stimulation.'],['Repeat T₄','T₄ is still low.']],'TRH bypasses the hypothalamus. An intact pituitary would respond, but TSH stays low.','Which test separates the two upstream glands?'],['A missing signal','ACTH and cortisol are low. One gland cannot release its hormone. Which one?',['Hypothalamus','Anterior pituitary','Adrenal cortex'],0,[['Supply ACTH','Cortisol increases.'],['Supply CRH','ACTH and cortisol both increase.'],['Measure baseline CRH','CRH is low.']],'Both downstream glands respond to CRH. The missing signal starts at the hypothalamus.','Try supplying the earliest signal.']])
+function chain(name,caption,source,rows,build,br,solve){
+let xy=[[0,0],[1,0],[2,0],[2,2],[1,2],[0,2],[0,4],[1,4],[2,4]]
+topic(name,caption,source,rows.map(([n,l,t],i)=>[n,...xy[i],Math.floor(i/2),t]),rows.slice(1).map((r,i)=>[i,i+1,r[1]]),build,br,solve)}
+chain('Kidney','Water balance','Bio · pp. 14, 32–37',[
+['High osmolality','','An increased concentration of effective solutes in plasma triggers the water conservation response.'],
+['Osmoreceptors','Detected by','Hypothalamic osmoreceptors sense changes in plasma tonicity.'],
+['Posterior pituitary','Signals','Stores and releases ADH synthesized by hypothalamic neurons.'],
+['ADH','Releases','Antidiuretic hormone is also called vasopressin.'],
+['V₂ receptor','Binds','The basolateral V₂ receptor on collecting duct principal cells signals through Gs.'],
+['cAMP','Raises','This second messenger activates protein kinase A.'],
+['Aquaporin-2','Via PKA','Water channels are inserted into the apical membrane.'],
+['Water uptake','Increases','Water moves through the principal cells down an osmotic gradient into the interstitium.'],
+['Less urine','Results in','With constant filtration and an intact gradient, conserving water reduces urine volume.']
+],[[1,3,6],[2,4,5],[0,7,8]],
+[[4,'Blocked receptor','V₂ receptors stop responding to ADH. What happens to ADH-stimulated cAMP production?',1,'The signal cannot pass from the receptor to adenylyl cyclase.','Follow the arrow leaving V₂.'],[6,'More channels','More aquaporin-2 enters the apical membrane. With the same favorable gradient and filtration, what happens to water reabsorption?',0,'More water channels increase permeability, allowing more water to leave the tubular fluid.','The medullary gradient still favors water movement.']],
+[['A dilute result','Water reabsorption stays low despite high ADH and an intact gradient. One link failed.',['ADH release','V₂ signaling','Aquaporin-2 function'],1,[['Measure cAMP after ADH','cAMP fails to rise.'],['Bypass V₂ with cAMP','Channels insert and water uptake rises.'],['Check the gradient','The gradient is intact.']],'Supplied cAMP rescues the response, placing the problem upstream of cAMP and downstream of ADH release.','Test whether bypassing the receptor restores uptake.'],['Missing channels','ADH is high and water uptake is low. The medullary gradient is intact. Which step failed?',['ADH release','V₂ activation','Channel insertion'],2,[['Measure cAMP','It rises normally after ADH.'],['Inspect apical surface','Aquaporin-2 remains inside the cell.'],['Add more ADH','Water uptake remains low.']],'cAMP rises but the channels never reach the membrane.','Check the final step before water movement.']])
+chain('Nerve & muscle','Neuromuscular junction','Bio · pp. 36, 40–44, 48',[
+['Nerve impulse','','An action potential reaches the motor neuron terminal.'],
+['Ca²⁺ entry','Triggers','Voltage-gated channels allow calcium into the nerve terminal.'],
+['Vesicle fusion','Triggers','Synaptic vesicles fuse with the presynaptic membrane.'],
+['ACh release','Causes','Acetylcholine diffuses across the synaptic cleft.'],
+['Nicotinic receptor','Activates','ACh opens ligand-gated cation channels at the motor end plate.'],
+['End plate voltage','Changes','Net inward current depolarizes the end plate.'],
+['Muscle impulse','At threshold','An action potential travels along the muscle membrane and into T tubules.'],
+['SR Ca²⁺ release','Triggers','The sarcoplasmic reticulum releases calcium, which binds troponin C.'],
+['Contraction','Enables','Calcium exposes actin binding sites, enabling cross-bridge cycling with ATP.']
+],[[1,2,3],[4,5,6],[0,7,8]],
+[[1,'Calcium entry drops','Less calcium enters the motor nerve terminal per impulse. What happens to the amount of ACh released?',1,'Less calcium means fewer vesicles fuse with the membrane.','Calcium triggers presynaptic vesicle fusion.'],[4,'Receptors blocked','All muscle nicotinic receptors are blocked. During the first impulse, with no feedback, what happens to presynaptic ACh release?',2,'The receptor is downstream of release. The first presynaptic impulse still releases ACh.','Which side of the synapse is blocked?']],
+[['No twitch','The motor nerve fires but the muscle stays still. Exactly one step fails.',['Vesicle fusion','Nicotinic receptor','SR calcium release'],0,[['Check nerve calcium','Calcium enters normally.'],['Apply ACh directly','The muscle contracts.'],['Measure released ACh','None appears after stimulation.']],'Direct ACh restores contraction. Nerve calcium entry is intact, but the vesicles fail to release ACh.','Bypass the nerve terminal.'],['A silent muscle','ACh is released normally, yet there is no contraction. Where is the fault?',['Nerve calcium entry','Nicotinic receptor','SR calcium release'],2,[['Record muscle voltage','A normal muscle action potential occurs.'],['Measure muscle calcium','Cytosolic calcium does not rise.'],['Check ACh binding','The receptor binds ACh and opens.']],'The electrical signal reaches the muscle but the sarcoplasmic reticulum fails to release calcium.','Check the last event before contraction.']])
+chain('Glycolysis','Glucose breakdown','Pathways · pp. 1, 2, 10',[
+['Glucose','','A six-carbon starting substrate. This map follows the glycolytic direction.'],
+['Glucose-6-P','HK','Hexokinase uses one ATP to trap glucose in the cell as glucose-6-phosphate.'],
+['Fructose-6-P','PGI','Phosphoglucose isomerase rearranges glucose-6-phosphate.'],
+['Fructose-1,6-BP','PFK-1','Phosphofructokinase-1 uses a second ATP at the committed step.'],
+['2 × G3P','Split + TPI','Aldolase splits the sugar into G3P and DHAP. Triose phosphate isomerase converts DHAP to G3P.'],
+['2 × 1,3-BPG','GAPDH','Each glyceraldehyde-3-phosphate produces one NADH as it becomes 1,3-bisphosphoglycerate.'],
+['2 × 3-PG','PGK','Phosphoglycerate kinase transfers phosphate to ADP, making two ATP per glucose.'],
+['2 × PEP','Via 2-PG','Mutase forms 2-phosphoglycerate and enolase releases water to form phosphoenolpyruvate.'],
+['2 × Pyruvate','PK','Pyruvate kinase makes two more ATP. Net glycolytic gain per glucose is two ATP and two NADH.']
+],[[1,2,3],[4,5,6],[0,7,8]],
+[[3,'PFK-1 stalls','PFK-1 stops while fructose-6-P supply and all other rates initially stay fixed. What happens to the fructose-6-P pool?',0,'The input continues but consumption falls. Fructose-6-P accumulates.','Which substrate was PFK-1 using?'],[8,'No pyruvate kinase','Pyruvate kinase shuts off. What happens to ATP production by this specific reaction?',1,'PEP can no longer donate phosphate to ADP through pyruvate kinase.','Look at the final phosphate transfer.']],
+[['Lost ATP','PEP accumulates and conversion to pyruvate stops. Which enzyme failed?',['Hexokinase','Pyruvate kinase','PFK-1'],1,[['Check PEP supply','PEP forms normally.'],['Check early reactions','Both ATP investment steps work.'],['Test final ATP yield','No ATP forms from PEP.']],'Pyruvate kinase transfers phosphate from PEP to ADP, forming pyruvate and ATP.','Look for the reaction consuming PEP.'],['NADH disappears','G3P accumulates. Glycolytic NADH production stops despite adequate NAD⁺. Which enzyme failed?',['GAPDH','Pyruvate kinase','Hexokinase'],0,[['Check glucose entry','Glucose is phosphorylated normally.'],['Check 1,3-BPG','Its production stops.'],['Supply PEP','Pyruvate is produced normally.']],'GAPDH is the enzyme that produces both 1,3-BPG and NADH in this pathway.','Find the oxidation step.']])
+let ti=0,m=0,r=0,step=0,filled=[],tests=[],wrong=[],hint=false,won=false,scale=1,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,stars={},choices=[],saved=true
+try{stars=JSON.parse(localStorage.getItem('pathdet1')||'{}')}catch{saved=false}
+const T=()=>topics[ti],L=()=>T().levels[m][r],key=()=>[ti,m,r].join('-'),total=topics.reduce((a,t)=>a+t.levels.flat().length,0),sum=()=>Object.values(stars).reduce((a,b)=>a+b,0)
+const colors=[['#e1f1ff','#87bff7','#1667b4'],['#dbf8ef','#74d4b8','#067c64'],['#eee9ff','#b89df8','#7447cd'],['#fff0d9','#efb15f','#b9650d'],['#ffe7ee','#f698b7','#c33a73']]
+function glyph(i,c){
+let shapes=['<path d="M-11-6L0-13 11-6V6L0 13-11 6Z M-5-4L0-7 6-4"/><circle cx="10" cy="-6" r="3" fill="white"/>','<path d="M-11 6L-4-6 6 5 12-8"/><circle cx="-11" cy="6" r="4" fill="white"/><circle cx="-4" cy="-6" r="4" fill="white"/><circle cx="6" cy="5" r="4" fill="white"/><circle cx="12" cy="-8" r="3" fill="white"/>','<path d="M-12 3a12 12 0 0 1 21-11l3 4m0-8v8H4M12 3a12 12 0 0 1-21 5l-3-4m0 8V4h8"/>','<path d="M-12 10V-8M-12-2H1V-10M-12 5H7V-3H13"/><circle cx="-12" cy="-10" r="3"/><circle cx="2" cy="-11" r="3"/><circle cx="13" cy="-4" r="3"/>','<path d="M3-14L-10 2H0L-3 14 11-4H1Z" fill="white"/>']
+return '<g transform="translate(-74 0)" stroke="'+c+'" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+shapes[i]+'</g>'}
+const xy=i=>[128+T().nodes[i][1]*302,46+T().nodes[i][2]*109]
+function wire([a,b,label,type],idx){
+let [x,y]=xy(a),[u,v]=xy(b),sx=Math.sign(u-x),sy=Math.sign(v-y),d,lx=(x+u)/2,ly=(y+v)/2,clr=colors[T().nodes[b][3]][2]
+if(type===2){d='M732 510V526Q732 540 718 540H142Q128 540 128 526V512';ly=540}
+else if(!sy){d='M'+(x+sx*103)+' '+y+'H'+(u-sx*109);ly-=17}
+else if(!sx)d='M'+x+' '+(y+sy*29)+'V'+(v-sy*35)
+else{d='M'+x+' '+(y+sy*29)+'V'+ly+'Q'+x+' '+(ly+sy*6)+' '+(x+sx*10)+' '+(ly+sy*6)+'H'+(u-sx*10)+'Q'+u+' '+(ly+sy*6)+' '+u+' '+(ly+sy*12)+'V'+(v-sy*35);ly+=6}
+let id='w'+idx,tx=lx,ty=ly
+if(!sx)tx+=label.length*3.55+18
+return '<defs><marker id="'+id+'" markerWidth="7" markerHeight="7" refX="4" refY="3" orient="auto-start-reverse"><path fill="'+clr+'" d="'+(type===3?'M3 0H4V6H3Z':'M0 0L5 3 0 6Z')+'"/></marker></defs><path class="wire" d="'+d+'" stroke="'+clr+'" opacity=".68" marker-end="url(#'+id+')" '+(type===1?'marker-start="url(#'+id+')"':'')+(type===3?' stroke-dasharray="5 5"':'')+'/><circle r="4" fill="'+clr+'"><animateMotion dur="'+(type===2?5:1.9+idx%3*.4)+'s" repeatCount="indefinite" path="'+d+'"/></circle><text x="'+tx+'" y="'+(ty+4)+'" text-anchor="middle" font-size="13" font-weight="600" stroke="white" stroke-width="5" paint-order="stroke" fill="#586982">'+label+'</text>'
+}
+function map(){
+let t=T(),l=L()
+graph.innerHTML=t.links.map(wire).join('')+t.nodes.map(([n,col,row,k],i)=>{
+let [x,y]=xy(i),hidden=m===0&&l.includes(i)&&!filled.includes(i),active=hidden&&l[step]===i,mark=m===1&&i===l[0],label=hidden?'Slot '+(l.indexOf(i)+1):n
+let [bg,edge,ink]=colors[k]
+if(hidden){bg=active?'#eeeaff':'#f6f8fc';edge=active?'#6753df':'#9cacc4';ink=active?'#5145cf':'#617492'}
+return '<g transform="translate('+x+' '+y+')" class="node" role="button" tabindex="0" aria-label="'+label+'" onclick="nodeClick('+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();nodeClick('+i+')}" ondragover="event.preventDefault()" ondrop="drop(event,'+i+')">'+(active||mark?'<rect class="pulse" x="-110" y="-36" width="220" height="72" rx="22" fill="'+(mark?'#ffded2':'#e2dcff')+'"/>':'')+'<rect class="shape" x="-102" y="-28" width="204" height="56" rx="16" fill="'+bg+'" stroke="'+(mark?'#d9471d':edge)+'" stroke-width="'+(active||mark?2.6:1.6)+'" '+(hidden?'stroke-dasharray="7 5"':'')+'/>'+(hidden?'':glyph(k,ink))+'<text x="'+(hidden?0:18)+'" y="6" font-size="'+(hidden?19:n.length>15?15:17)+'" font-weight="700" text-anchor="middle" fill="'+(hidden?ink:'#20344b')+'">'+(hidden?'Slot '+(l.indexOf(i)+1):n)+'</text></g>'
+}).join('')
+if(paused)graph.pauseAnimations();else graph.unpauseAnimations()
+$('pause').innerHTML=icon(paused?'play':'pause')+(paused?'Play flow':'Pause flow')
+$('legend').textContent=ti===0?'⇄  Two-way route  ·  Tap tiles for notes':ti===1?'⊣  Inhibition     ·     Each axis regulates its own signals':'Select a tile for details   ·   Arrows show event order'
+}
+function motion(){paused=!paused;map()}
+function zoom(change){scale=change?Math.min(2.5,Math.max(.75,scale+change)):1;graph.style.width=scale*100+'%';graph.style.maxHeight=scale===1?'':'none';graph.style.minWidth=scale===1?'':scale*$('viewport').clientWidth+'px';$('viewport').style.maxHeight=scale===1?'':'min(64vh,690px)';$('percent').textContent=Math.round(scale*100)+'%'}
+function nodeClick(i){
+if(!m&&L().includes(i)&&!filled.includes(i)){if(i===L()[step])return;step=L().indexOf(i);wrong=[];hint=false;prepare();draw();return}
+let n=T().nodes[i];popup(n[0],'<p>'+n[4]+'</p>'+(ti===0&&[0,1,4].includes(i)?'<button class="choice" onclick="modal.close();start(4,0,0)">Explore glycolysis →</button>':''))
+}
+function drop(e,i){e.preventDefault();let s=e.dataTransfer.getData('text/plain');if(!m&&!won&&i===L()[step]&&/^pd[0-3]$/.test(s))answer(+s[2])}
+const extras=[
+['Fructose-6-P','Glycerol','Oxaloacetate','Ribose-5-P','Glucagon','NADH','ATP','Succinate'],
+['ADH','Aldosterone','GH','Insulin','Prolactin','FSH'],
+['Aldosterone','ANP','Renin','Angiotensin II','Glucagon','Aquaporin-1'],
+['Dopamine','Ca²⁺ removal','Relaxation','Repolarization','GABA release'],
+['Ribose-5-P','Citrate','Oxaloacetate','Acetyl-CoA','Lactate','Fumarate']
+]
+function option(v){return typeof v==='string'?v:T().nodes[v][0]}
+let mistakes=0,helpUsed=false
+function prepare(){if(m===0){let i=L()[step],others=L().filter(j=>j!==i&&!filled.includes(j));choices=[i,...others.slice(0,2),...extras[ti].slice().sort(()=>Math.random()-.5).slice(0,3-Math.min(2,others.length))].sort(()=>Math.random()-.5)}
+else choices=m===1?['Increases','Decreases','Stays the same']:L()[2]}
+function start(t,mode,level){ti=t;m=mode;r=level;step=0;filled=[];wrong=[];tests=[];won=false;hint=false;mistakes=0;helpUsed=false;$('picker').value=ti;zoom(0);prepare();draw()}
+function test(i){if(!tests.includes(i))tests.push(i);panel()}
+function reveal(){hint=true;helpUsed=true;panel()}
+function answer(i){
+if(won||i>=choices.length||wrong.includes(i))return
+if(m===2&&!tests.length){$('testnote').textContent='Open a test above before choosing a fault.';return}
+if(m?i!==L()[3]:choices[i]!==L()[step]){wrong.push(i);mistakes++;panel();return}
+if(!m){filled.push(L()[step]);step=L().findIndex(v=>!filled.includes(v));if(step!==-1){wrong=[];hint=false;prepare();draw();return}}
+won=true;stars[key()]=Math.max(stars[key()]||0,award());try{localStorage.setItem('pathdet1',JSON.stringify(stars))}catch{saved=false}draw()
+}
+function award(){return Math.max(1,3-Number(helpUsed)-mistakes-Math.max(0,tests.length-1))}
+function next(){if(innerWidth<=900)window.scrollTo(0,0);if(r+1<T().levels[m].length)start(ti,m,r+1);else if(m<2)start(ti,m+1,0);else start((ti+1)%topics.length,0,0)}
+function draw(){
+$('modes').innerHTML=modes.map((x,i)=>'<button class="'+(i===m?'on':'')+'" aria-pressed="'+(i===m)+'" onclick="start(ti,'+i+',0)">'+icon(x)+x+'</button>').join('')
+$('rounds').innerHTML=T().levels[m].map((_,i)=>'<button aria-label="Level '+(i+1)+'" class="'+(i===r?'active':stars[[ti,m,i].join('-')]?'done':'')+'" onclick="start(ti,m,'+i+')">'+(i+1)+'</button>').join('')
+$('score').innerHTML=icon('star')+sum()+' / '+total*3
+$('mapname').textContent=T().caption
+map();panel()
+}
+function panel(){
+let l=L(),n=T().nodes,target=m?null:n[l[step]],title=m===0?'Rebuild the pathway':m===1?l[1]:l[0],prompt=m===0?'Choose the missing label for <b style="color:#5145cf">slot '+(step+1)+'</b>. You can also drag a label onto the highlighted slot.':m===1?l[2]:l[1]
+let html='<div class="row"><span class="tag">'+modes[m]+' &nbsp; / &nbsp; '+String(r+1).padStart(2,'0')+'</span>'+(m===0?'<div>'+l.map((a,i)=>'<span class="pip '+(filled.includes(a)?'fill':'')+'"></span>').join('')+'</div>':'<span class="small">'+(m===2?tests.length+' tests used':'Predict the effect')+'</span>')+'</div>'
+if(won){
+let count=award()
+html+='<div style="font-size:35px;color:#f2a815;letter-spacing:5px">'+'★'.repeat(count)+'☆'.repeat(3-count)+'</div><h2>'+['Pathway rebuilt','Prediction confirmed','Case solved'][m]+'</h2><p>'+(m===0?l.map(i=>n[i][0]).join(' · '):choices[l[3]])+'</p><div class="notice success">'+(m===0?n[filled.at(-1)][4]:m===1?l[4]:l[5])+'</div><div class="small">Best score for this level &nbsp; '+stars[key()]+' / 3</div><button class="primary center" onclick="next()">'+(r+1<T().levels[m].length?'Next level':m<2?'Play '+modes[m+1]:'Explore '+topics[(ti+1)%topics.length].name)+icon('next')+'</button>'
+}else{
+html+='<h2>'+title+'</h2><p>'+prompt+'</p>'
+if(m===2)html+='<div class="answers">'+l[4].map(([name,result],i)=>tests.includes(i)?'<div class="notice"><b>'+name+'</b><br>'+result+'</div>':'<button onclick="test('+i+')">＋ '+name+'</button>').join('')+'</div><div class="small" id="testnote">'+(tests.length?'Choose the fault':'Run one free test, then choose the fault.')+'</div>'
+html+='<div class="answers">'+choices.map((v,i)=>'<button '+(!m?'draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\'pd'+i+'\')"':'')+' class="'+(wrong.includes(i)?'wrong':'')+'" onclick="answer('+i+')"><span class="key">'+'ABCD'[i]+'</span>'+(m?v:option(v))+'</button>').join('')+'</div>'
+if(wrong.length)html+='<div class="notice error">'+(!m?(n[choices[wrong.at(-1)]]?.[4]||'Check the arrows entering and leaving this slot. '+target[4].split('. ')[0]+'.'):m===1?'Trace the direction of the change and try again.':'That fault does not fit all the evidence. Try another test.')+'</div>'
+if(hint)html+='<div class="notice">'+(!m?target[4]:l.at(-1))+'</div>'
+}
+html+='<div class="bottom row">'+(won?'<button class="plain" onclick="stats()">Progress</button>':'<button class="plain center" onclick="reveal()">'+icon('hint')+' Hint</button>')+'<button class="plain center" onclick="start(ti,m,r)">'+icon('retry')+' Restart</button></div>'
+$('card').innerHTML=html
+}
+function popup(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button class="square" aria-label="Close" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
+function stats(){popup('Your progress','<p>'+Object.keys(stars).length+' of '+total+' levels complete. '+sum()+' stars earned.</p>'+topics.map((t,i)=>'<button class="choice row" onclick="modal.close();start('+i+',0,0)">'+t.name+'<span class="small">'+Object.keys(stars).filter(k=>k.startsWith(i+'-')).length+' / '+t.levels.flat().length+'</span></button>').join('')+'<p class="small">'+(saved?'Best scores are saved in this browser when local storage is available.':'Local storage is unavailable. Scores last for this session.')+'</p>')}
+function help(){popup('How to play','<p><b>Build</b> the map by selecting a slot and clicking or dragging its label. Tap a filled tile to read its note.</p><p><b>Break</b> highlights the affected step in coral. Predict the change. Flow dots show the normal route, not measured rates.</p><p><b>Solve</b> a hidden fault by revealing evidence. Your first test is free. Choose the explanation that fits all results.</p><p>Use A–D to answer. Each level starts at three stars. A hint, each miss and each extra test cost one star, down to one. Restart to try for a better score.</p><p class="small">These simplified maps group multiple reactions. They show selected routes, not all possible outcomes. Educational use only.</p><p class="small">'+T().source+'</p><p class="small">Reading · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6950410/" target="_blank" rel="noopener">Metabolism</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK500006/" target="_blank" rel="noopener">Thyroid</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30252325/" target="_blank" rel="noopener">ADH</a> · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK470413/" target="_blank" rel="noopener">Muscle</a></p>')}
+$('picker').innerHTML=topics.map((t,i)=>'<option value="'+i+'">'+t.name+'</option>').join('')
+$('picker').onchange=e=>start(+e.target.value,0,0)
+$('help').innerHTML=icon('help')
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('quick')&&!modal.open&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target.tagName==='SELECT'&&e.target.matches(':focus-visible'))&&/^[a-d]$/i.test(e.key))answer('abcd'.indexOf(e.key.toLowerCase()))})
+start(0,0,0)
+// Each line describes the product, catalyst or process, and associated inputs/outputs.
+const books=[]
+function book(title,description){books.push({title,description,lanes:[]})}
+function lane(name,color,text){books.at(-1).lanes.push({name,color,rows:text.trim().split('\n').map(line=>line.split('|'))})}
+book('Metabolism','Carbon, energy and electron flow')
+lane('Glycolysis',0,`Glucose
+Glucose-6-phosphate|Hexokinase|ATP → ADP
+Fructose-6-phosphate|Phosphoglucose isomerase
+Fructose-1,6-bisphosphate|PFK-1|ATP → ADP
+G3P + DHAP|Aldolase
+2 × G3P|Triose phosphate isomerase|DHAP → G3P
+1,3-Bisphosphoglycerate|GAPDH|NAD⁺ + Pi → NADH + H⁺
+3-Phosphoglycerate|Phosphoglycerate kinase|ADP → ATP
+2-Phosphoglycerate|Phosphoglycerate mutase
+Phosphoenolpyruvate|Enolase|H₂O out
+Pyruvate|Pyruvate kinase|ADP → ATP`)
+lane('Glycogen turnover',1,`Glucose-6-phosphate
+Glucose-1-phosphate|Phosphoglucomutase
+UDP-glucose|UDP-glucose pyrophosphorylase|UTP → PPi
+Glycogen (n + 1)|Glycogen synthase|Glycogen (n) in · UDP out
+Glucose-1-phosphate|Glycogen phosphorylase|Pi in · glycogen (n) out
+Glucose-6-phosphate|Phosphoglucomutase`)
+lane('Gluconeogenesis',2,`Lactate
+Pyruvate|Lactate dehydrogenase|NAD⁺ → NADH + H⁺
+Oxaloacetate|Pyruvate carboxylase|ATP + HCO₃⁻ · biotin
+Phosphoenolpyruvate|PEP carboxykinase|GTP → GDP + CO₂
+2-Phosphoglycerate|Enolase|H₂O in
+3-Phosphoglycerate|Phosphoglycerate mutase
+1,3-Bisphosphoglycerate|Phosphoglycerate kinase|ATP → ADP
+G3P|GAPDH|NADH + H⁺ → NAD⁺ + Pi
+G3P + DHAP|Triose phosphate isomerase|One of two G3P → DHAP
+Fructose-1,6-bisphosphate|Aldolase
+Fructose-6-phosphate|Fructose-1,6-bisphosphatase|H₂O in · Pi out
+Glucose-6-phosphate|Phosphoglucose isomerase
+Glucose|Glucose-6-phosphatase|H₂O in · Pi out`)
+lane('Pyruvate & lactate',3,`Lactate
+Pyruvate|Lactate dehydrogenase|NAD⁺ → NADH + H⁺
+Matrix pyruvate|Mitochondrial pyruvate carrier|H⁺ cotransport
+Acetyl-CoA|Pyruvate dehydrogenase|CoA + NAD⁺ → CO₂ + NADH`)
+lane('Citric acid cycle',4,`Acetyl-CoA
+Citrate|Citrate synthase|Oxaloacetate + H₂O → CoA
+Isocitrate|Aconitase|H₂O out, then in
+α-Ketoglutarate|Isocitrate dehydrogenase|NAD⁺ → NADH + CO₂
+Succinyl-CoA|α-Ketoglutarate DH|CoA + NAD⁺ → CO₂ + NADH
+Succinate|Succinyl-CoA synthetase|GDP + Pi → GTP + CoA
+Fumarate|Succinate DH · Complex II|FAD → FADH₂ · Q → QH₂
+Malate|Fumarase|H₂O in
+Oxaloacetate|Malate dehydrogenase|NAD⁺ → NADH + H⁺`)
+lane('Lipid uptake & shuttle',5,`Lipoprotein triglycerides
+Free fatty acids|Lipoprotein lipase|H₂O in
+Cellular fatty acid|CD36-assisted uptake
+Long-chain acyl-CoA|Acyl-CoA synthetase|CoA + ATP → AMP + PPi
+Acylcarnitine|CPT I|Carnitine in · CoA out
+Matrix acylcarnitine|Acylcarnitine translocase|Carnitine out
+Matrix acyl-CoA|CPT II|CoA in · carnitine out`)
+lane('β-oxidation',5,`Matrix acyl-CoA
+trans-Δ²-Enoyl-CoA|Acyl-CoA dehydrogenase|FAD → FADH₂
+L-3-Hydroxyacyl-CoA|Enoyl-CoA hydratase|H₂O in
+3-Ketoacyl-CoA|Hydroxyacyl-CoA DH|NAD⁺ → NADH + H⁺
+Acyl-CoA (n − 2) + acetyl-CoA|β-Ketothiolase|CoA in`)
+lane('Fatty acid synthesis',3,`Matrix citrate
+Cytosolic citrate|Citrate transporter|Malate exchange
+Cytosolic acetyl-CoA|ATP citrate lyase|CoA + ATP → OAA + ADP + Pi
+Malonyl-CoA|Acetyl-CoA carboxylase|ATP + HCO₃⁻ · biotin
+Malonyl-ACP|Malonyl transfer to ACP|CoA out
+β-Ketoacyl-ACP|Ketoacyl synthase|Acyl primer in · CO₂ out
+β-Hydroxyacyl-ACP|Ketoacyl reductase|NADPH → NADP⁺
+Enoyl-ACP|Dehydratase|H₂O out
+Acyl-ACP (n + 2)|Enoyl reductase|NADPH → NADP⁺
+Palmitate|Thioesterase at C16|H₂O in · ACP out`)
+lane('Electron transport',2,`Matrix NADH
+Reduced Q (QH₂)|Complex I|NADH → NAD⁺ · 4 H⁺ pumped
+Reduced cytochrome c|Complex III|QH₂ → Q · 4 H⁺ to IMS
+Water|Complex IV|½ O₂ + 2 H⁺ · 2 H⁺ pumped`)
+lane('ATP production',1,`Proton gradient
+ATP|ATP synthase · Complex V|ADP + Pi · H⁺ flows to matrix`)
+lane('Pentose phosphate',1,`Glucose-6-phosphate
+6-Phosphogluconolactone|G6P dehydrogenase|NADP⁺ → NADPH
+6-Phosphogluconate|6-Phosphogluconolactonase|H₂O in
+Ribulose-5-phosphate|6-Phosphogluconate DH|NADP⁺ → NADPH + CO₂
+Ribose-5-phosphate|Phosphopentose isomerase`)
+book('Hormones','Endocrine signals and feedback')
+lane('Thyroid axis',0,`Hypothalamus
+TRH|Hypothalamic release
+Anterior pituitary|Portal circulation
+TSH|Thyrotroph secretion
+Thyroid follicular cell|TSH receptor|Gs · cAMP
+T₃ and T₄|Thyroid secretion
+Lower TRH and TSH|Negative feedback`)
+lane('Adrenal axis',3,`Hypothalamus
+CRH|Hypothalamic release
+Anterior pituitary|Portal circulation
+ACTH|Corticotroph secretion
+Zona fasciculata|MC2 receptor|Gs · cAMP
+Cortisol|Adrenal steroid synthesis
+Lower CRH and ACTH|Negative feedback`)
+lane('Reproductive axis',2,`Hypothalamus
+Pulsatile GnRH|Hypothalamic release
+Anterior pituitary|Portal circulation
+FSH and LH|Gonadotroph secretion
+Ovaries or testes|Gonadotropin receptors
+Sex steroids and inhibin|Gonadal secretion
+Reduced FSH|Inhibin feedback`)
+lane('Growth axis',1,`GHRH
+Anterior pituitary|GHRH receptor|Gs · cAMP
+Growth hormone|Somatotroph secretion
+Liver|GH receptor|JAK2 · STAT
+IGF-1|Hepatic secretion
+Reduced GH|Negative feedback`)
+lane('Insulin secretion',5,`High blood glucose
+β-cell glucose metabolism|Glucokinase|ATP/ADP rises
+K⁺ channel closure|ATP-sensitive K⁺ channels
+Depolarization|Reduced K⁺ efflux
+Ca²⁺ entry|Voltage-gated Ca²⁺ channels
+Insulin release|Vesicle exocytosis
+Muscle GLUT4 insertion|Insulin receptor signaling|PI3K · Akt`)
+book('Kidney','Filtration and water balance')
+lane('Nephron flow',0,`Glomerular capillaries
+Bowman’s space|Pressure-driven filtration
+Proximal tubule|Bulk reabsorption|Na⁺, glucose and water
+Descending thin limb|Water reabsorption|AQP1
+Thick ascending limb|Salt reabsorption|NKCC2
+Early distal tubule|NaCl reabsorption|NCC
+Collecting duct|Variable water permeability|ADH · AQP2
+Renal pelvis|Papillary drainage`)
+lane('Water balance',1,`Raised plasma osmolality
+Hypothalamic osmoreceptors|Cell shrinkage
+Posterior pituitary|Neural signal
+Vasopressin|Hormone release
+Collecting duct principal cell|V₂ receptor|Gs
+cAMP|Adenylyl cyclase|ATP → cAMP + PPi
+Protein kinase A|cAMP binding
+Apical AQP2 insertion|Vesicle trafficking
+More water reabsorbed|Osmosis|Medullary gradient`)
+lane('Renin & angiotensin',3,`Low renal perfusion
+Renin release|Juxtaglomerular cells
+Angiotensin I|Renin|Angiotensinogen in
+Angiotensin II|ACE
+Zona glomerulosa|AT₁ receptor
+Aldosterone|Adrenal secretion
+Principal cell response|Mineralocorticoid receptor
+More Na⁺ reabsorption|ENaC and Na⁺/K⁺ pump|ATP → ADP + Pi`)
+book('Nerve & muscle','Excitation and contraction')
+lane('Motor neuron',2,`Motor action potential
+Terminal depolarization|Impulse propagation
+Ca²⁺ influx|Voltage-gated Ca²⁺ channel
+Vesicle fusion|Synaptotagmin and SNAREs
+ACh in synaptic cleft|Exocytosis
+End plate depolarization|Nicotinic ACh receptor|Net inward current
+Muscle action potential|Voltage-gated Na⁺ channels`)
+lane('Muscle activation',3,`Muscle action potential
+T-tubule depolarization|Impulse propagation
+DHPR activation|Voltage sensing
+SR Ca²⁺ release|RyR1 opening
+Troponin C activation|Ca²⁺ binding
+Exposed actin sites|Tropomyosin shifts`)
+lane('Cross-bridge cycle',0,`Exposed actin sites
+Actomyosin cross-bridge|Myosin attachment|ADP + Pi bound
+Power stroke|Pi release
+Strongly bound myosin|ADP release
+Detached myosin|ATP binding
+Cocked myosin head|Myosin ATPase|ATP → ADP + Pi`)
+lane('Relaxation',1,`Synaptic ACh
+Choline + acetate|Acetylcholinesterase|H₂O in
+End of excitation|Signal removal
+Lower cytosolic Ca²⁺|SERCA pump|ATP → ADP + Pi
+Blocked actin sites|Ca²⁺ leaves troponin C
+Relaxed muscle|Cross-bridge cycling ends`)
+books.push({title:'Glycolysis',description:'Glucose, from entry to pyruvate',lanes:[books[0].lanes[0],books[0].lanes[2],books[0].lanes[3]]})
+book('Heart & lungs','Bio · pp. 16–22, 52')
+lane('Pulmonary circuit',0,`Right atrium
+Right ventricle|Tricuspid valve
+Pulmonary trunk|Pulmonary valve
+Lung capillaries|Pulmonary arteries
+Oxygenated blood|Alveolar gas exchange|O₂ in · CO₂ out
+Left atrium|Pulmonary veins`)
+lane('Systemic circuit',3,`Left atrium
+Left ventricle|Mitral valve
+Aorta|Aortic valve
+Systemic arterioles|Systemic arteries
+Tissue capillaries|Microcirculation
+Venous blood|Systemic gas exchange|O₂ out · CO₂ in
+Venae cavae|Systemic veins
+Right atrium|Venous return`)
+lane('Cardiac conduction',2,`SA node
+Atrial myocardium|Atrial depolarization
+AV node|Atrial conduction
+Bundle of His|AV nodal delay
+Right and left branches|Septal conduction
+Purkinje fibers|Branch conduction
+Ventricular contraction|Ventricular activation|Ca²⁺ binds troponin C`)
+lane('CO₂ transport',1,`Tissue CO₂
+Red cell CO₂|Diffusion
+Carbonic acid|Carbonic anhydrase|H₂O in
+HCO₃⁻ and H⁺|Dissociation
+Plasma bicarbonate|Chloride shift|Cl⁻ into red cell
+Pulmonary red cell HCO₃⁻|Reverse chloride shift|Cl⁻ out of red cell
+Carbonic acid|Protonation|H⁺ in
+CO₂ and water|Carbonic anhydrase
+Alveolar CO₂|Diffusion`)
+book('Digestion','Bio · pp. 29–31, 35')
+lane('Carbohydrates',0,`Dietary starch
+Shorter polysaccharides|Salivary amylase
+Maltose and dextrins|Pancreatic amylase
+Glucose|Brush border enzymes
+Enterocyte glucose|SGLT1|Na⁺ cotransport
+Portal glucose|GLUT2`)
+lane('Dietary fats',3,`Dietary triglycerides
+Emulsified droplets|Bile salts
+Fatty acids and 2-MAG|Pancreatic lipase|Colipase · H₂O
+Mixed micelles|Bile salt association
+Enterocyte lipids|Uptake from micelles
+Triglycerides|Re-esterification|Fatty acyl-CoA in
+Chylomicrons|Lipoprotein assembly|ApoB-48
+Lymph|Lacteal uptake
+Bloodstream|Thoracic duct`)
+lane('Proteins',2,`Dietary protein
+Unfolded protein|Gastric acid
+Peptides|Pepsin
+Shorter peptides|Pancreatic proteases
+Amino acids|Intestinal peptidases
+Enterocyte amino acids|Apical amino acid carriers
+Portal amino acids|Basolateral transport`)
+lane('Gut hormones',1,`Duodenal fat and peptides
+CCK|I-cell release
+Gallbladder contraction|CCK receptor
+Bile delivery|Bile duct flow
+Emulsified fat|Bile salts`)
+book('Reproduction','Bio · pp. 7–11, 50 / Pathways · p. 8')
+lane('Ovarian cycle',3,`Early follicular phase
+Growing follicle|FSH stimulation
+Rising estradiol|Granulosa aromatase|Androgen substrate
+LH surge|Sustained high estradiol
+Ovulation|Follicle rupture
+Corpus luteum|Luteinization
+Progesterone rise|Luteal secretion
+Secretory endometrium|Progesterone signaling`)
+lane('Oogenesis',2,`Oogonium
+Primary oocyte|DNA replication · meiosis I|Prophase I arrest
+Secondary oocyte|Meiosis I completed|First polar body
+Metaphase II arrest|Meiosis II begins
+Ovum|Fertilization triggers completion|Second polar body`)
+lane('Spermatogenesis',0,`Spermatogonium
+Primary spermatocyte|Premeiotic DNA replication|2n · 4C
+Two secondary spermatocytes|Meiosis I|n · 2C each
+Four spermatids|Meiosis II|n · 1C each
+Spermatozoa|Spermiogenesis
+Maturing sperm|Epididymal transit`)
+lane('Early development',1,`Zygote
+Blastomeres|Cleavage
+Morula|Compaction
+Blastocyst|Cavity formation
+Implantation|Trophoblast invasion
+Gastrulation|Primitive streak formation`)
+book('Immunity','Bio · pp. 23–28')
+lane('Helper T cells',1,`Extracellular antigen
+Endosomal antigen|Dendritic cell uptake
+Peptide fragments|Proteolysis
+Peptide–MHC II|Class II loading
+Naive CD4⁺ T-cell recognition|T-cell receptor binding
+Activated helper T cell|Costimulation and cytokines`)
+lane('Antibody response',0,`Native antigen
+B-cell receptor binding|Antigen recognition
+Internalized antigen|Endocytosis
+Peptide–MHC II|Processing and display
+T-cell help|Cognate Tfh interaction|CD40–CD40L · cytokines
+Clonal expansion|B-cell activation
+Plasma cells|Effector differentiation
+Antibodies|Secretion`)
+lane('Class I presentation',2,`Cytosolic protein
+Short peptides|Proteasome
+ER peptides|TAP transporter|ATP hydrolysis
+Peptide–MHC I|Class I loading
+Surface peptide–MHC I|Secretory pathway
+Effector CD8⁺ recognition|T-cell receptor binding`)
+book('Gene expression','Bio · pp. 38–39, 46–47, 55')
+lane('Eukaryotic mRNA',0,`Promoter DNA
+Preinitiation complex|General transcription factors
+Pre-mRNA|RNA polymerase II|NTPs → RNA + PPi
+Capped transcript|5′ cap addition|7-Methylguanosine
+Spliced transcript|Spliceosome|Introns out
+Mature mRNA|Cleavage and polyadenylation|ATP → poly(A) + PPi
+Cytosolic mRNA|Nuclear export`)
+lane('Translation',2,`Cytosolic mRNA
+Start codon recognition|Small subunit scanning|AUG · initiator Met-tRNA
+80S initiation complex|Large subunit joining
+A-site aminoacyl-tRNA|Elongation factor delivery|GTP → GDP + Pi
+Elongated peptide|Peptidyl transferase
+Shifted ribosome|Translocation|GTP → GDP + Pi
+Released polypeptide|Stop codon and release factor|H₂O in`)
+lane('Protein secretion',1,`Nascent signal peptide
+SRP-bound ribosome|Signal recognition
+Rough ER docking|SRP receptor
+ER lumen protein|Translocon passage
+Golgi apparatus|COPII-mediated transport
+Secretory vesicle|Trans-Golgi sorting
+Extracellular protein|Exocytosis`)
+const ink=[['#1267a1','#e0f2ff','#91c9e9'],['#087864','#d9f7e8','#85cdb4'],['#7751af','#f0e9ff','#c6adeb'],['#b74e31','#ffe9de','#eeb195'],['#9e4177','#ffe6f3','#eaabcf'],['#876112','#fff2c6','#e9c975']]
+const vars=c=>'--tone:'+ink[c][0]+';--pale:'+ink[c][1]+';--edge:'+ink[c][2]
+const symbols={atlas:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',free:'M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3',grid:paths.Build,mini:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5',plus:'M5 12h14M12 5v14',minus:'M5 12h14',x:'M5 5l14 14M19 5L5 19',check:'M4 12l5 5L20 6',back:'M21 12H3l7-7m-7 7 7 7',challenge:'M4 3h16l-6 8h-4zM8 4l5 7M17 16a5 5 0 1 1-10 0 5 5 0 1 1 10 0'}
+Object.assign(paths,symbols)
+const art=`<svg viewBox="0 0 240 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="glow"><stop stop-color="#ffda83"/><stop offset="1" stop-color="#eb7857"/></radialGradient><linearGradient id="sea" x2=".6" y2="1"><stop stop-color="#93f4c8"/><stop offset="1" stop-color="#21a597"/></linearGradient></defs>
+<g fill="none" stroke="#79e4be" opacity=".26"><circle cx="191" cy="37" r="66"/><circle cx="191" cy="37" r="73"/><path d="M15 10L41 26 40 51 17 66-5 51M41 26L70 10M40 51L64 66"/></g>
+<g transform="translate(174 57) rotate(-32)"><path fill="url(#sea)" d="M-54-1C-55-36-15-25 0-29S54-37 55-3 18 30-2 25-53 38-54-1"/><path fill="#10494a" stroke="#b9f6c6" stroke-width="2" d="M-47-2C-47-27-14-18 1-22S48-30 48-2 17 23-2 19-46 28-47-2"/><path fill="none" stroke="#79e8b5" stroke-width="5" stroke-linecap="round" d="M-37 10q-1-27 7-24t7 21q1 9 6 8t4-20q2-10 6-5t4 22q4 13 10-1t2-27q5-10 10 0t2 21q2 13 8 6t3-24q3-6 7-1"/></g>
+<g stroke="#ffeca6" fill="url(#glow)"><circle cx="100" cy="35" r="7"/><circle cx="222" cy="94" r="10"/><circle cx="149" cy="105" r="4"/></g><g fill="#cbf4c4"><circle cx="111" cy="60" r="2"/><circle cx="19" cy="22" r="3"/><circle cx="180" cy="113" r="2"/><circle cx="148" cy="15" r="3"/></g></svg>`
+let bookId=0,mode=0,section=0,focusKey=null,search='',st={},historyStack=[],shiftX=0,shiftY=0,z=1,flowing=!matchMedia('(prefers-reduced-motion: reduce)').matches,pick=null,savedOK=true,delay,showing=false
+try{st=JSON.parse(localStorage.getItem('atlas-v2')||'{}')}catch{savedOK=false}
+const B=()=>books[bookId],routes=()=>B().lanes,route=()=>routes()[section],world=$('paper'),view=$('canvas'),drawer=$('drawer'),mini=()=>innerWidth<=860
+const modes2=['Atlas','Rebuild','Blank canvas','Challenges']
+// Diagram coordinates are local to the selected pathway. The same node indices
+// drive the atlas, saved rebuilds and optional placement guides.
+const diagramShapes = new Map()
+const sketch=(key,coords,style,notes=[],options={})=>diagramShapes.set(key,{pts:coords.map(([x,y])=>({x:x*392,y:165+y*188})),style,notes,...options})
+const seq=(n,x=0,start=0,step=1)=>Array.from({length:n},(_,j)=>[x,start+step*j])
+const zig=[[-1,0],[0,0],[1,0],[1,1],[0,1],[-1,1],[-1,2],[0,2],[1,2]]
+const loop=[[-1,0],[0,0],[1,0],[1,1],[1,2],[0,2],[-1,2],[-1,1]]
+const U=[[-1,0],[-1,1],[-1,2],[0,2],[1,2],[1,1],[1,0]]
+const axis=[[-.5,0],[-.5,1],[-.5,2],[-.5,3],[-.5,4],[.5,4],[.5,2]]
+sketch('0.0',[...seq(4),[-.5,4],[0,5],...seq(5,0,6)],'split',[['Energy investment',-410,162],['Two trioses',-435,869],['Payoff × 2',-410,1385]])
+sketch('0.1',[[-.55,0],[-.55,1],[-.55,2],[.55,2],[.55,1],[.55,0]],'storage',[['Store',-405,325],['Mobilize',410,325]])
+sketch('0.2',seq(13,0,12,-1),'reverse',[['Return to glucose',-370,181],['Bypass',-325,635],['Carbon entry',-339,2132]])
+sketch('0.3',[[-1,0],[0,0],[0,1],[0,2]],'boundary',[['Cytosol',365,159],['Matrix',365,377]])
+sketch('0.5',[[-1,0],[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],'shuttle',[['Blood',350,157],['Cytosol',350,388],['Matrix',350,985]])
+sketch('0.6',[[-1,0],[0,0],[1,0],[1,2],[-1,2]],'oxidize',[['Two carbons leave each round',0,324]])
+sketch('0.7',[[0,6],[0,5],[0,4],[0,3],[-.6,2],[-.6,1],[-.6,0],[.6,0],[.6,1],[.6,2]],'synthesize',[['Matrix',340,1300],['Cytosol',350,1110]])
+sketch('0.8',[[-1,0],[-.33,1],[.33,0],[1,1]],'chain',[['Intermembrane space',-386,66],['Matrix',458,466]])
+sketch('0.9',[[-.8,0],[.8,1]],'rotor',[['Intermembrane space',303,155],['Matrix',-320,375]])
+sketch('0.10',[[0,0],[0,1],[0,2],[0,3],[1,3]],'pentose',[['Oxidative branch',-331,307],['Sugar products',354,626]])
+for(let i=0;i<4;i++)sketch('1.'+i,i===3?[[-.5,0],[-.5,1],[-.5,2],[-.5,3],[.5,3],[.5,1]]:axis,'axis',[['Feedback',371,210]],{organ:i})
+sketch('1.4',[[-1,0],[0,0],[1,0],[1,1],[0,1],[-1,1],[-1,2]],'islet',[['β cell',-395,292],['Muscle membrane',247,556]])
+sketch('2.0',[[-1,0],[-1,1],[0,1],[0,2.5],[1,2.5],[1,1],[1.94,1],[1.94,3.5]],'nephron',[['Cortex',-395,480],['Medulla',-390,831],['Loop of Henle',190,890]])
+sketch('2.1',zig,'water',[['Blood',-417,92],['Tubular lumen',-372,682]])
+sketch('2.2',loop,'raas',[['Lung',579,270],['Adrenal',578,465]])
+sketch('3.0',[[-.65,0],[0,1],[.65,2],[0,3],[-.65,4],[0,5],[.85,5]],'synapse',[['Axon',-414,329],['Synaptic cleft',350,887],['Muscle',-390,1171]])
+sketch('3.1',[[-1,0],[0,0],[0,1],[0,2],[1,2],[1,3]],'tubule',[['T tubule',-360,371],['SR',-365,532]])
+sketch('3.2',[[-1,0],[0,0],[1,1],[.55,2.5],[-.55,2.5],[-1,1]],'myosin',[['Actin',0,337],['Myosin',0,460]])
+sketch('3.3',[[-1,0],[0,0],[1,0],[1,2],[0,2],[-1,2]],'relax',[['Calcium returns to the SR',0,352]])
+sketch('5.0',[[-.5,2],[-1,1],[-1,0],[0,0],[1,0],[.5,2]],'lung',[['To lungs',-541,502],['To heart',426,479]])
+sketch('5.1',[[.5,0],[1,1],[1,2],[.67,3],[-.33,3],[-1,2],[-1,1],[-.5,0]],'body',[['Arterial',212,427],['Venous',-229,427]])
+sketch('5.2',[[-.65,0],[.65,0],[0,1],[0,2],[.7,3],[0,4],[-.7,3]],'cardiac',[['Atria',-427,345],['Ventricles',-402,574]])
+sketch('5.3',zig,'rbc',[['Tissues',-429,96],['Lung',415,663]])
+sketch('6.0',[[-.65,0],[-.65,1],[-.65,2],[.6,2],[.6,3],[.6,4]],'gut',[['Lumen',-384,690],['Portal blood',-350,922]])
+sketch('6.1',zig,'lymph',[['Intestinal lumen',-344,82],['Lacteal',-358,680]])
+sketch('6.2',[[-.7,0],[-.7,1],[.6,1],[.6,2],[-.7,2],[-.7,3],[.6,3]],'stomach',[['Stomach',345,169],['Small intestine',326,639]])
+sketch('6.3',[[-.7,0],[-.7,1],[.7,1],[.7,2],[-.7,2]],'bile',[['Duodenum',208,177]])
+sketch('7.0',loop,'ovary',[['Follicular',-368,84],['Luteal',395,693]],{axisLabel:'Without pregnancy'})
+sketch('7.1',seq(5,-.45),'egg',[['Polar bodies',354,450]])
+sketch('7.2',seq(6,-.65),'sperm',[['1 → 2 → 4',370,168]])
+sketch('7.3',[[-1,0],[0,0],[1,0],[1,2],[0,2],[-1,2]],'embryo',[['Cleavage',-367,353],['Compaction',0,353],['Cavity',252,343]])
+sketch('8.0',[[-.7,0],[-.7,1],[.7,1],[.7,2],[.7,3],[-.7,3]],'helper',[['Dendritic cell',300,177],['T cell',-313,828]])
+sketch('8.1',loop,'antibody',[['B cell',0,417]])
+sketch('8.2',[[-.7,0],[-.7,1],[.7,1],[.7,2],[.7,3],[-.7,3]],'classI',[['Cytosol',323,159],['Endoplasmic reticulum',-278,534]])
+sketch('9.0',[[-1,0],[0,0],[1,0],[1,1],[0,1],[-1,1],[-1,2]],'dna',[['Nucleus',422,472],['Cytosol',400,595]])
+sketch('9.1',[[-1,0],[0,0],[1,0],[1,2],[0,2],[-1,2],[-1,3]],'ribosome',[['5′',-235,346],['3′',231,346]])
+sketch('9.2',[[-1,0],[0,0],[1,0],[1,1],[0,1],[0,2],[-1,2]],'golgi',[['Cytoplasm',-344,388],['Extracellular',-366,663]])
+const keyOf=i=>bookId===4?'0.'+[0,2,3][i]:bookId+'.'+i
+const plan=i=>diagramShapes.get(keyOf(i))
+const matching=i=>!!plan(i)&&(mode!==2||!!free(i).guided)
+// Pathway geometry follows the sequence of reactions. Membranes are placed
+// only at compartment crossings. Small labels describe what crosses them.
+function band(y,description,outer=false){
+ const col=outer?'#91b8b3':'#549c91'
+ return '<rect x="-566" y="'+(y-5)+'" width="1132" height="10" fill="'+col+'" opacity=".25"/>'+strokePath('M-566 '+(y-5)+'h1132m0 10h-1132',col,1.5)+caption(-422,y+5,description,'#245953')
+}
+function compartments(y1,y2,reverse=false){
+ const upper=reverse?'Mitochondrial matrix':'Cytosol',lower=reverse?'Cytosol':'Mitochondrial matrix'
+ return '<rect x="-566" y="'+y1+'" width="1132" height="'+(y2-y1)+'" fill="#e1f3ee"/>'+band(y1,reverse?'Inner membrane':'Outer membrane',!reverse)+band(y2,reverse?'Outer membrane':'Inner membrane',reverse)+caption(-422,y1-38,upper)+caption(-422,(y1+y2)/2+5,'Intermembrane space')+caption(-422,y2+46,lower)
+}
+function straight(i,x,y,pts,n){
+ const l=routes()[i],c=l.color,s=plan(i).style
+ let items='',lines=''
+ for(let j=0;j<n;j++){
+  if(mode===1&&s==='boundary'&&j===0){items+=tile(i,0,0,x-661,y+250);continue}
+ if(mode===1&&s==='boundary'&&j===1){
+ items+=tile(i,1,0,x,y+250)+tile(i,1,1,x-350,y+216)+tile(i,1,2,x-226,y+289)
+ lines+=wire2('M-540 250 H-120',c,true);continue
+ }
+ const a=pts[j];items+=tile(i,j,0,x+a.x,y+a.y)
+  if(!j)continue
+  const b=pts[j-1],mid=(b.y+a.y)/2
+  const dual=s==='split'&&[2,4,5,6,7,8,9].includes(j)||s==='reverse'&&[1,4,5,6,7,8,9,11].includes(j)||s==='storage'&&[1,5].includes(j)||s==='boundary'&&j===1
+   const sgn=Math.sign(a.y-b.y),has=l.rows[j].length===3
+  const d='M'+a.x+' '+(b.y+sgn*29)+' V'+(a.y-sgn*30)
+  lines+=wire2(d,c,dual)
+  let off=has?158:151
+  items+=tile(i,j,1,x+a.x+off,y+mid)
+  if(has)items+=tile(i,j,2,x+a.x-off,y+mid)
+ }
+ return [lines,items]
+}
+for(const [idx,coords] of [[8,[[-474,438],[-175,326],[184,203],[465,445]]],[9,[[0,222],[0,535]]]])planInit(idx,coords)
+function planInit(idx,coords){diagramShapes.get('0.'+idx).pts=coords.map(([x,y])=>({x,y}))}
+let overviewOpen=false
+function homeFlow(){
+ mode=0;bookId=0;section=0;focusKey=null;overviewOpen=true
+ document.body.classList.remove('quick');$('left').classList.remove('open');refresh();frameHome()
+}
+function frameHome(){
+ const w=view.clientWidth,h=view.clientHeight-80
+ z=Math.min(1.26,Math.max(.64,Math.min((w-18)/1060,(h-12)/738)))
+ shiftX=w/2-530*z;shiftY=Math.max(8,(h-738*z)/2+8);updateCamera()
+}
+function metabolismMarkup(defs){
+ const colors=['#176da1','#117965','#7355ab','#b34e32','#994576','#956216']
+ const nodes=[
+ [530,44,0,0,'Glucose'],[530,137,0,0,'Glucose-6-phosphate'],
+ [530,234,3,0,'Pyruvate'],[530,405,3,2,'Acetyl-CoA'],[530,499,4,4,'Citric acid cycle'],
+ [154,137,1,1,'Glycogen'],[906,137,10,1,'Pentose phosphate'],
+ [154,234,3,3,'Lactate'],[906,234,5,5,'Long-chain fatty acids'],
+ [906,405,6,5,'Matrix acyl-CoA'],[530,598,8,2,'Electron transport'],[154,598,9,1,'ATP synthase'],[154,495,9,1,'ATP']]
+ let items='',svg='<rect x="13" y="291" width="1034" height="430" rx="35" fill="#dfefec" stroke="#77ada7" stroke-width="3"/><rect x="29" y="346" width="1002" height="252" rx="27" fill="#f4fbf9" stroke="#398d84" stroke-width="4"/>'
+ const tag=(x,y,s,col='#38645f',size=15)=>'<text x="'+x+'" y="'+y+'" font-weight="650" text-anchor="middle" fill="'+col+'" font-size="'+size+'">'+s+'</text>'
+ svg+=tag(100,45,'CYTOSOL','#4c706b')+tag(156,279,'Outer membrane')+tag(159,325,'Intermembrane space')+tag(154,372,'Inner membrane')+tag(160,419,'MATRIX')
+ const link=(d,c,i,s,x,y,dual=false)=>{svg+=wire2(d,c,dual);if(s)items+='<button class="routeName" style="left:'+x+'px;top:'+y+'px;'+vars(c)+'" onclick="go('+i+')">'+s+'</button>'}
+ link('M530 72V109',0,0,'Phosphorylation',624,84)
+ link('M530 165V206',0,0,'Glycolysis',608,184)
+ link('M485 206V165',2,2,'Gluconeogenesis',369,180)
+ link('M408 137H276',1,1,'Storage',327,115,true)
+ link('M652 137H784',1,10,'Oxidation',742,115)
+ link('M408 234H276',3,3,'LDH',329,218,true)
+ link('M530 262V377',2,3,'Pyruvate import',633,313)
+ svg+=tag(597,365,'PDH','#6b508d')
+ link('M906 262V377',5,5,'Carnitine shuttle',800,321)
+ link('M784 405H652',5,6,'β-oxidation',720,383)
+ link('M530 433V471',4,4,'Citrate synthase',631,451)
+ link('M530 527V570',2,8,'NADH & FADH₂',634,548)
+ link('M530 626V665',2,8,null)
+ link('M154 665V626',1,9,null)
+ link('M154 570V523',1,9,'ADP + Pi',220,548)
+ svg+=tag(342,668,'H⁺ gradient','#25655c',17)+tag(619,655,'H⁺ out','#654591')+tag(89,653,'H⁺ in')
+ for(let k=0;k<10;k++)svg+=dotSvg(172+38*k,690,5,'#76afa5')
+ svg+=tag(862,504,'Citrate can exit the matrix','#506565',15)+tag(862,527,'to supply cytosolic acetyl-CoA.','#506565',15)
+ items+='<button class="routeName" style="left:862px;top:559px;'+vars(3)+'" onclick="go(7)">Fatty acid synthesis ↗</button>'
+ for(let [x,y,i,c,label] of nodes)items+='<button class="chem hub" style="top:'+y+'px;left:'+x+'px;'+vars(c)+'" onclick="go('+i+')" title="Open '+routes()[i].name+'"><i class="dot"></i>'+label+'</button>'
+ return '<svg id="wires" width="1" height="1"><defs>'+defs+'</defs>'+svg+'</svg>'+items
+}
+// The three groups are reaction order, catalysts and supporting species.
+// Label positions remain the same when answers are hidden.
+function orderedSteps(id,extra={}){
+ const [b,i]=id.split('.').map(Number)
+ const rows=books[b].lanes[i].rows
+ let y=134
+ const pts=rows.map((_,j)=>{if(j)y+=extra[j]||116;return {x:0,y}})
+ const desc=diagramShapes.get(id)
+ desc.pts=pts;desc.straight=true;desc.notes=[]
+}
+for(let [id,p] of diagramShapes){
+ if(['nephron','axis','ovary','body','lung','myosin','oxidize','storage','chain','rotor'].includes(p.style))continue
+ const spacing={boundary:{2:238},shuttle:{2:180,5:238},synthesize:{1:232},synapse:{4:211,5:170},water:{5:172,8:172},dna:{6:168},golgi:{6:168},islet:{5:178},lymph:{4:178},helper:{4:178},classI:{4:172}}
+ orderedSteps(id,spacing[p.style])
+}
+function flowBackdrop(i){
+ const p=plan(i),s=p.style,pts=p.pts,[a,b,e]=ink[routes()[i].color]
+ const y=j=>pts[j].y,mid=j=>(y(j-1)+y(j))/2
+ const stage=(j,k,t)=>{let t0=y(j)-36,t1=y(k)+36;return strokePath('M-330 '+t0+'h-12V'+t1+'h12',e,2)+caption(-436,(t0+t1)/2+5,t,a)}
+ const crossing=(j,what,from,to)=>band(mid(j),what)+caption(-430,mid(j)-37,from)+caption(-430,mid(j)+42,to)
+ switch(s){
+ case 'split':return stage(0,3,mode?'Investment':'Invest 2 ATP')+stage(4,5,'Split into trioses')+stage(6,10,'Payoff × 2')
+ case 'reverse':return stage(1,3,'Pyruvate bypass')+stage(10,10,'PFK-1 bypass')+stage(12,12,'Final hydrolysis')
+ case 'boundary':return compartments(mid(2)-62,mid(2)+62)
+ case 'shuttle':return crossing(2,'Cell membrane','Blood','Cytosol')+compartments(mid(5)-66,mid(5)+66)+caption(393,y(4),'CPT I · outer membrane')+caption(393,y(6),'CPT II · matrix side')
+ case 'synthesize':return compartments(mid(1)-63,mid(1)+63,true)+stage(4,8,'Add two carbons')+loopBackPath(y(8),y(4),'Repeat to C16')
+ case 'pentose':return stage(0,3,'NADPH formation')+stage(4,4,'Sugar conversion')
+ case 'water':return crossing(5,'Basolateral membrane','Blood side','Principal cell')+crossing(8,'Apical membrane','Principal cell','Tubular lumen')
+ case 'synapse':return crossing(4,'Presynaptic membrane','Nerve terminal','Synaptic cleft')+crossing(5,'Postsynaptic membrane','Synaptic cleft','Muscle')
+ case 'tubule':return stage(0,2,'Electrical signal')+stage(3,5,'Ca²⁺ response')
+ case 'relax':return stage(0,2,'Signal ends')+stage(3,5,'Ca²⁺ removal')
+ case 'islet':return crossing(5,'β-cell membrane','Pancreatic β cell','Circulation')
+ case 'gut':return stage(0,3,'Digestion')+stage(4,5,'Absorption')
+ case 'stomach':return stage(0,2,'Stomach')+stage(3,6,'Small intestine')
+ case 'lymph':return crossing(4,'Brush border','Intestinal lumen','Enterocyte')+stage(7,8,'Lymph to blood')
+ case 'raas':return stage(0,1,'Kidney')+stage(2,3,'Circulation')+stage(4,5,'Adrenal cortex')+stage(6,7,'Kidney')
+ case 'cardiac':return stage(0,1,'Atria')+stage(2,2,'AV delay')+stage(3,6,'Ventricles')
+ case 'rbc':return stage(0,4,'Tissue capillaries')+stage(5,8,'Lung capillaries')
+ case 'helper':case 'classI':return crossing(4,'Cell surface','Inside cell','Presentation')
+ case 'antibody':return stage(0,3,'Antigen uptake')+stage(4,5,'T-cell help')+stage(6,7,'Antibody secretion')
+ case 'dna':return crossing(6,'Nuclear envelope','Nucleus','Cytosol')
+ case 'golgi':return crossing(6,'Plasma membrane','Cytoplasm','Extracellular space')
+ case 'ribosome':return stage(0,2,'Initiation')+stage(3,5,'Elongation')+stage(6,6,'Termination')+loopBackPath(y(5),y(3),'Next codon')
+ case 'sperm':case 'egg':return pts.map(({y},j)=>{let n=s==='sperm'?(j<2?1:j===2?2:4):1;return repeatSvg(n,k=>{let x=357+(k-(n-1)/2)*60,prev=357+(s==='sperm'&&(j===2||j===3)?Math.floor(k/2)-(n/2-1)/2:k-(n-1)/2)*60;return (j?strokePath('M'+prev+' '+(y-95)+'L'+x+' '+(y-20),e,2):'')+dotSvg(x,y,19,b,e)+dotSvg(x+3,y-2,7,e)+(s==='sperm'&&j>3?strokePath('M'+x+' '+(y+20)+'q15 15 0 40',a,2):'')})+(s==='egg'&&(j===2||j===4)?dotSvg(419,y,10,b,e)+caption(477,y+5,'Polar body'):'')}).join('')
+ case 'embryo':return pts.slice(0,4).map(({y},j)=>dotSvg(344,y,39,b,e)+repeatSvg([1,4,8,10][j],k=>dotSvg(344+Math.cos(k*6.283/[1,4,8,10][j])*[0,15,21,28][j],y+Math.sin(k*6.283/[1,4,8,10][j])*[0,15,21,28][j],[18,11,10,8][j],e,'white'))).join('')
+ default:return ''
+ }
+}
+function loopBackPath(y1,y2,t){return strokePath('M122 '+y1+' H355 Q380 '+y1+' 380 '+(y1-25)+' V'+(y2+25)+' Q380 '+y2+' 355 '+y2+' H123','#448f86',2.5,'stroke-dasharray="6 5" marker-end="url(#arr1)"')+caption(380,(y1+y2)/2+5,t)}
+function specialized(i,n){
+ const p=plan(i),s=p.style,c=routes()[i].color
+ const [x,y]=place(i)
+ let paths='',labels=''
+ const putTile=(j,k,X,Y)=>{if(j<n)labels+=tile(i,j,k,x+X,y+Y)}
+ const arrow=(j,d,col=c)=>{if(j<n)paths+=wire2(d,col)}
+ if(s==='chain'){
+ paths=band(326,'')+caption(-269,207,'Intermembrane space')+caption(-423,516,'Matrix')+caption(-259,282,'Inner membrane')+band(98,'Outer membrane',true)
+ const pos=[[-474,438],[-175,326],[184,203],[465,445]]
+ pos.forEach(([X,Y],j)=>putTile(j,0,X,Y))
+ ;[-474,112,465].forEach((X,j)=>{
+ let z=j+1
+ putTile(z,1,X,326);putTile(z,2,X,575)
+ arrow(z,'M'+(X+(j===1?-80:j===2?77:0))+' 304V154',1)
+ paths+=caption(X+(j===1?-80:j===2?77:0),140,'H⁺','#156d61')
+ })
+ arrow(1,'M-474 410 V355');arrow(1,'M-360 326H-291')
+ arrow(2,'M-62 326H4');arrow(2,'M151 304V231')
+ arrow(3,'M302 203H465V295');arrow(3,'M465 356V414')
+ paths+=caption(0,514,'Electrons move from NADH to oxygen. Green arrows show proton pumping.')
+ }else if(s==='rotor'){
+ paths=band(145,'Outer membrane',true)+band(374,'Inner membrane')+caption(-400,252,'Intermembrane space')+caption(-400,492,'Matrix')
+ putTile(0,0,0,222);putTile(1,1,0,374);putTile(1,0,0,535);putTile(1,2,172,458)
+ arrow(1,'M0 251V352');arrow(1,'M0 396V505')
+ }else return null
+ return [paths,labels]
+}
+
+const regions=[[0,0],[1550,0],[-3150,0],[0,2280],[0,3180],[3100,0],[3100,1450],[1600,2220],[-1570,3290],[-1570,3990],[-1570,0]]
+// Keep the zoomed-in rebuild connected without drawing links across unrelated reactions.
+const buildPositions={
+ 0:[[0,0],[-975,85],[-1590,1556],[0,1440],[0,2150],[2142,0],[2142,1320],[1170,2316],[-1070,3240],[-2420,3240],[990,116]],
+ 4:[[0,0],[-1590,1556],[0,1440]],
+ 3:[[0,0],[1070,845],[2210,1394],[-1160,615]],
+ 8:[[0,0],[1220,160],[2400,0]],
+ 9:[[0,0],[1170,752],[2300,984]]
+}
+function junctions(){
+ let lines='',items=''
+ const pt=(i,j)=>{
+ if(isCycle(i))return cyclePoint(j)
+ const [x,y]=place(i),v=plan(i).pts[j]
+ if((!bookId&&i===3||bookId===4&&i===2)&&!j)return {x:x-661,y:y+250}
+ return {x:x+v.x,y:y+v.y}
+ }
+ function across(i,j,k,h,title,extra={}){
+ const a=pt(i,j),b=pt(k,h),on=section===i||section===k,to=section===k?i:k
+ let dir=Math.sign(b.x-a.x),x1=a.x+dir*120,x2=b.x-dir*120
+ let path='M'+x1+' '+a.y+' L'+x2+' '+b.y,tx=(x1+x2)/2,ty=(a.y+b.y)/2
+ if(extra.path){path=extra.path;tx=extra.x;ty=extra.y}
+ if(extra.near){tx=(section===k?b.x-dir*extra.near:a.x+dir*extra.near);ty=section===k?b.y:a.y}
+ if(section===k)title=routes()[i].name
+ const c=routes()[on?section:i].color
+ lines+='<g class="joinWire" opacity="'+(on?1:.24)+'">'+wire2(path,c,!!extra.dual)+'</g>'
+ items+='<button data-join="'+i+'-'+k+'" class="bridge jumpPath" style="left:'+tx+'px;top:'+ty+'px;opacity:'+(on?1:.5)+';'+vars(c)+'" title="Continue to '+routes()[to].name+'" onclick="if(!pointerMoved)go('+to+')">'+title+' ↗</button>'
+ }
+ if(bookId===0||bookId===4){
+ const p=bookId===0?3:2,g=bookId===0?2:1
+ across(0,10,p,1,'Pyruvate route',{path:'M0 1323 V1660',x:0,y:1490})
+ across(p,0,g,0,'Gluconeogenesis',{dual:true,near:256})
+ if(!bookId){
+ across(0,1,1,5,'Glycogen',{dual:true,near:247})
+ across(0,1,10,0,'Pentose pathway',{near:252})
+ across(3,3,4,0,'Citric acid cycle',{path:'M0 2074 V2271',x:0,y:2171})
+ across(5,6,6,0,'Fat oxidation',{path:'M2142 1045 V1200 Q2142 1230 2112 1230 H1780 Q1750 1230 1750 1260 V1456',x:1946,y:1230})
+ across(6,4,4,0,'Acetyl entry',{path:'M1750 1891 V2268 Q1750 2300 1718 2300 H119',x:316,y:2300})
+ across(4,1,7,0,'Citrate export',{path:'M255 2450 H1050',x:930,y:2450})
+ across(7,9,5,2,'Fatty acids',{path:'M1285 3610 H2770 Q2810 3610 2810 3570 V470 Q2810 430 2770 430 H2260',x:2510,y:430})
+ across(4,6,8,1,'Complex II → Q',{path:'M-456 2931 H-688 Q-718 2931-718 2961 V3536 Q-718 3566-748 3566 H-1136',x:-718,y:3100})
+ across(4,3,8,0,'NADH to I',{path:'M456 2931 H700 Q735 2931 735 2966 V3890 Q735 3925 700 3925 H-1790 Q-1820 3925-1820 3895 V3708 Q-1820 3678-1790 3678 H-1660',x:731,y:3082})
+ across(8,0,9,0,'Proton gradient',{path:'M-1544 3394 V3450 Q-1544 3462-1556 3462 H-2302',x:-1910,y:3462})
+ }
+ }else if(bookId===3){
+ across(0,6,1,0,'Muscle impulse',{near:238})
+ across(1,5,2,0,'Binding sites',{path:'M1188 1559 H1696',x:1448,y:1559})
+ across(0,4,3,0,'ACh clearance',{near:235})
+ }else if(bookId===8){
+ across(0,5,1,4,'T-cell help',{near:236})
+ }else if(bookId===9){
+ across(0,6,1,0,'Translation',{near:234})
+ across(1,2,2,0,'Secretory route',{near:242})
+ }
+ return [lines,items]
+}
+
+function origin(i){
+ if(mode===1&&buildPositions[bookId])return buildPositions[bookId][i]
+
+ if(mode===2)return [0,0]
+ if(!bookId)return regions[i]
+ if(bookId===5)return [[0,0],[0,725],[1600,0],[1600,1250]][i]
+ if(bookId===2)return [[0,0],[1820,0],[3420,0]][i]
+ if(bookId===4)return [[0,0],[-1560,0],[0,2300]][i]
+ return [i*1510,0]
+}
+const repeatSvg=(count,f)=>Array.from({length:count},(_,i)=>f(i)).join('')
+const strokePath=(d,col='#76b2ab',width=3,more='')=>'<path d="'+d+'" stroke="'+col+'" stroke-width="'+width+'" fill="none" stroke-linejoin="round" stroke-linecap="round" '+more+'/>'
+const blob=(d,col,outline)=>'<path d="'+d+'" fill="'+col+'" stroke="'+outline+'" stroke-width="3" stroke-linejoin="round"/>'
+const dotSvg=(x,y,r,col,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="2.5"/>'
+const group=(x,y,svg,scale=1)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+svg+'</g>'
+function caption(x,y,label,col='#47636a'){return '<text x="'+x+'" y="'+y+'" font-size="15" font-weight="650" letter-spacing=".4" text-anchor="middle" fill="'+col+'" stroke="#f7faf9" stroke-width="6" paint-order="stroke">'+label+'</text>'}
+const blue='#70acd3',red='#e58377',green='#5bb6a2',gold='#e7aa4b',plum='#9779c9'
+function wall(y,width=1060,x=-530){
+ return group(x,y,repeatSvg(Math.floor(width/16),j=>group(16*j,0,strokePath('M-3-10V-1M3-10V-1M-3 10V2M3 10V2','#8fcbc1',2)+dotSvg(0,-14,5,'#7ac5b7')+dotSvg(0,14,5,'#7ac5b7'))))
+}
+function tube(d,color,inner='#fff9df',w=37){return strokePath(d,color,w)+strokePath(d,inner,w-8)}
+function kidneyIcon(x,y,s=1){return group(x,y,blob('M0-91C-118-96-108 92-20 92Q37 90 10 37Q-20 4 13-23Q52-68 0-91Z','#ffddd8',red)+strokePath('M-16 8Q40-9 68 6M-13-8Q27-34 67-17',red,10)+strokePath('M-14 23Q43 21 51 83',gold,10),s)}
+function heartIcon(x,y,s=1){return group(x,y,strokePath('M-42-30V-103M-6-5Q-36-87 68-78',blue,21)+strokePath('M20-21C6-131 98-102 76-40',red,22)+blob('M-1-32C-69-123-155-8 24 100C119-12 87-98-1-32Z','#ffdcd6',red)+blob('M-1-32C-68-118-141-12 21 96Q-14 4-1-32Z','#dcf1ff',blue)+strokePath('M-75 0Q-32 10-3-10Q39 16 72-5','#fff',7),s)}
+function lungs(x,y){return group(x,y,[-1,1].map(d=>'<g transform="scale('+d+' 1)">'+blob('M15-38Q64-139 105-30T60 68L16 58Z','#ffe0de','#e7a3a4')+strokePath('M0-105V-29L73 24M40-1L34 37M60 14L83-13','#bd8189',9)+'</g>').join(''),.8)}
+function antibody(x,y,s=1){return group(x,y,strokePath('M-24-25L0 0 24-25M0 0V30',plum,8)+strokePath('M-30-20L-17-7M30-20L17-7',gold,5),s)}
+function peptide(x,y,n,color=red){return repeatSvg(n,j=>dotSvg(x+15*j,y-10*Math.sin(j*.76),7,color,'#fff'))}
+function feedback(x,y,top,c){
+ return strokePath('M'+x+' '+y+' H510 Q540 '+y+' 540 '+(y-30)+' V'+(top+30)+' Q540 '+top+' 510 '+top+' H-64 M-64 '+(top-11)+'v22',c,3,'stroke-dasharray="7 6"')
+}
+function artFor(i){
+ const p=plan(i),pts=p.pts,l=routes()[i],c=l.color,[a,b,e]=ink[c],last=pts.at(-1)
+ let g=''
+ const shape=p.style
+ const cell=(x,y,rx,ry,color=b,border=e)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+color+'" fill-opacity=".6" stroke="'+border+'" stroke-width="3"/>'
+ const loopBack=(d,label,x,y)=>strokePath(d,a,2.5,'stroke-dasharray="6 6" marker-end="url(#arr'+c+')"')+caption(x,y,label,a)
+ switch(shape){
+ case 'split':
+ g=strokePath('M110 776Q390 917 106 1100',e,3,'marker-end="url(#arr0)"')+caption(339,939,'Parallel triose')+strokePath('M-268 149v484M-266 1230v830',e,5)+repeatSvg(2,j=>group(208,1310+100*j,peptide(0,0,3,blue)))+caption(230,1450,'3C × 2');break
+ case 'storage':g=repeatSvg(3,k=>peptide(-48,150+45*k,8,green))+strokePath('M-32 146L11 185 38 233M22 152L49 197',green,4)+caption(0,331,'Branched polymer');break
+ case 'reverse':g=strokePath('M245 2330V210l-12 15m12-15 12 15',e,5)+[2,3,10,12].map(j=>strokePath('M-183 '+(pts[j].y-14)+' q-52 110 0 210',plum,4,'stroke-dasharray="8 6"')).join('');break
+ case 'boundary':g=wall(260)+wall(299)+cell(2,282,40,59);break
+ case 'shuttle':g=wall(258)+wall(760)+wall(833)+cell(0,804,55,80)+cell(0,270,47,56);break
+ case 'oxidize':g=peptide(-69,371,10,gold)+loopBack('M-505 541Q-620 531-585 345T-505 165','Repeat',-605,358);break
+ case 'synthesize':g=wall(1199)+wall(1234)+loopBack('M353 541Q515 525 530 280Q525 50 0 72Q-470 50-412 505','Next round',403,105);break
+ case 'chain':g=wall(260)+[-391,-130,130,391].map((x,j)=>cell(x,260,40,58)).join('')+[-549,-40,538].map(x=>strokePath('M'+x+' 310v-100l-8 11m8-11 8 11',plum,3)+caption(x,197,'H⁺')).join('');break
+ case 'rotor':g=wall(262)+group(0,250,strokePath('M0-100V95',green,18)+cell(0,8,58,50)+cell(-34,105,51,32)+cell(34,105,51,32)+cell(0,128,32,33));break
+ case 'pentose':g=strokePath('M210 165V491',e,5)+[255,437].map(y=>strokePath('M129 '+y+'H280l-10-10m10 10-10 10',green,3)+caption(375,y+6,'Reducing power')).join('');break
+ case 'axis':{
+ const target=i===3?1:0
+ const endX=pts[target].x+116,endY=pts[target].y
+ if(i!==2){
+ g=strokePath('M'+(last.x+115)+' '+last.y+' H490 Q520 '+last.y+' 520 '+(last.y-30)+' V'+(endY+30)+' Q520 '+endY+' 490 '+endY+' H'+endX+' M'+endX+' '+(endY-12)+'v24',a,3,'stroke-dasharray="7 6"')
+ }
+ if(i<3)g+=strokePath('M81 541H-80M-80 529v24',a,3,'stroke-dasharray="7 6"')
+ break}
+ case 'islet':g=cell(0,255,607,174)+wall(455)+repeatSvg(6,j=>dotSvg(-330+j*32,430+8*Math.cos(j),8,green));break
+ case 'nephron':
+ g='<rect x="-570" y="502" width="1500" height="474" rx="40" fill="#fff1d6" opacity=".65"/>'+strokePath('M-555 500H885',gold,2,'stroke-dasharray="9 7"')
+ g+=tube('M-392 165V353H0V795C0 937 392 937 392 795V353H760V830',gold)
+ g+=cell(-392,165,135,54,'#fff0cf',gold);break
+ case 'water':g=wall(256)+wall(447)+[-245,42,309].map(x=>cell(x,445,25,46)).join('')+repeatSvg(9,j=>dotSvg(-448+j*108,621+16*Math.sin(j*2),6,blue));break
+ case 'raas':g=kidneyIcon(0,337,1.12)+blob('M-91 234L-41 207 4 232Z','#ffe2a3',gold);break
+ case 'synapse':
+ g=blob('M-343 107L-352 352Q-551 790-240 785H228Q532 793 345 362L-130 96Z','#f1e8ff',e)+wall(785)+wall(976)+repeatSvg(5,j=>cell(-190+91*j,571+17*Math.cos(j),28,28,'#fff',e))+repeatSvg(15,j=>dotSvg(-223+j*34,866+32*Math.sin(j),6,plum))+strokePath('M-510 1168H494',red,13);break
+ case 'tubule':g=tube('M-530 151H-66Q-32 151-32 188V421Q0 479 32 421V184Q32 151 78 151H526',blue,'#e1f6ff',34)+cell(272,391,152,59)+peptide(140,654,25,red);break
+ case 'myosin':g=peptide(-195,358,27,red)+strokePath('M-210 483H205M-94 483L-40 391M68 483L130 391',blue,15)+loopBack('M-265 352 Q-25 335 0 195','Rebind',-157,310);break
+ case 'relax':g=peptide(-192,293,27,red)+peptide(-192,432,27,blue)+repeatSvg(6,j=>dotSvg(-186+j*70,385,7,plum));break
+ case 'lung':g=lungs(0,334)+tube('M-195 543C-590 484-547 135-330 147Q0 78 347 143C575 165 506 499 198 543',blue,'#e9f6ff',23)+strokePath('M0 111Q350 85 447 202T198 543',red,14);break
+ case 'body':g=heartIcon(0,341,1.36)+tube('M196 166Q534 134 464 499T0 774',red,'#ffebe5',26)+tube('M0 774Q-442 836-461 488T-196 166',blue,'#e2f5ff',26);break
+ case 'cardiac':g=heartIcon(0,469,3.15)+strokePath('M-246 163Q-190 361 0 345V537L-275 726 M0 537L274 726','#ce9835',6,'stroke-dasharray="8 9"');break
+ case 'rbc':g=cell(0,334,606,166,'#ffe1df',red)+cell(0,341,217,87,'#fff5f5',red)+wall(460);break
+ case 'gut':case 'stomach':case 'bile':
+ g=group(16,260,blob('M-36-151Q-74-32-14 1Q-77 14-149 114C-46 44 91 161 133-16C129-144 23-132 3-50Q-9-58 3-152Z','#ffe3d9',red),.87)
+ g+=tube('M-150 398H115Q185 398 135 454H-95Q-155 454-120 506H133Q190 522 124 582H-95',gold,'#fff2cb',28)
+ if(shape==='bile')g+=cell(27,178,30,58,'#c4f0ac',green)
+ break
+ case 'lymph':g=wall(260)+repeatSvg(5,j=>tube('M'+(-460+j*217)+' 419q26-147 55 0',gold,'#fff6dd',20))+tube('M-452 615H466',green,'#e3ffe0',20);break
+ case 'ovary':g=loopBack('M-506 353Q-594 269-503 165','Next cycle',-571,259)+strokePath('M-230 412H235 M-228 414V273','#aec0ce',2)+strokePath('M-225 399Q-156 387-106 350T-12 347T168 373L233 399',plum,3)+strokePath('M-225 403Q-39 406-18 383T5 275Q19 391 70 396T230 401',red,4)+strokePath('M-222 406H-12C48 409 68 267 133 307S191 398 225 401',green,4)+caption(-126,450,'Estradiol',plum)+caption(0,450,'LH',red)+caption(133,450,'Progesterone',green);break
+ case 'egg':case 'sperm':{
+ let male=shape==='sperm'
+ for(let j=0;j<pts.length;j++){
+ let count=male?(j<2?1:j===2?2:4):1
+ for(let k=0;k<count;k++){
+ let x=205+(k-(count-1)/2)*93,y=pts[j].y
+ if(j){let prev=male&&j>=2&&j<=3?205+(Math.floor(k/2)-(count/2-1)/2)*93:x
+ g+=strokePath('M'+prev+' '+(y-153)+'L'+x+' '+(y-36),e)}
+ g+=dotSvg(x,y,31,b,e)+dotSvg(x+5,y-4,12,e)
+ if(!male&&(j===2||j===4))g+=dotSvg(x+79,y-24,15,b,e)+strokePath('M234 '+y+'l35 -23',e)
+ if(male&&j>=4)g+=strokePath('M'+x+' '+(y+31)+'q36 28 0 57t5 47',a)
+ }}break}
+ case 'embryo':g=[-380,0,380].map((x,j)=>cell(x,415,65,65)+repeatSvg(4+j*4,n=>dotSvg(x+Math.cos(6.28*n/(4+j*4))*(27+10*j),415+Math.sin(6.28*n/(4+j*4))*(27+10*j),21-j*4,'#fff',e))).join('');break
+ case 'helper':case 'classI':g=cell(0,348,545,255)+wall(636)+cell(0,806,536,148,'#f9e6fc',plum)+antibody(270,638,.85);break
+ case 'antibody':g=cell(0,315,269,145)+[-1,0,1].map(k=>antibody(101*k,340)).join('');break
+ case 'dna':g=wall(459)+repeatSvg(34,k=>{let x=-475+k*28,dy=Math.cos(k*.47)*24;return strokePath('M'+x+' '+(72-dy)+'v'+2*dy,e,3)+dotSvg(x,72-dy,5,blue)+dotSvg(x,72+dy,5,green)});break
+ case 'ribosome':g=cell(0,313,136,90)+cell(0,396,109,45)+strokePath('M-214 341H214',green,7)+peptide(-66,235,11)+[-50,35].map(x=>antibody(x,312,1.1)).join('');break
+ case 'golgi':g=repeatSvg(5,j=>strokePath('M-480 '+(274+j*28)+'q110 54 195 -4',plum,14))+repeatSvg(5,j=>dotSvg(-261+j*38,339+Math.sin(j)*42,11,b,e))+tube('M-189 472V610',blue,'#fff',16);break
+ }
+ return g+p.notes.map(([label,x,y])=>caption(x,y,label)).join('')
+}
+function layoutLane(i){
+ const {pts,style}=plan(i),[x,y]=place(i),l=routes()[i],c=l.color,n=mode===2?free().nodes.length:pts.length
+ let headX=mode===1&&style==='boundary'?x-580:x-160
+ let items='<div class="lanehead" style="left:'+headX+'px;top:'+y+'px;'+vars(c)+'"><span class="badge">'+String(i+1).padStart(2,'0')+'</span><strong>'+l.name+'</strong></div>'
+ let lines='<g transform="translate('+x+' '+y+')">'
+ const special=specialized(i,n)
+ if(special)return [lines+special[0]+'</g>',items+special[1]]
+ if(plan(i).straight){
+ const [edges,cards]=straight(i,x,y,pts,n)
+ return [lines+flowBackdrop(i)+edges+'</g>',items+cards]
+ }
+ lines+=artFor(i)
+ for(let j=0;j<n;j++){
+ const q=pts[j];items+=tile(i,j,0,x+q.x,y+q.y)
+ if(!j)continue
+ let p=pts[j-1],dx=q.x-p.x,dy=q.y-p.y,midX=(p.x+q.x)/2,midY=(p.y+q.y)/2,d,dual=false
+ if(!dy){
+ const dir=Math.sign(dx)
+ d='M'+(p.x+dir*113)+' '+p.y+' H'+(q.x-dir*115)
+ midY+=l.rows[j].length===3?64:45
+ }else if(!dx){
+ let sign=Math.sign(dy),side=p.x>0?1:-1
+ if(style==='nephron'&&j===4)side=-1
+ const X=p.x+side*146,sy=p.y+28*sign,ey=q.y-29*sign
+ d='M'+p.x+' '+sy+' V'+ey
+ midX=p.x+side*151
+ }else{
+ let s=Math.sign(dy)
+ d='M'+p.x+' '+(p.y+s*27)+' C'+p.x+' '+midY+' '+q.x+' '+midY+' '+q.x+' '+(q.y-s*29)
+ midX+=Math.sign(dx)*55
+ }
+ if(style==='nephron'&&j===4){d='M0 665 V795 C0 937 392 937 392 795 V665';midY=777}
+ if(style==='oxidize'&&j===4)midY=614
+ if(style==='boundary'&&j===1)dual=true
+ if(style==='split'&&[2,4,5,6,7,8,9].includes(j))dual=true
+ if(style==='reverse'&&[1,4,5,6,7,8,9,11].includes(j))dual=true
+ if(style==='storage'&&[1,5].includes(j))dual=true
+ if(style==='body'&&j===4)midY=806
+ if(style==='ovary'&&j===6)midY=605
+ if(style==='chain'){midY=dy>0?447:75;midX=(p.x+q.x)/2}
+ if(style==='rotor'){midX=290;midY=263}
+ if(style==='synapse'&&j===4)midX=-262
+ if(style==='lung'&&j===5)midX=435
+ if(style==='cardiac'&&j===6)midX=-324
+ if(style==='myosin'&&j===5)midX=-357
+ if(style==='shuttle'&&j===1){midY=83;midX=-246}
+ if(style==='synthesize'&&j===9)midX=406
+ if(style==='islet'&&j===6)midX=-348
+ if(style==='axis'&&j===l.rows.length-1)midX=351
+ if(style==='nephron'&&j===3)midX=-144
+ if(style==='nephron'&&j===7)midX=610
+ if(style==='chain'&&j===3)midX=200
+ const has=l.rows[j].length>2
+ lines+=wire2(d,c,dual)
+ items+=tile(i,j,1,x+midX,y+midY-(has?18:0))
+ if(has)items+=tile(i,j,2,x+midX,y+midY+18)
+ }
+ if(mode===2&&n<pts.length)lines+=dotSvg(pts[n].x,pts[n].y,12,ink[c][1],ink[c][0])
+ return [lines+'</g>',items]
+}
+function drawnBounds(i){
+ const [x,y]=place(i)
+ if(isCycle(i))return [[x-630,y+85],[x+630,y+1040]]
+ const pts=plan(i).pts
+ return [[x-690,y-25],[x+Math.max(690,...pts.map(p=>p.x+200)),y+Math.max(...pts.map(p=>p.y))+240]]
+}
+function arrangeGuide(){
+ if(!plan(section))return
+ snapshot();const f=free()
+ if(f.guided){f.guided=false;f.nodes.forEach((node,j)=>Object.assign(node,f.original?.[j]||plan(section).pts[j]));delete f.original}
+ else{f.original=f.nodes.map(({x,y})=>({x,y}));f.guided=true;f.nodes.forEach((node,j)=>Object.assign(node,plan(section).pts[j]))}
+ focusKey=null;pick=null;refresh();persist();if(f.guided)showGuide();else if(f.nodes.length)fitAll();else centerLane(section)
+}
+function showGuide(){
+ const p=plan(section).pts,f=free(),target=p[Math.min(f.nodes.length,p.length-1)],{w,h}=buildArea()
+ z=Math.min(1,(w-32)/340);shiftX=w/2-target.x*z;shiftY=h*.49-target.y*z;updateCamera(true)
+}
+
+const place=origin
+const parts=(l)=>l.rows.flatMap((row,j)=>row.map((v,k)=>({v,j,k})))
+const ids=(i,j,k)=>i+'-'+j+'-'+k
+function state(){return st[bookId]??={guided:{},blank:{}}}
+function free(i=section){return state().blank[i]??={nodes:[],labels:{}}}
+function val(i,j,k){if(mode===0)return routes()[i].rows[j][k];if(mode===1)return state().guided[ids(i,j,k)];return k===0?free(i).nodes[j]?.v:free(i).labels[j+'-'+k]}
+function completed(i){return parts(routes()[i]).filter(({v,j,k})=>v===(mode===0?state().guided[ids(i,j,k)]:val(i,j,k))).length}
+function persist(){try{localStorage.setItem('atlas-v2',JSON.stringify(st))}catch{savedOK=false}if(!savedOK)notify('Storage unavailable. Keep this tab open to retain progress.')}
+function snapshot(){historyStack.push(JSON.stringify(state()));if(historyStack.length>50)historyStack.shift()}
+function undo(){showing=false;if(!historyStack.length)return;st[bookId]=JSON.parse(historyStack.pop());focusKey=null;pick=null;refresh();persist()}
+function notify(s){clearTimeout(delay);$('note').textContent=s;$('note').hidden=false;delay=setTimeout(()=>$('note').hidden=true,3400)}
+function updateCamera(smooth=false){world.style.transition=smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'transform .32s cubic-bezier(.22,.8,.32,1)':'none';world.style.transform='translate('+shiftX+'px,'+shiftY+'px) scale('+z+')';$('ratio').textContent=Math.round(z*100)+'%'}
+function zoomAt(f,x=view.clientWidth/2,y=view.clientHeight/2,smooth=false){
+if(mode===1&&smooth){const {w,h}=buildArea();x=w/2;y=h/2}
+cameraMode='manual';let next=Math.max(.055,Math.min(2.2,z*f));shiftX=x-(x-shiftX)*next/z;shiftY=y-(y-shiftY)*next/z;z=next;updateCamera(smooth)}
+const isCycle=i=>bookId===0&&i===4
+const rad=368,turn=Math.PI/4
+function orbit(angle,r=rad){return {x:r*Math.sin(angle),y:place(4)[1]+640-r*Math.cos(angle)}}
+const cyclePoint=j=>j?orbit((j-.5)*turn):orbit(0,490)
+function frameCycle(){
+ const available=view.clientWidth-(mode&&!mini()?330:0)
+ const height=view.clientHeight-(mode&&mini()?drawer.offsetHeight+96:92)
+ z=Math.max(.28,Math.min(1.1,(available-34)/1240,(height-24)/930))
+ shiftX=available/2;shiftY=height/2+10-(place(4)[1]+580)*z
+ updateCamera(true)
+}
+function cycleLayout(){return mode!==2||free().nodes.every((p,j)=>Math.hypot(p.x-cyclePoint(j).x,p.y-cyclePoint(j).y)<1)}
+let cameraMode='manual'
+function buildArea(){
+ return {w:view.clientWidth-(mini()?0:drawer.offsetWidth+28),h:view.clientHeight-(mini()?Math.ceil(view.clientHeight*.39)+80:84)}
+}
+function focusStep(){
+ const el=$('t'+(focusKey||[section,0,0]).join('-'));if(!el)return
+ const {w,h}=buildArea()
+ z=Math.min(1.14,(w-28)/325)
+ let targetX=parseFloat(el.style.left)
+ if(plan(section)?.straight&&w>680&&Math.abs(targetX-place(section)[0])<200)targetX=place(section)[0]
+ shiftX=w/2-targetX*z;shiftY=h*.46-parseFloat(el.style.top)*z
+ cameraMode='step';updateCamera(true)
+}
+function centerLane(i){
+if(overviewOpen)return frameHome()
+if(mode===1)return focusStep()
+cameraMode='manual' 
+if(isCycle(i)&&cycleLayout())return frameCycle()
+if(mode===2&&matching(i))return showGuide()
+if(mode===0&&plan(i).straight){
+ const [x,y]=place(i),w=view.clientWidth,h=view.clientHeight-81
+ const maxY=plan(i).pts.at(-1).y+60
+ z=Math.min(1.15,Math.max(.86,Math.min(w/1120,h/maxY)))
+ shiftX=w/2-x*z;shiftY=Math.max(25,(h-maxY*z)/2)-y*z;updateCamera(true);return
+}
+if(mode===0){
+ const [a,b]=drawnBounds(i),w=view.clientWidth,h=view.clientHeight-89
+ z=Math.min(1.02,Math.max(w<830?.72:.57,Math.min((w-24)/(b[0]-a[0]),h/(b[1]-a[1]))))
+ const firstPoint=plan(i).pts[0]
+ shiftX=w/2-((w<830?a[0]+690+firstPoint.x:(a[0]+b[0])/2))*z
+ shiftY=32-place(i)[1]*z
+ if(firstPoint.y*z>h*.88)shiftY=h*.71-(place(i)[1]+firstPoint.y)*z
+ updateCamera(true);return
+}
+let [x,y]=place(i),wide=view.clientWidth,avail=wide-(mode&& !mini()?320:0)
+z=Math.min(1.03,avail/(mode||mini()?453:900));if(wide>1350&&!mode)z=.95
+shiftX=avail/2-x*z-(mode||mini()?0:Math.min(198,wide/4)*z);shiftY=44-y*z;updateCamera(true)
+}
+function fitAll(){cameraMode='manual';
+if(overviewOpen)return frameHome()
+if(!mode&&bookId===0)return homeFlow()
+if(mode===2&&isCycle(section)&&cycleLayout())return frameCycle();
+if(mode===2&&matching(section))return fit(drawnBounds(section));
+if(mode===2){let pts=free().nodes;if(!pts.length)return centerLane(section);fit(pts.map(p=>[p.x-180,p.y-50]).concat(pts.map(p=>[p.x+180,p.y+50])));return}
+fit(routes().flatMap((l,i)=>drawnBounds(i)))
+}
+function fit(points){let xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),w=view.clientWidth-50-(mode&&!mini()?310:0),h=view.clientHeight-125,a=Math.min(...xs),b=Math.min(...ys),dx=Math.max(...xs)-a,dy=Math.max(...ys)-b;z=Math.min(1.2,w/dx,h/dy);shiftX=25+(w-dx*z)/2-a*z;shiftY=20+(h-dy*z)/2-b*z;updateCamera(true)}
+function go(i){overviewOpen=false;showing=false;section=i;pick=null;focusKey=null;search='';$('left').classList.remove('open');if(mode===1)focusKey=first(i);refresh();centerLane(i);if(mode===1&&focusKey)ensureVisible()}
+function first(i){let p=parts(routes()[i]).filter(a=>!val(i,a.j,a.k)).sort((a,b)=>(a.j*3+(a.k||3))-(b.j*3+(b.k||3)))[0];return p?[i,p.j,p.k]:null}
+function setMode(a){if(a===0&&!bookId&&mode===0)return homeFlow();overviewOpen=false;if(a===3){document.body.classList.add('quick');start(bookId>4?0:bookId,0,0);if(bookId>4)popup('Original challenges','<p>These 37 levels cover metabolism, hormones, kidney, nerve and muscle, and glycolysis. The new systems are in Atlas, Rebuild and Blank canvas.</p>');return}
+document.body.classList.remove('quick');mode=a;showing=false;historyStack=[];go(section)}
+function switchBook(i){bookId=i;section=0;setMode(mode)}
+function sidebar(){
+$('overview').hidden=mode===1||overviewOpen
+$('overview').firstElementChild.textContent=bookId===0&&mode===0?'← Metabolism overview':'View whole map'
+$('homeButton').hidden=bookId!==0||mode!==0
+$('homeButton').classList.toggle('atHome',overviewOpen)
+$('studioNav').innerHTML=modes2.map((s,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="setMode('+i+')">'+icon(['atlas','grid','free','challenge'][i])+s+'</button>').join('')
+$('subject').value=bookId
+let cnt=routes().map((l,i)=>completed(i)),tot=routes().map(l=>parts(l).length),add=a=>a.reduce((x,y)=>x+y,0)
+$('cover').innerHTML=art+'<div id="caption"><b>'+add(cnt)+'<small style="font-size:15px;font-weight:500;color:#b4e6d4"> / '+add(tot)+'</small></b>'+(mode===2?'Blank canvas':'Rebuild')+' progress</div>'
+$('laneList').innerHTML=routes().map((l,i)=>'<button style="'+vars(l.color)+'" class="'+(i===section&&!overviewOpen?'current':'')+'" onclick="go('+i+')"><i class="dot"></i>'+l.name+'<span>'+(cnt[i]===tot[i]?'✓':cnt[i]+'/'+tot[i])+'</span></button>').join('')
+$('status').innerHTML='<span>'+(savedOK?'Saved locally':'Session only')+'</span>'
+$('tools').innerHTML='<button onclick="zoomAt(.8,undefined,undefined,true)" aria-label="Zoom out">'+icon('minus')+'</button><span id="ratio"></span><button onclick="zoomAt(1.25,undefined,undefined,true)" aria-label="Zoom in">'+icon('plus')+'</button><hr>'+(mode===1?'':'<button onclick="fitAll()" title="Fit map">'+icon('mini')+'</button>')+'<button id="flowbutton" onclick="flowing=!flowing;refresh()" title="Toggle animated flow">'+icon(flowing?'pause':'play')+'</button>'
+$('ratio').textContent=Math.round(z*100)+'%'
+$('startbar').innerHTML=mode?'<button onclick="undo()" '+(!historyStack.length?'disabled':'')+'>'+icon('back')+'<span class="hideSmall">Undo</span></button><button onclick="resetLane()" aria-label="Restart pathway">'+icon('retry')+'</button><button class="green" onclick="checkAll()">Check</button>':'<button class="green" onclick="setMode(1)">Rebuild '+(mini()?'':route().name)+icon('next')+'</button>'
+if(overviewOpen)$('startbar').innerHTML='<button class="green" onclick="go(0)">Explore glycolysis '+icon('next')+'</button>'
+}
+function wire2(d,c,dual=false){
+return '<path d="'+d+'" fill="none" stroke="'+ink[c][2]+'" stroke-width="2.5" marker-end="url(#arr'+c+')" '+(dual?'marker-start="url(#arr'+c+')"':'')+'/>'+(flowing?'<circle r="3.7" fill="'+ink[c][0]+'"><animateMotion path="'+d+'" dur="3.6s" repeatCount="indefinite"/></circle>':'')
+}
+const names=['Molecule','Enzyme / process','Cofactor / exchange']
+function kind(k){return k===0&&![0,4].includes(bookId)?'Signal / structure':names[k]}
+function tile(i,j,k,x,y){
+let value=val(i,j,k),l=routes()[i],id=ids(i,j,k),on=focusKey?.join('-')===id,checked=showing&&value&&mode
+return '<button id="t'+id+'" data-slot="'+id+'" class="'+['chem','enz','co'][k]+(!value?' empty':'')+(on?' selected':'')+(mode===2&&!k?' pin':'')+(checked?(value===l.rows[j]?.[k]?' ok':' bad'):'')+'" style="left:'+x+'px;top:'+y+'px;'+vars(l.color)+'" onclick="slot('+i+','+j+','+k+')" ondragover="event.preventDefault()" ondrop="acceptDrop(event,'+i+','+j+','+k+')">'+(!k&&value?'<i class="dot"></i>':'')+(value||('+ '+kind(k)))+'</button>'
+}
+function render(){
+let lines='',items='',defs=ink.map(([a,b,c],i)=>'<marker id="arr'+i+'" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 0 6Z" fill="'+a+'"/></marker>').join('')
+if(overviewOpen){world.innerHTML=metabolismMarkup(defs);return}
+routes().forEach((l,i)=>{
+ if((mode===2||(!mode&&!bookId))&&section!==i)return
+ lines+='</g><g data-lane="'+i+'">'
+ let [x,y]=place(i),c=l.color
+ if(matching(i)){const [paths,cards]=layoutLane(i);lines+=paths;items+=cards;return}
+ if(isCycle(i)&&cycleLayout()){
+ const cy=y+640,count=mode===2?free().nodes.length:9
+ items+='<div class="lanehead" style="left:-137px;top:'+(cy-23)+'px;'+vars(c)+'"><span class="badge">05</span><strong>Citric acid cycle</strong></div>'
+ lines+='<circle cx="0" cy="'+cy+'" r="'+rad+'" fill="#fce4f040" stroke="#e9bbd4" stroke-width="2" stroke-dasharray="5 7"/>'
+ for(let j=0;j<count;j++){
+  const pt=cyclePoint(j)
+  items+=tile(i,j,0,pt.x,pt.y)
+  if(!j){lines+=wire2('M0 '+(pt.y+25)+' V'+(cy-rad),c);continue}
+  const mid=(j-1)*turn, label=orbit(mid,[0,255,455,504,455,263,455,504,455][j])
+  if(j%2===0){label.x=Math.sign(label.x)*396;label.y=cy+Math.sign(label.y-cy)*295}
+  items+=tile(i,j,1,label.x,label.y-19)+tile(i,j,2,label.x,label.y+19)
+  const cut=(a,dir)=>{
+   const p=orbit(a)
+   for(let t=.002;t<.39;t+=.002){
+    const q=orbit(a+dir*t)
+    if(Math.abs(q.x-p.x)>109||Math.abs(q.y-p.y)>28)return q
+   }
+   return orbit(a+dir*.38)
+  }
+  const from=j===1&&count<9?orbit(0):cut(mid-turn/2,1),to=cut(mid+turn/2,-1)
+  lines+=wire2('M'+from.x+' '+from.y+' A368 368 0 0 1 '+to.x+' '+to.y,c)
+ }
+ return
+ }
+ items+='<div class="lanehead" style="left:'+(x-157)+'px;top:'+y+'px;'+vars(c)+'"><span class="badge">'+String(i+1).padStart(2,'0')+'</span><strong>'+l.name+'</strong></div>'
+ let points=mode===2?free().nodes:l.rows.map((_,j)=>({x,y:y+100+j*148}))
+ points.forEach(({x:X,y:Y},j)=>{
+ items+=tile(i,j,0,X,Y)
+ if(j){
+ if(isCycle(i)&&j===8){let q=points[1];lines+=wire2('M'+(X+109)+' '+Y+' C'+(X+260)+' '+Y+' '+(q.x+260)+' '+q.y+' '+(q.x+109)+' '+q.y,c)}
+ let prev=points[j-1],u=(prev.x+X)/2,v=(prev.y+Y)/2
+ if(mode===2&&Math.abs(X-prev.x)>90){
+ let angle=Math.atan2(Y-prev.y,X-prev.x),dx=Math.cos(angle),dy=Math.sin(angle),a=Math.min(115/Math.abs(dx),26/Math.abs(dy))
+ lines+=wire2('M'+(prev.x+dx*a)+' '+(prev.y+dy*a)+' L'+(X-dx*a)+' '+(Y-dy*a),c)
+ }else if(mode===2)lines+=wire2('M'+(prev.x-85)+' '+prev.y+' Q'+(prev.x-165)+' '+prev.y+' '+(prev.x-165)+' '+v+' Q'+(X-165)+' '+Y+' '+(X-108)+' '+Y,c)
+ else lines+=wire2('M'+(X-82)+' '+(prev.y+24)+' q-66 7 -66 36 v22 c0 24 66 12 66 39',c)
+ let has=l.rows[j].length>2
+ items+=tile(i,j,1,u+(mode===2&&Math.abs(Y-prev.y)>90?0:5),v-(has?18:0))
+ if(has)items+=tile(i,j,2,u+5,v+18)
+ }
+ })
+})
+lines+='</g><g data-lane="links">'
+if(mode===1){
+ const [w,b]=junctions()
+ lines+='</g><g>'+w
+ items+=b
+}
+if(mode!==2&&bookId===5){
+ lines+=wire2('M196 570V860',3)+wire2('M-196 860V570',0)
+}
+world.innerHTML='<svg id="wires" width="1" height="1"><defs>'+defs+'</defs><g>'+lines+'</g></svg>'+items
+if(mode!==2){
+world.querySelectorAll('.lanehead').forEach((el,i)=>{
+ el.style.pointerEvents='auto';el.style.cursor='pointer';el.onclick=()=>{if(!pointerMoved)go(+el.querySelector('.badge').textContent-1)}
+})
+if(mode===1)world.querySelectorAll('[data-lane],.lanehead,.bridge:not(.jumpPath),[data-slot]').forEach(el=>{const lane=el.dataset.lane??el.dataset.slot?.split('-')[0]??el.querySelector('.badge')?.textContent;const idx=el.matches('.lanehead')?Number(lane)-1:Number(lane);if(idx!==section)el.classList.add('mutedLane')})}
+}
+function refresh(){sidebar();render();side()}
+function slot(i,j,k){
+if(pointerMoved)return
+if(!mode){
+let l=routes()[i],row=l.rows[j]
+const tips={'Acetyl-CoA':'Pyruvate dehydrogenase uses TPP (B1), lipoamide, CoA (B5), FAD (B2) and NAD⁺ (B3).','Succinyl-CoA':'The α-ketoglutarate dehydrogenase complex uses TPP, lipoamide, CoA, FAD and NAD⁺.','ATP':'Typical estimates are about 2.5 ATP per mitochondrial NADH and 1.5 per FADH₂ entering through complex II.','Fumarate':'Complex II transfers electrons to Q without pumping protons. Its FAD remains enzyme-bound.','Palmitate':'Seven elongation rounds consume 14 NADPH to build palmitate from an acetyl primer and seven malonyl units.','2 × G3P':'The following five reactions occur twice per glucose. Glycolysis yields two net ATP and two NADH.','Matrix acyl-CoA':'CPT I is inhibited by malonyl-CoA. The shuttle transfers long-chain acyl groups across the inner mitochondrial membrane.'}
+let info=(bookId===0||bookId===4)&&j&&tips[row[0]]?'<p class="notice">'+tips[row[0]]+'</p>':''
+popup(row[0],'<p>'+l.name+' · Step '+(j+1)+' of '+l.rows.length+'</p>'+(j?'<h3>'+(isCycle(i)&&j===1?'Oxaloacetate + acetyl-CoA':l.rows[j-1][0])+' → '+row[0]+'</h3><p>'+row.slice(1).join('<br>')+'</p>':'<p>Starting point for this pathway.</p>')+info+'<button class="choice" onclick="modal.close();section='+i+';setMode(1)">Rebuild this pathway →</button>');return
+}
+const changed=i!==section;section=i;focusKey=[i,j,k];pick=null;search='';refresh();if(changed||mode===1&&cameraMode==='manual'&&z<.35)centerLane(i);ensureVisible()
+}
+function ensureVisible(){
+if(mode===1&&!focusKey)return
+if(mode===1&&cameraMode==='step')return focusStep()
+if(!focusKey)return
+if(mode===2&&matching(section)){const el=$('t'+focusKey.join('-'));if(el){let {w,h}=buildArea();let targetX=parseFloat(el.style.left)
+ if(plan(section)?.straight&&w>680&&Math.abs(targetX-place(section)[0])<200)targetX=place(section)[0]
+ shiftX=w/2-targetX*z;shiftY=h*.46-parseFloat(el.style.top)*z;updateCamera(true)}return}
+if(isCycle(section)&&cycleLayout()&&z<.5&&mini()){z=.8;updateCamera()}
+const el=$('t'+focusKey.join('-'));if(!el)return
+let x=parseFloat(el.style.left)*z+shiftX,y=parseFloat(el.style.top)*z+shiftY,w=view.clientWidth-(mini()?0:310),h=view.clientHeight-(mini()?drawer.offsetHeight+94:80)
+if(x<116*z||x>w-116*z)shiftX+=w/2-x
+if(y<30||y>h-30)shiftY+=Math.max(70,h*.32)-y
+updateCamera(true)
+}
+function bank(k){return [...new Set(route().rows.map(row=>row[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+function fillBank(){
+let k=focusKey?.[2]||0
+$('bucket').innerHTML=bank(k).map((v,n)=>v.toLowerCase().includes(search.toLowerCase())?'<button draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\'piece:'+k+':'+n+'\')" onclick="choose('+n+')">'+v+'</button>':'').join('')||'<p>No matches</p>'
+}
+function side(){
+drawer.hidden=mode===0
+if(!mode)return
+let l=route(),count=completed(section),len=parts(l).length,full=mode===2&&free().nodes.length===l.rows.length,active=focusKey?.[2]||0
+let current=focusKey&&val(...focusKey)
+drawer.innerHTML='<div class="row"><h3>'+l.name+'</h3><span class="mini">'+count+'/'+len+'</span></div><div id="track" style="margin-top:12px"><div style="width:'+count/len*100+'%"></div></div>'
+if(mode===1)drawer.innerHTML+='<div class="row" style="margin-top:10px">'+(!bookId?'<button style="flex:1" onclick="rebuildMap()">Connections</button>':'')+'<button style="flex:1" onclick="focusStep()" '+(!focusKey?'disabled':'')+'>Follow step</button></div>'
+if(mode===2&&plan(section))drawer.innerHTML+='<button style="margin-top:10px;width:100%;font-size:13px" onclick="arrangeGuide()">'+(free().guided?'Return to free placement':'Use pathway shape')+'</button>'
+if(count===len&&!focusKey){drawer.innerHTML+='<p>Every label is in place. You finished this pathway.</p><button class="green" onclick="go('+(section+1)%routes().length+')">Next pathway →</button>';return}
+if(!focusKey&&mode===1){drawer.innerHTML+='<p>Choose any slot to edit it, or check your work.</p><button class="green" onclick="resume()">Find next slot</button>';return}
+if(!focusKey&&full){drawer.innerHTML+='<p>Select an arrow label to fill it, or select a molecule to replace it.</p><button class="green" onclick="resume()">Find next slot</button>';return}
+let tip=mode===2&&!focusKey?(pick?'Tap the canvas to place <b>'+pick+'</b>.':'Choose a molecule or signal, then tap the canvas. Place them in order. Each new piece connects to the previous one.'):'Choose or drag a label into the selected slot.'
+drawer.innerHTML+='<p>'+tip+'</p><div class="row"><span class="label">'+kind(active)+'</span>'+(focusKey&&mode===2?'<button class="plain" onclick="focusKey=null;refresh()">Add next</button>':'')+'</div><input type="search" placeholder="Search labels" aria-label="Search labels" id="filter"><div id="bucket"></div><div style="margin-top:10px" class="row">'+(current?'<button onclick="clearLabel()">Remove</button>':'')+(focusKey?'<button onclick="hintPiece()">Hint</button>':'')+(mode===1?'<button onclick="resume()">Next empty</button>':'<button onclick="autoPlace()">'+(matching(section)?'Place on guide':isCycle(section)&&cycleLayout()?'Place on ring':'Place below')+'</button>')+'</div>'
+$('filter').value=search;$('filter').oninput=e=>{search=e.target.value;fillBank()};fillBank()
+}
+function resume(){let l=route(),ps=parts(l).filter(({v,j,k})=>(mode!==2||j<free().nodes.length)&&!val(section,j,k));if(!ps.length){checkAll();return}
+let offset=focusKey?ps.findIndex(p=>p.j===focusKey[1]&&p.k===focusKey[2]):-1,p=ps[(offset+1)%ps.length];slot(section,p.j,p.k)}
+function hintPiece(){let [i,j,k]=focusKey,v=routes()[i].rows[j][k];notify(v.slice(0,Math.max(1,Math.floor(v.length/3)))+'…  ·  '+v.length+' characters')}
+function clearLabel(){
+let [i,j,k]=focusKey
+if(mode===2&&!k&&j!==free().nodes.length-1){notify('Choose another name to replace this piece. Remove pieces from the end.');return}
+snapshot()
+if(mode===2){if(!k){free().nodes.pop();if(free().original)free().original.length=Math.min(j,free().original.length);[1,2].forEach(n=>delete free().labels[j+'-'+n]);focusKey=null}else delete free().labels[j+'-'+k]}
+else delete state().guided[ids(i,j,k)]
+persist();refresh()
+}
+function choose(n){
+let k=focusKey?.[2]||0,v=bank(k)[n];if(!v)return
+if(mode===2&&!focusKey){pick=v;side();return}
+writeValue(v)
+}
+function writeValue(v){
+let [i,j,k]=focusKey;snapshot()
+if(mode===1)state().guided[ids(i,j,k)]=v
+else if(!k)free().nodes[j].v=v
+else free().labels[j+'-'+k]=v
+showing=false;search='';pick=null
+focusKey=mode===1?first(i):null
+persist();refresh();ensureVisible()
+if(completed(i)===parts(routes()[i]).length)notify('Pathway complete ✓')
+}
+function acceptDrop(e,i,j,k){
+e.preventDefault();e.stopPropagation();let [prefix,kindIndex,n]=e.dataTransfer.getData('text/plain').split(':')
+if(prefix!=='piece'||+kindIndex!==k||!mode||i!==section)return notify('Choose a matching slot in this pathway.')
+focusKey=[i,j,k];choose(+n)
+}
+function autoPlace(){if(pick&&isCycle(section)&&cycleLayout()){let p=cyclePoint(free().nodes.length);put(p.x,p.y);frameCycle();return}if(!pick)return notify('Choose a label first.');let p=free().nodes.at(-1);put(p?.x??0,p?p.y+148:100)}
+function put(x,y){if(!pick||free().nodes.length>=route().rows.length)return
+if(matching(section)){snapshot();free().nodes.push({...plan(section).pts[free().nodes.length],v:pick});pick=null;search='';showing=false;persist();refresh();showGuide();return}
+if(free().nodes.some(p=>Math.abs(p.x-x)<250&&Math.abs(p.y-y)<104))return notify('Leave room between pieces, or use Place below.')
+snapshot();free().nodes.push({x,y,v:pick});pick=null;search='';showing=false;persist();refresh()
+if(isCycle(section)&&cycleLayout())return
+if(y*z+shiftY>view.clientHeight-(mini()?drawer.offsetHeight+180:210)){shiftY=100-y*z;updateCamera(true)}}
+function checkAll(){pick=null;showing=true;render();let c=completed(section),n=parts(route()).length
+let missing=parts(route()).find(({j,k,v})=>val(section,j,k)!==v)
+if(missing){if(mode===2&&missing.j>=free().nodes.length){focusKey=null;side()}else{focusKey=[section,missing.j,missing.k];search='';render();side();ensureVisible()}}
+notify(c===n?'All '+n+' labels correct!':c+' of '+n+' correct. '+(missing&&val(section,missing.j,missing.k)?'Check the highlighted answer.':'Fill the remaining slots.'))
+}
+function resetLane(){popup('Restart '+route().name+'?','<p>Only this pathway in '+modes2[mode]+' will be cleared. Undo restores it.</p><button class="choice" onclick="clearRoute()">Restart pathway</button>')}
+function clearRoute(){modal.close();snapshot();if(mode===2)delete state().blank[section];else Object.keys(state().guided).filter(s=>s.startsWith(section+'-')).forEach(s=>delete state().guided[s]);showing=false;persist();go(section)}
+function rebuildMap(){
+ const overview=metabolismMarkup('').replace('id="wires"','style="overflow:visible"')
+ popup('Metabolism','<div class="mapPreview"><div class="mapLayer">'+overview+'</div></div>')
+ modal.style.width='min(990px,96vw)'
+ const preview=modal.querySelector('.mapPreview')
+ const size=()=>{let factor=Math.min(preview.clientWidth/1060,innerHeight*.69/738);preview.style.height=738*factor+'px';preview.firstElementChild.style.transform='scale('+factor+')'}
+ preview.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>modal.close(),true))
+ size();window.addEventListener('resize',size)
+ modal.addEventListener('close',()=>{modal.style.width='';window.removeEventListener('resize',size)},{once:true})
+}
+function manual(){popup('Using the atlas','<p>Choose a system, then a pathway. Drag the background to pan. Scroll to move, pinch or use + and − to zoom. The corner icon returns to the overview. Select a branch to see its reactions. Rebuild follows the active slot. Select a junction arrow to move between connected pathways. After panning or zooming, click Follow step to resume.</p><p><b>Atlas</b> shows the reference. Select a molecule to inspect its reaction. In metabolism, choose Overview to switch branches.</p><p><b>Rebuild</b> hides every label. Click a slot and choose or drag its answer. Amber slots are cofactors, exchanges or supporting details. Check marks errors in coral.</p><p><b>Blank canvas</b> starts each pathway with no slots. Choose a piece, then click the board or Place below. Use pathway shape arranges your pieces along the atlas diagram. Switch back to restore free placement. Pieces connect in placement order. Drag them to rearrange the drawing. Fill reaction labels on the links. Check scores the sequence, not its position.</p><p><b>Challenges</b> opens the 37 original levels for five systems.</p><p class="small">These are study diagrams. Arrows show a selected direction and may summarize multiple events. Cofactors are shown per reaction, not as balanced equations. After triose splitting, the payoff reactions run twice per glucose. DH means dehydrogenase. IMS means intermembrane space. The proton counts are per electron pair. Steps can occur in different tissues or compartments.</p>')}
+let pointerMoved=false,drag=null,pointers=new Map(),gap=0
+function localPoint(e){let r=view.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function down(e){
+if(e.button!==0)return
+let [x,y]=localPoint(e);pointers.set(e.pointerId,[x,y]);pointerMoved=false
+let key=e.target.closest('[data-slot]')?.dataset.slot
+let node=mode===2&&key?.endsWith('-0')?free().nodes[+key.split('-')[1]]:null
+drag={x,y,X:shiftX,Y:shiftY,node,px:node?.x,py:node?.y,blank:!e.target.closest('button')}
+if(pointers.size===2){let [a,b]=pointers.values();gap=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null;pointerMoved=true}
+}
+function moving(e){
+if(!pointers.has(e.pointerId))return
+let [x,y]=localPoint(e);pointers.set(e.pointerId,[x,y])
+if(pointers.size===2){let [a,b]=pointers.values(),dist=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap>0)zoomAt(dist/gap,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=dist;return}
+if(!drag)return;let dx=x-drag.x,dy=y-drag.y
+if(!pointerMoved&&Math.hypot(dx,dy)<5)return
+if(!pointerMoved&&drag.node&&(matching(section)||isCycle(section)&&cycleLayout()))drag.node=null
+if(!pointerMoved&&drag.node)snapshot()
+pointerMoved=true;view.setPointerCapture(e.pointerId)
+if(drag.node){if(isCycle(section)&&cycleLayout())return;drag.node.x=drag.px+dx/z;drag.node.y=drag.py+dy/z;render()}
+else{cameraMode="manual";shiftX=drag.X+dx;shiftY=drag.Y+dy;updateCamera()}
+}
+function up(e){if(!pointers.delete(e.pointerId))return
+if(drag?.node&&pointerMoved)persist()
+if(drag?.blank&&!pointerMoved&&mode===2&&pick&&e.type!=='pointercancel')put((drag.x-shiftX)/z,(drag.y-shiftY)/z)
+drag=null;setTimeout(()=>pointerMoved=false,0)}
+view.onpointerdown=down;view.onpointermove=moving;window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)
+view.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.01),...localPoint(e));else{cameraMode="manual";shiftX-=e.deltaX;shiftY-=e.deltaY;updateCamera()}},{passive:false})
+view.ondragover=e=>e.preventDefault()
+view.ondrop=e=>{e.preventDefault();if(mode!==2||focusKey)return;let [prefix,k,n]=e.dataTransfer.getData('text/plain').split(':');if(prefix!=='piece'||k!=='0')return;let [x,y]=localPoint(e);pick=bank(0)[+n];put((x-shiftX)/z,(y-shiftY)/z)}
+$('subject').innerHTML=books.map((b,i)=>'<option value="'+i+'">'+b.title+'</option>').join('')
+$('subject').onchange=e=>switchBook(+e.target.value)
+$('studioHelp').innerHTML=icon('help')
+window.addEventListener('resize',()=>{if(!document.body.classList.contains('quick')){if(mode===1&&cameraMode==='step')focusStep();else centerLane(section)}})
+setMode(0)
+</script></html>
