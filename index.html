@@ -4321,15 +4321,14 @@ footer{text-align:center;padding:30px 0 0;color:var(--muted);font-size:13px}
 @media(max-width:670px){.p-cards{grid-template-columns:minmax(0,1fr);gap:12px}.p-head nav button{padding:0 5px;font-size:13px}.p-head nav button svg{display:none}.p-list{margin:23px 0 13px}.p-list h2{font-size:21px}.p-tile{padding:17px;gap:15px}.p-art{width:60px}.p-hero{padding:24px 20px;border-radius:18px;gap:0;margin-top:16px}.p-hero p{font-size:15px}.p-poster{position:absolute;top:9px;right:6px;width:89px;z-index:-1}.p-hero h1{font-size:29px;width:calc(100% - 60px);margin:10px 0 16px}.p-hero .primary{font-size:14px;padding:10px 12px}.p-tile h3{font-size:19px}.p-tile p{margin-bottom:12px}#p-back:not(:empty){padding:6px 0}.p-count{font-size:12px}}
 @media(max-width:380px){.p-limit{width:calc(100% - 20px)}.p-head nav button{font-size:12px;white-space:nowrap}.p-head button{gap:4px}.p-head .p-back{font-size:13px}.p-art{width:50px}.p-poster{width:67px;top:14px}.p-hero{padding:18px 15px}.p-hero h1{font-size:25px}.p-tile{gap:12px;padding:14px}.p-count span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.p-filters,.p-maps{display:flex;gap:8px;flex-wrap:wrap}
+.p-filters{display:flex;gap:8px;flex-wrap:wrap}
 .p-filters{margin:0 0 19px}
 .p-filters button{font-size:14px;font-weight:580;padding:9px 16px;border-radius:20px;background:white;border:1px solid var(--line);color:var(--muted)}
 .p-filters button[aria-pressed=true]{background:#155e52;color:white;border-color:#155e52}
-.p-maps button{flex:1}
 .p-head nav button{padding:0 13px}
 @media(max-width:1140px){.p-head nav button{padding:0 9px}.p-head nav button svg{display:none}}
 @media(max-width:910px){.p-head nav button{font-size:13px;padding:0 7px}}
-@media(max-width:600px){.p-head nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.p-head nav button{min-height:34px}.p-filters button{padding:8px 11px;font-size:13px}.p-maps{display:grid;grid-template-columns:1fr 1fr}.p-maps button{padding:10px;font-size:14px}.p-list .p-back{font-size:12px}.p-list .p-back svg{display:none}.p-list h2{font-size:19px}}
+@media(max-width:600px){.p-head nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.p-head nav button{min-height:34px}.p-filters button{padding:8px 11px;font-size:13px}.p-list .p-back{font-size:12px}.p-list .p-back svg{display:none}.p-list h2{font-size:19px}}
 @media(max-width:850px){:host([data-playing]) .p-head nav{display:none}:host([data-playing]) .p-head{min-height:48px;padding-block:4px}}
 
 .p-filters [style*="--subject"]{color:var(--subject)}
@@ -13019,7 +13018,6 @@ function hub(){
  let deck=sections[k].deck.filter(x=>filter==='Science'?x.table:filter==='CARS'?!x.table:true)
  return '<button class="p-tile" data-tab="'+k+'" data-filter="'+(filter||'All')+'">'+miniArt(icon,i+1)+'<div><div class="eyebrow">'+label+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="p-tile-footer"><span>'+deck.filter(d=>progressFor(k+'/'+d.id)).length+' / '+deck.length+' complete</span>'+glyph('arrow')+'</div></div></button>'
  }).join('')+'</div></div>'+
- '<div class="p-line p-list"><h2>Pathway Detective shortcuts</h2></div><div class="p-maps">'+modes2.map((label,i)=>'<button class="secondary" data-map="'+i+'">'+label+glyph('arrow',16)+'</button>').join('')+'</div>'+
  '<div class="p-line p-list"><h2 id="p-missed" tabindex="-1">Review and replay</h2></div>'+mixProgress(true)+(misses.length?'<div class="p-cards">'+misses.map(({d,id,footer},i)=>card(d,i,id,footer||missedLabel(progressFor(id),d))).join('')+'</div>':'<p>'+(all.some(x=>progressFor(x.id))?(mixPending?'No other activities to review.':'Your review list is clear.'):'Activities with missed questions will appear here after you check your answers.')+'</p>')+
  '<footer>These are original study activities. Scores reflect practice only. '+saveMessage()+' <button data-open-copy>Save or import progress</button></footer>'
  showPlan()
@@ -13148,10 +13146,13 @@ function showPlan(){
   return '<optgroup label="'+group+'">'+labels.map(p=>'<option value="'+p.key+'">'+p.title+'</option>').join('')+'</optgroup>'
  }).join('')+'</select><div class="p-path"><button class="p-fold" aria-controls="p-stops" aria-expanded="false"></button><div id="p-stops" aria-live="polite"></div></div></div>'
  node.querySelector('#p-topic').value=path.key
- node.querySelector('.p-plan-info p').textContent=lead
+ const featureMap=next.id==='lab/signal'&&!todo.length&&!progress
+ node.querySelector('.p-plan-info p').textContent=featureMap?'Follow a molecule through a pathway, then rebuild each step from memory.':lead
  const cta=node.querySelector('.primary')
- cta.dataset.game=next.id
- cta.innerHTML=btn+' '+next.d.title+glyph('arrow')
+ cta.toggleAttribute('data-return',featureMap)
+ if(featureMap)delete cta.dataset.game
+ else cta.dataset.game=next.id
+ cta.innerHTML=(featureMap?'Try Pathway Detective':btn+' '+next.d.title)+glyph('arrow')
  const fold=node.querySelector('.p-fold')
  const duration=path.items.reduce((t,x)=>t+parseInt(x.d.time,10),0)
  function describe(){
@@ -13668,11 +13669,6 @@ function route(){
  if(dest.j==null)document.getElementById('traceAt')?.focus({preventScroll:true})
  return
  }
- if(pendingMap!=null){
- const m=pendingMap;pendingMap=null
- if(m!==mode||document.body.classList.contains('quick')){document.body.classList.remove('quick');setMode(m)}
- if(m===3)return
- }
  if(document.body.classList.contains('quick')){challengeGo(false);return}
  document.getElementById('openStudy')?.focus({preventScroll:true})
  }
@@ -13727,7 +13723,7 @@ function route(){
  if(target&&(target.getBoundingClientRect().bottom>innerHeight||target.getBoundingClientRect().top<0))target=null
  if(!root.activeElement||!area.contains(root.activeElement))(target||area).focus({preventScroll:true})
 }
-let savedWidth,savedHeight,pendingMap,pendingAtlas,passageOrigin=null,cameFromMap=false
+let savedWidth,savedHeight,pendingAtlas,passageOrigin=null,cameFromMap=false
 function clean(){
  root.querySelector('#p-backup')?.close()
  stopGrid();stopCase();stopLab();thresholdLab.stop();rewardLab.stop();researchLab.stop();perceptionLab.stop();stopPassage();stopScience()
@@ -13746,8 +13742,7 @@ root.addEventListener('click',e=>{
  }
  else if(d.tab){filters[d.tab]=d.filter||'All';if(d.tab===tab&&!game&&tab!=='study')filterLibrary();travel(d.tab)}
  else if(d.category){filters[tab]=d.category;filterLibrary()}
- else if(d.atlasEntry!=null&&!solo){pendingAtlas=indexEntries[+d.atlasEntry];pendingMap=null;travel('pathways')}
- else if(d.map!=null){pendingAtlas=null;pendingMap=+d.map;travel('pathways')}
+ else if(d.atlasEntry!=null&&!solo){pendingAtlas=indexEntries[+d.atlasEntry];travel('pathways')}
  else if('back' in d)home()
  else if('return' in d)travel('pathways')
 })
