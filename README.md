@@ -1,12 +1,14 @@
 # Pathway Detective
 
-[Open MCAT Study Hub](https://liuzraymond.github.io/pathway-detective/) · [Pathway Detective](https://liuzraymond.github.io/pathway-detective/#pathways) · [Experiments](https://liuzraymond.github.io/pathway-detective/#lab) · [Standalone Psych Lab](https://liuzraymond.github.io/pathway-detective/Psych-Lab.html)
+[Open MCAT Study Hub](https://liuzraymond.github.io/pathway-detective/) · [Study guide](https://liuzraymond.github.io/pathway-detective/MCAT-Study-Guide.html) · [Pathway Detective](https://liuzraymond.github.io/pathway-detective/#pathways) · [Experiments](https://liuzraymond.github.io/pathway-detective/#lab) · [Standalone Psych Lab](https://liuzraymond.github.io/pathway-detective/Psych-Lab.html)
 
 Practice for the MCAT by rebuilding pathways from memory, running short psychology experiments and working through passages across all four sections.
 
 ## Where to start
 
-The site opens in **Study Hub**. Search for a topic, start five mixed questions or scroll to **Choose a mode**.
+Choose any of the 170 lessons under **Browse subjects** or search for a topic. Answer a prediction, try an interactive example and apply what you learned. The hub tracks XP and brings missed questions back for review.
+
+Try [Glycolysis](https://liuzraymond.github.io/pathway-detective/#study/lesson/glycolysis). What happens to the ATP balance if one three-carbon fragment leaves the pathway? In **Pathway Detective → Metabolism → Rebuild**, place a molecule and tap its structure to inspect the bonds.
 
 - [Pathway Detective](https://liuzraymond.github.io/pathway-detective/#pathways) opens the maps. Trace a reaction in **Atlas**, fill in enzymes and cofactors in **Rebuild**, draw from memory in **Blank canvas** or solve one of 37 **Challenges**.
 - [Science](https://liuzraymond.github.io/pathway-detective/#science) has interactive models for biology, biochemistry, chemistry and physics.
@@ -18,7 +20,7 @@ For a first session, choose **Signal detection** in the Study Hub. Try spotting 
 
 ## Offline play and progress
 
-Download `index.html` for the full game or `Psych-Lab.html` for the experiments alone. Open either file in a browser to play offline.
+Download `index.html` for the full game or `Psych-Lab.html` for the experiments alone. To use the guide offline, keep `MCAT-Study-Guide.html` in the same folder as both games. Open `index.html` in a browser to start.
 
 The browser saves progress on your device. To move results from an offline file to the website or another browser, open **Save or import progress** on the library screen. Choose **Save a copy**, then **Import a copy** in the destination game. The copy leaves out unfinished sets and undo history.
 

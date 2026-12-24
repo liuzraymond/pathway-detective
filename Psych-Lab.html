@@ -100,7 +100,7 @@ footer{text-align:center;padding:30px 0 0;color:var(--muted);font-size:13px}
 /* The home button stays available while the activity fills a small screen. */
 .p-head .p-brand{white-space:nowrap}
 .p-head nav button{white-space:nowrap;padding-inline:10px}
-.p-head nav [data-tab="lab"]{margin-left:6px;background:#e8e7fb;color:#494484}
+.p-head nav [data-tab="lab"]{margin-left:6px;color:#494484}
 .p-head nav [data-tab="lab"]:hover{background:#dad7f7}
 .p-head nav [data-tab="lab"][aria-current]{background:#524c93;color:white}
 .p-mobile-return{display:none}
@@ -119,6 +119,13 @@ footer{text-align:center;padding:30px 0 0;color:var(--muted);font-size:13px}
  .p-head .p-brand>span{width:34px;height:34px}
 }
 @media(max-width:380px){.p-head nav button{font-size:12px}.p-head .p-count{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes studyIntro{from{opacity:.82;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes studyResults{from{opacity:.75}to{opacity:1}}
+ .p-hero,.p-hits:not([hidden]),.p-related,.p-fold[aria-expanded=true]+#p-stops{animation:studyIntro .17s ease-out}
+ .p-modes,.p-route .p-stop,.p-cards>.p-tile{animation:studyResults .17s ease-out}
+ .p-fold svg{transition:transform .18s ease-out}
+}
 
 #p-back:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:8px}
 .p-plan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,1fr);gap:42px;padding:29px clamp(22px,3.8vw,50px);background-image:radial-gradient(circle at 85% 40%,#2c897346,transparent 52%),radial-gradient(#ffffff14 1px,transparent 1.1px);background-size:100% 100%,17px 17px}
@@ -146,7 +153,10 @@ footer{text-align:center;padding:30px 0 0;color:var(--muted);font-size:13px}
 .p-search input::placeholder{color:#597071}
 .p-search input::-webkit-search-cancel-button{appearance:none}
 .p-search button{color:var(--teal);font-weight:600;font-size:14px}
-.p-hits>p{font-size:15px;margin:15px 0}
+.p-found{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}
+.p-found p{font-size:15px}
+#p-result-mode{appearance:none;max-width:100%;min-height:42px;padding:8px 35px 8px 13px;border:1px solid #bdd7ce;border-radius:12px;font-size:14px;font-weight:600;color:#14574d;cursor:pointer;background:white linear-gradient(45deg,transparent 47%,#14574d 48% 65%,transparent 66%) right 18px center/6px 8px no-repeat}
+#p-result-mode{background-image:linear-gradient(45deg,transparent 47%,#14574d 48% 65%,transparent 66%),linear-gradient(135deg,transparent 47%,#14574d 48% 65%,transparent 66%);background-position:right 18px center,right 12px center}
 #p-missed{scroll-margin-top:20px}
 #p-follow:not(:empty){margin:-16px auto 0;padding:0 0 40px;max-width:980px}
 .p-related{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e1f1e9;border:1px solid #c5e2d5;border-radius:18px;padding:20px 24px}
@@ -199,6 +209,41 @@ footer{text-align:center;padding:30px 0 0;color:var(--muted);font-size:13px}
  .p-plan .p-route{padding-block:7px 2px}
 }
 
+.p-science-search{max-width:500px;margin:0 0 18px}
+.p-science-search button{min-height:44px}
+.p-science-empty{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px;flex-wrap:wrap}
+@media(min-width:960px){
+ .p-limit:has(#p-science-finder) .p-filters{min-height:48px;align-items:center;padding-right:43%}
+ .p-science-search{width:40%;margin:-68px 0 18px auto}
+}
+/* Avoid moving a focused search box when the last match disappears. */
+.p-limit:has(#p-science-finder) #p-start[hidden]{display:inline-flex!important;visibility:hidden}
+
+.ps-summary{margin:12px 0;border-radius:12px;border:1px solid #c4e3d8;background:#f2faf7;overflow-wrap:anywhere}
+.ps-summary summary{cursor:pointer;min-height:42px;line-height:1.35;font-size:15px;padding:11px;color:#11584f;font-weight:650}
+.ps-summary summary:focus-visible{outline-offset:-3px;border-radius:10px}
+.ps-body{padding:0 12px 13px}
+.ps-body h3{margin:17px 0 6px;padding-top:12px;border-top:1px solid #cde0da;font-size:17px;letter-spacing:-.02em}
+.ps-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:10px 0 4px;font-size:14px}
+.ps-line b,.ps-book span{white-space:nowrap;font-variant-numeric:tabular-nums;color:#145d52}
+.ps-bar{height:5px;border-radius:9px;background:#d9eae4;margin-bottom:8px}
+.ps-bar i{display:block;height:100%;border-radius:9px;background:#157763}
+.ps-books{margin-top:13px}
+.ps-book{margin-top:5px;background:white;border:1px solid #d7e8e2;border-radius:10px}
+.ps-book span{float:right;font-size:13px}
+.ps-book summary{font-size:14px;line-height:1.4;padding:11px 8px}
+.ps-book table{table-layout:fixed;width:100%;font-size:13px;line-height:1.32;border-collapse:collapse}
+.ps-book caption{font-weight:600;color:#3d6060;margin:4px 6px 9px}
+.ps-book :is(th,td){padding:7px 5px;border-top:1px solid #dcece6;text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
+.ps-book th:first-child{width:45%;text-align:left;padding-left:8px}
+.ps-book :is(th,td):last-child{padding-right:8px}
+.ps-book tbody th{font-weight:520}
+@media(max-width:380px){.ps-body{padding:0 8px 10px}.ps-book :is(th,td){padding-inline:3px}.ps-book th:first-child{width:42%}}
+
+#p-backup .ps-summary>summary small{color:#39605b;margin:3px 0 0 17px;font-weight:540}
+.ps-book td:has(button){padding-block:0;vertical-align:middle}
+.ps-book td button{display:inline-flex;min-height:39px;min-width:42px;justify-content:center;align-items:center;white-space:nowrap;font-size:13px;font-weight:630;color:#096151;text-decoration:underline;text-underline-offset:3px;border-radius:7px;padding:4px 0}
+.ps-book td button:is(:hover,:focus-visible){background:#e1f5ec;outline-offset:-2px}
 
 footer [data-open-copy]{font-size:13px;color:#086156;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:6px 4px}
 button.p-count{min-height:38px;padding:7px 6px;border-radius:10px;color:#225a54}
@@ -686,7 +731,7 @@ button.p-count:is(:hover,:focus-visible){background:#eef8f1}
 }
 </style><div id="p-top"></div><div class="p-limit"><div id="p-back"></div><main id="p-area" tabindex="-1"></main></div></template><script>
 (()=>{"use strict";
-const grids=[],cases=[],passages=[],aminoGames=[],circuitGames=[],fluidGames=[],enzymeGames=[],endocrineGames=[],opticsGames=[],inheritanceGames=[];function startGrid(){}function stopGrid(){}function startCase(){}function stopCase(){}function startPassage(){}function stopPassage(){}
+const grids=[],cases=[],passages=[],aminoGames=[],circuitGames=[],fluidGames=[],enzymeGames=[],endocrineGames=[],opticsGames=[],inheritanceGames=[],respirationGames=[],gelGames=[],titrationGames=[],atpGames=[],stereoGames=[],nmrGames=[],unitGames=[],equilibriumGames=[],fuelGames=[];function startGrid(){}function stopGrid(){}function startCase(){}function stopCase(){}function startPassage(){}function stopPassage(){}
 // Experiments keep observations in memory. Only the concept question contributes to progress.
 const [labs,startLab,stopLab]=(()=>{
 const list=[
@@ -1783,7 +1828,7 @@ const perceptionLab=(()=>{
 const filters={}
 let scienceActive
 function includesCategory(tag,d){return !tag||tag==='All'||(tag==='Science'?!!d.table:tag===d.tag)}
-const scienceGames=[...circuitGames,...fluidGames,...opticsGames,...inheritanceGames,...enzymeGames,...endocrineGames,...aminoGames]
+const scienceGames=[...circuitGames,...fluidGames,...opticsGames,...inheritanceGames,...enzymeGames,...endocrineGames,...aminoGames,...respirationGames,...gelGames,...titrationGames,...atpGames,...stereoGames,...nmrGames,...unitGames,...equilibriumGames,...fuelGames]
 function startScience(id){
  scienceActive=scienceGames.find(x=>x.id===id)
  scienceActive?.start(id)
@@ -1835,28 +1880,53 @@ function missedLabel(r,d,ids){
  return '<span>Replay full activity · Last '+(Number(r.last)||0)+' / '+(Number(r.total)||0)+(skills.length?' · '+skills.join(', '):'')+'</span>'
 }
 function hub(){
+ const draft=mapDraft()
+ const route=draft?.route?' data-map-draft="'+draft.route+'"':''
+ const footer=draft?.label||systems.length+' systems · '+modes2.length+' modes'
  const all=deckEntries(),misses=pendingWork(all),mixPending=mixMisses().length
  const reviewCount=misses.length+(mixPending?1:0)
  const sectionsList=[
- ['science','Science games','Chem/Phys & Bio/Biochem','Explore proteins, inheritance, hormones, circuits, fluids and lenses.','circuit'],
+ ['science','Science games','Chem/Phys & Bio/Biochem','Read a gel, trace a titration curve or test a circuit. Explore biology, chemistry and physics.','circuit'],
  ['grid','Psych/Soc Grids','Concept practice','Compare similar concepts by sorting short examples.','operant'],
  ['case','Change the story','Psych/Soc','Identify what explains a behavior. Change one clue and rethink your answer.','crowd'],
  ['passage','Science passages','Science reasoning','Interpret a table, critique an experiment and use the result to make a prediction.','inference','Science'],
  ['passage','CARS passages','Critical analysis','Read a short essay. Defend an interpretation using evidence from the text.','varnish','CARS']]
- area.innerHTML='<div class="p-hero p-plan"></div>'+
- '<div class="p-hub-tools"><div class="p-search" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="p-finder" type="search" aria-label="Find a topic or activity" placeholder="Find a topic or activity" autocomplete="off"><button type="button" data-clean-query hidden>Clear</button></div>'+(reviewCount?'<button class="secondary" data-see-review>Review'+(mixPending?'':' ('+misses.length+')')+glyph('arrow',15)+'</button>':'')+'</div><div class="p-sr" id="p-search-status" role="status"></div><div class="p-hits" hidden></div><div class="p-groups">'+
- draftLinks(passages)+'<div class="p-line p-list"><h2>Choose a mode</h2></div><div class="p-cards p-modes">'+
- '<button class="p-tile" data-return>'+miniArt('pathways',0)+'<div><div class="eyebrow">Bio/Biochem</div><h3>Pathway Detective</h3><p>Trace a pathway, then rebuild it from memory with enzymes and cofactors.</p><div class="p-tile-footer"><span>'+books.length+' systems · '+modes2.length+' modes</span>'+glyph('arrow')+'</div></div></button>'+
+ area.innerHTML=courseUI.heading()+
+ '<div class="p-hub-tools"><div class="p-search" role="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="p-finder" type="search" aria-label="Find a topic or activity" placeholder="Search or describe a topic" autocomplete="off"><button type="button" data-clean-query hidden>Clear</button></div>'+(reviewCount?'<button class="secondary" data-see-review>Review'+(mixPending?'':' ('+misses.length+')')+glyph('arrow',15)+'</button>':'')+'</div><div class="p-sr" id="p-search-status" role="status"></div><div class="p-hits" hidden></div><div class="p-groups">'+
+ courseUI.panel()+draftLinks(passages)+'<div class="p-line p-list"><h2>Choose a mode</h2><button class="mg-entry" data-mg>Test a model '+glyph('arrow',16)+'</button></div><div class="p-cards p-modes">'+
+ '<button class="p-tile" data-return'+route+'>'+miniArt('pathways',0)+'<div><div class="eyebrow">Bio/Biochem</div><h3>Pathway Detective</h3><p>Trace a pathway, then rebuild it from memory with enzymes and cofactors.</p><div class="p-tile-footer"><span>'+footer+'</span>'+glyph('arrow')+'</div></div></button>'+
  sectionsList.map(([k,title,label,desc,icon,filter],i)=>{
  let deck=sections[k].deck.filter(x=>filter==='Science'?x.table:filter==='CARS'?!x.table:true)
  return '<button class="p-tile" data-tab="'+k+'" data-filter="'+(filter||'All')+'">'+miniArt(icon,i+1)+'<div><div class="eyebrow">'+label+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="p-tile-footer"><span>'+deck.filter(d=>progressFor(k+'/'+d.id)).length+' / '+deck.length+' complete</span>'+glyph('arrow')+'</div></div></button>'
- }).join('')+'</div></div>'+
+ }).join('')+'</div><div class="p-hero p-plan"></div>'+
  '<div class="p-line p-list"><h2 id="p-missed" tabindex="-1">Review and replay</h2></div>'+mixProgress(true)+(misses.length?'<div class="p-cards">'+misses.map(({d,id,footer},i)=>card(d,i,id,footer||missedLabel(progressFor(id),d))).join('')+'</div>':'<p>'+(all.some(x=>progressFor(x.id))?(mixPending?'No other activities to review.':'Your review list is clear.'):'Activities with missed questions will appear here after you check your answers.')+'</p>')+
- '<footer>These are original study activities. Scores reflect practice only. '+saveMessage()+' <button data-open-copy>Save or import progress</button></footer>'
+ '</div><footer>These are original study activities. Scores reflect practice only. '+saveMessage()+' <button data-open-copy>Save or import progress</button></footer>'
  showPlan()
  wireHub()
  const jump=area.querySelector('[data-see-review]')
- if(jump)jump.onclick=()=>{const el=area.querySelector('#p-missed');el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}
+ if(jump)jump.onclick=()=>{
+  if(searchText){area.querySelector('#p-finder').value='';findSessions('')}
+  const el=area.querySelector('#p-missed');el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+}
+let scienceQuery=''
+function wireScienceSearch(){
+ const field=area.querySelector('#p-science-finder')
+ field.value=scienceQuery
+ const update=()=>{
+  scienceQuery=field.value
+  filterLibrary()
+ }
+ const clear=()=>{field.value='';update();field.focus()}
+ field.oninput=update
+ field.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();clear()}
+  if(e.key==='Enter'&&!e.isComposing){
+   const hits=area.querySelectorAll('.p-cards [data-game]')
+   if(hits.length===1){e.preventDefault();hits[0].click()}
+  }
+ }
+ area.querySelector('[data-clear-science]').onclick=clear
+ area.querySelector('[data-reset-science]').onclick=()=>{filters.science='All';clear()}
 }
 function showLibrary(){
  if(tab==='study')return hub()
@@ -1866,15 +1936,24 @@ function showLibrary(){
  area.innerHTML='<div class="p-hero"><div><div class="eyebrow">'+(solo?'MCAT  /  Psychology':isPass?'MCAT  /  Reasoning':tab==='science'?'MCAT  /  Natural sciences':'MCAT  /  Psych & Soc')+'</div><h1>'+t.title+'</h1><p>'+t.desc+'</p><button id="p-start" class="primary"></button></div>'+poster(tab)+'</div>'+
  '<div class="p-line p-list"><h2 id="p-subhead">All '+t.noun+'</h2><span id="p-total" role="status">'+all.length+' '+t.noun+'</span></div>'+
  (f.length?'<div class="p-filters" role="group" aria-label="Filter by subject">'+f.map(a=>'<button data-category="'+a+'"'+(subjectColors[a]==null?'':' style="--subject:'+palettes[subjectColors[a]][1]+'"')+'>'+a+'</button>').join('')+'</div>':'')+
+ (tab==='science'?'<div class="p-search p-science-search" role="search"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="p-science-finder" type="search" aria-label="Search science games" placeholder="Find a game or concept" autocomplete="off"><button data-clear-science hidden>Clear</button></div><div class="p-science-empty panel" hidden><p>No games match this search and subject.</p><button class="secondary" data-reset-science>Show all games</button></div>':'')+
  (isPass?'<div id="p-pass-resume"></div><div id="p-skill-report"></div>':'')+'<div class="p-cards"></div><footer>'+(tab==='lab'?'Your results describe this session only. These experiments are for practice. ':isPass?'Original short passages. Study data are simulated. ':'')+saveMessage()+' <button data-open-copy>Save or import progress</button></footer>'
+ if(tab==='science')wireScienceSearch()
  filterLibrary()
 }
 function filterLibrary(){
- const t=sections[tab],category=filters[tab]||'All',all=t.deck.filter(x=>includesCategory(category,x))
+ const t=sections[tab],category=filters[tab]||'All'
+ let all=t.deck.filter(x=>includesCategory(category,x))
+ if(tab==='science'){
+  const words=searchTerms(scienceQuery)
+  if(words.length)all=matchStudyEntries(all.map(d=>({d,k:tab,id:tab+'/'+d.id})),words).map(x=>x.d)
+  area.querySelector('[data-clear-science]').hidden=!scienceQuery
+  area.querySelector('.p-science-empty').hidden=!!all.length
+ }
  area.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.category===category))
  area.querySelector('.p-cards').innerHTML=all.map((d,i)=>card(d,i,tab+'/'+d.id)).join('')
  area.querySelector('#p-total').textContent=all.length+' '+(all.length===1?t.noun.slice(0,-1):t.noun)
- area.querySelector('#p-subhead').textContent=category==='All'?'All '+t.noun:category
+ area.querySelector('#p-subhead').textContent=tab==='science'&&scienceQuery.trim()?'Search results':category==='All'?'All '+t.noun:category
  if(tab==='passage'){
   area.querySelector('#p-pass-resume').innerHTML=draftLinks(all)
   const container=area.querySelector('#p-skill-report')
@@ -1886,10 +1965,10 @@ function filterLibrary(){
  const pending=pendingWork(all.map(d=>({d,k:tab,id:tab+'/'+d.id})))[0]
  const next=pending?.d||unplayed||all[0]
  const cta=area.querySelector('#p-start')
- if(!next){cta.hidden=true;return}
+ if(!next){cta.hidden=true;delete cta.dataset.game;return}
  cta.hidden=false
  cta.dataset.game=pending?pending.id:tab+'/'+next.id
- cta.innerHTML=(pending?reviewAction(pending)+' · ':!unplayed?'Revisit ':all.some(x=>progressFor(tab+'/'+x.id))?'Next up · ':'Start with ')+next.title+glyph('arrow')
+ cta.innerHTML=(pending?reviewAction(pending)+' · ':tab==='science'&&scienceQuery.trim()?'Open · ':!unplayed?'Revisit ':all.some(x=>progressFor(tab+'/'+x.id))?'Next up · ':'Start with ')+next.title+glyph('arrow')
 }
 
 ;
@@ -1909,15 +1988,18 @@ const topicPaths=[
  ['population','Health and inequality','Compare risks across groups and look for unequal access to resources.','case/population case/society passage/referrals'],
  ['feedback','Hormones and feedback','Trace a stress response, change a feedback signal and interpret pituitary output.','case/emotion science/endocrine passage/thyroid-loop'],
  ['muscle','Nerve and muscle','Compare the signals that trigger muscle contraction with those that control the heartbeat.','passage/muscle-signal passage/heart-flow'],
- ['metabolic','Energy metabolism','Trace electrons through glycolysis and see what happens when enzymes limit the rate.','passage/carbon-flow science/enzyme passage/enzyme-rates'],
+ ['fuels','Hormones and fuel use','Follow glucose, fat and lactate between tissues. Compare fed and fasting states with exercise.','science/fuel science/endocrine passage/carbon-flow science/atp'],
+ ['metabolic','Energy metabolism','Track carbon, calculate ATP yield and find out why a mitochondrion stopped making ATP.','passage/carbon-flow science/atp science/respiration'],
  ['heart','Heart and lungs','Track each beat through the heart, then follow carbon dioxide into the lungs.','passage/heart-flow passage/gas-transfer'],
  ['inheritance','Patterns of inheritance','Use a family tree to reason about chance. Then compare inheritance in families and populations.','science/family passage/pattern passage/frequencies'],
  ['optics','Lenses and images','Predict where the rays meet, then interpret an optical bench experiment.','science/lens passage/optics'],
- ['proteins','Amino acids','Identify structures, group side chains and calculate a peptide’s net charge.','science/amino science/sidechains science/peptide'],
+ ['proteins','Amino acids','Connect side chains to protein structure, read a gel and calculate peptide charge.','science/amino science/sidechains science/gel science/peptide'],
  ['enzymes','Enzyme kinetics','Manipulate a reaction curve, then use a table to identify an inhibitor.','science/enzyme passage/enzyme-rates'],
- ['acid','Acids, bases and buffers','Change a peptide’s pH, then predict how a buffer responds to acid.','science/peptide passage/buffers'],
- ['mixtures','Identifying organic compounds','Compare absorption bands and follow two suspects across chromatography plates.','passage/ir-signals passage/silica-plate'],
+ ['equilibrium','Rates and equilibrium','Compare forward and reverse rates, then connect catalysts to enzyme kinetics.','science/equilibrium science/enzyme passage/enzyme-rates'],
+ ['acid','Acids, bases and buffers','Change a peptide’s charge, map a titration curve and test a buffer.','science/peptide science/titration passage/buffers'],
+ ['mixtures','Identifying organic compounds','Rotate a molecule, read NMR and IR spectra, then interpret a chromatography plate.','science/stereo science/nmr passage/ir-signals passage/silica-plate'],
  ['circuits','Circuits and cells','Wire a circuit, interpret a current reading and predict the sign of a voltage.','science/circuit passage/circuits passage/cell-voltage'],
+ ['measure','Measurements and scale','Convert units, compare flow rates and explain how changing a pipe affects pressure.','science/units science/fluids passage/viscosity'],
  ['fluids','Pressure and flow','Adjust the pipe, then predict how strongly radius changes flow.','science/fluids passage/viscosity'],
  ['water','Water balance','Contrast pressure-driven flow in pipes with water movement across a membrane.','science/fluids passage/duct-water'],
  ['cars','CARS','Trace an author’s argument, test an inference and apply it to a new situation.','passage/varnish passage/queue passage/pause passage/ledger']
@@ -1927,7 +2009,7 @@ const soloTopics=[
  ['memory','Attention and memory','Compare memory tasks, then see how distractions change a response.','lab/span lab/lure lab/change lab/stroop lab/flanker'],
  ['learning','Learning and experiments','Learn a cue, investigate a reward rule and design a study of learning.','lab/conditioning lab/tokens lab/study-design']
 ]
-let chosenTopic='',searchText=''
+let chosenTopic='',searchText='',resultMode=''
 function initTopic(){if(!solo)try{
  const k=localStorage.getItem('pd-topic-1')
  if(k==='pathways'||topicPaths.some(p=>p[0]===k)){chosenTopic=k;topicExpanded=true}
@@ -1985,8 +2067,8 @@ function showPlan(){
  const btn=(todo.length?reviewAction(next):!unplayed.length?'Revisit':progress?'Continue with':'Try')
  const node=area.querySelector('.p-plan')
  // Keep the native control mounted when switching topics by keyboard.
- if(!node.firstElementChild)node.innerHTML='<div class="p-plan-info"><h1>MCAT Study Hub</h1><p></p><div class="mx-actions"><button class="primary"></button>'+mixButton()+'</div></div><div class="p-route"><label for="p-topic">Study by topic</label><select id="p-topic"><option value="pathways">Pathway Detective</option>'+['Psych/Soc','Bio/Biochem','Chem/Phys','CARS'].map((group,j)=>{
-  const labels=paths.filter(p=>p.key==='cars'?j===3:['acid','circuits','fluids','water','mixtures','optics'].includes(p.key)?j===2:['feedback','heart','proteins','enzymes','inheritance','muscle','metabolic'].includes(p.key)?j===1:j===0)
+ if(!node.firstElementChild)node.innerHTML='<div class="p-plan-info"><h2>Guided practice</h2><p></p><div class="mx-actions"><button class="primary"></button>'+mixButton()+'</div></div><div class="p-route"><label for="p-topic">Study by topic</label><select id="p-topic"><option value="pathways">Pathway Detective</option>'+['Psych/Soc','Bio/Biochem','Chem/Phys','CARS'].map((group,j)=>{
+  const labels=paths.filter(p=>p.key==='cars'?j===3:['equilibrium','measure','acid','circuits','fluids','water','mixtures','optics'].includes(p.key)?j===2:['fuels','feedback','heart','proteins','enzymes','inheritance','muscle','metabolic'].includes(p.key)?j===1:j===0)
   return '<optgroup label="'+group+'">'+labels.map(p=>'<option value="'+p.key+'">'+p.title+'</option>').join('')+'</optgroup>'
  }).join('')+'</select><div class="p-path"><button class="p-fold" aria-controls="p-stops" aria-expanded="false"></button><div id="p-stops" aria-live="polite"></div></div></div>'
  node.querySelector('#p-topic').value=featureMap?'pathways':path.key
@@ -2032,27 +2114,51 @@ function observeResults(){
  observer.observe(area,{subtree:true,childList:true})
 }
 function atlasMatches(text){
- if(solo||canon(text).length<2)return []
+ if(solo||isStereoQuery(text)||canon(text).length<2)return []
  const seen=new Set(),needle=canon(text)
  const score=x=>canon(x.label)===needle?0:canon(x.label).startsWith(needle)?1:x.j==null?2:3
- return indexEntries.filter(x=>matchesLabel(x.label,text)||x.j==null&&matchesLabel(x.path,text))
+ const word=value=>needle.length>3?matchesLabel(value,text):[value,lookupAliases[value]||''].some(v=>canon(v)===needle||searchWords(v).split(/[^a-z0-9]+/).includes(needle))
+ return indexEntries.filter(x=>word(x.label)||x.j==null&&word(x.path))
   .sort((a,b)=>score(a)-score(b)).filter(x=>{
    const id=x.a+'-'+x.i
    if(seen.has(id))return false
    seen.add(id);return true
   }).map(x=>'<button data-atlas-entry="'+indexEntries.indexOf(x)+'"><span>Atlas · '+x.path+'</span><b>'+x.label+'</b></button>')
 }
-function findSessions(text){
- const list=area.querySelector('.p-hits'),group=area.querySelector('.p-groups')
- const words=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—-]/g,' ')
- const query=words(text).trim().split(/\s+/).filter(Boolean)
- searchText=text
- area.querySelector('[data-clean-query]').hidden=!text
- list.hidden=!query.length;group.hidden=!list.hidden
- const status=area.querySelector('#p-search-status')
- if(list.hidden){list.replaceChildren();status.textContent='';return}
+const searchWords=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[‐‑–—−-]/g,' ')
+const isStereoQuery=text=>['rs','sr'].includes(text.toLowerCase().replace(/\s*(?:[\/&–—‐‑-]|and|or|\s+)\s*/g,'').trim())
+const searchTerms=text=>isStereoQuery(text)?['stereochemistry']:searchWords(text).trim().split(/\s+/).filter(Boolean)
+function tracerMatches(query){
+ if(solo||query.join('').length<3)return []
+ const common='isotope tracer carbon label labeled labelled animation animated skeletal structure tracking metabolism 13c'
+ const results=[]
+ for(const [lane,title,words] of [
+  [0,'Follow a glucose carbon','glycolysis pyruvate lactate acetyl glucose sugar predict the label'],
+  [4,'Follow a carbon through the cycle','citric acid cycle citrate krebs tca acetyl coa label carbon dioxide succinate isotope oxaloacetate turns co2 predict the fate many molecules'],
+  [10,'Rearrange the pentoses','pentose phosphate ppp nonoxidative transketolase transaldolase ribose xylulose ribulose sedoheptulose erythrose nadph g6pd supply the cell make pentoses make f6p try transfers'],
+  [6,'Follow a fatty acid','β oxidation beta oxidation lipid palmitate fatty acid synthesis acyl coa predict the next change energy for the whole chain']
+ ]){
+  const terms=searchWords([common,title,words].join(' '))
+  if(!query.every(w=>w.length<=3?terms.split(/[^a-z0-9]+/).includes(w):terms.includes(w)))continue
+  const source=lane===6&&query.some(w=>w.startsWith('synth'))?7:lane
+  results.push('<button data-open-tracer="'+source+'"><span>Animated tracer · '+({0:'Glycolysis',4:'Citric acid cycle',6:'β-oxidation',7:'Fatty acid synthesis',10:'Pentose phosphate'})[source]+'</span><b>'+title+'</b></button>')
+ }
+ return results
+}
+function matchStudyEntries(entries,query){
  const paths=studyPaths()
  const tags={'muscle-signal':'action potential neuromuscular junction acetylcholine contraction','carbon-flow':'LDH lactate dehydrogenase NADH redox pyruvate fermentation glucose glycolysis',enzyme:'michaelis menten vmax km competitive uncompetitive noncompetitive',endocrine:'thyroid adrenal gonad negative feedback hormone',circuit:'voltage current resistor ohm resistance power',fluids:'bernoulli viscosity continuity poiseuille',peptide:'pka amino acid ionic net charge',perception:'gestalt depth grouping closure',criterion:'false alarm hit miss',tokens:'ratio interval operant reinforcement schedule','study-design':'random sampling allocation confounder independent variable',stroop:'selective attention',lure:'false memory recognition',span:'working short term memory',signal:'false alarm detection',weber:'difference threshold',conditioning:'pavlov classical conditioning extinction'}
+ tags.sidechains='amino acids cysteine disulfide polarity basic aromatic charged hydrophobic residues'
+ tags.amino='amino acids skeletal formula structure residue abbreviations alanine aspartate glutamate lysine leucine isoleucine tryptophan tyrosine histidine arginine phenylalanine proline valine serine glutamine asparagine threonine cysteine methionine glycine'
+ tags.equilibrium='equilibrium chemical reaction quotient kinetics reversible rate constant mass action K Q catalyst catalysis pressure concentration le chatelier le châtelier temperature exothermic gases perturbation'
+ tags.units='dimensional analysis dimensional-analysis measurements metric conversions converting units prefixes estimation math exponent scientific notation powers of ten kilograms centimeters frequency pressure SI unit cancellation conversion factors ratios'
+ tags.nmr='proton NMR 1H H NMR nuclear magnetic resonance spectroscopy spectrum spectra splitting coupling spin equivalent protons integration peaks chemical shift ppm multiplet singlet quartet triplet doublet organic chemistry'
+ tags.stereo='CIP configuration stereochemistry chirality enantiomer enantiomers stereoisomers R S priorities rotation amino acids cysteine serine alanine stereocenter chiral carbon mirror image absolute configuration'
+ tags.fuel='glucose insulin GLUT4 GLUT2 glucagon epinephrine glycogen liver adipose lipolysis fasting fed absorptive postabsorptive sprint Cori cycle lactate ketone bodies brain erythrocytes red blood cells muscle gluconeogenesis glycerol fatty acids metabolism'
+ tags.atp='glycolysis pyruvate glucose Krebs citric acid cycle TCA FADH₂ malate aspartate glycerol 3-phosphate shuttle NADH ATP energy yield lactate respiration fermentation oxidative phosphorylation'
+ tags.titration='weak acid strong base pH pKa buffer stoichiometry curve equivalence half equivalence point conjugate hydroxide Henderson Hasselbalch titrant'
+ tags.gel='proteins cysteine disulfide bond electrophoresis SDS PAGE gel separation techniques molecular weight reducing agent reduction subunits kDa'
+ tags.respiration='ATP synthase mitochondria mitochondrial proton H⁺ O₂ gradient membrane oxidative phosphorylation oxygen consumption ETC electron transport chain uncoupling complex IV chemiosmosis'
  tags.lens='optics thin lens focal length rays magnification real virtual image light refraction'
  tags.family='genetics mendelian autosomal recessive dominant pedigree punnett squares conditional probability alleles'
  tags.frequencies='genetics hardy weinberg population equilibrium allele frequency'
@@ -2060,31 +2166,259 @@ function findSessions(text){
  tags['cell-voltage']='electrochemistry cells galvanic redox potentials anode cathode'
  tags['ir-signals']='organic chemistry spectroscopy IR functional groups infrared spectra'
  tags['silica-plate']='TLC organic chemistry chromatography separations retention factor'
- const hits=deckEntries().filter(({d,id,k})=>{
+ return entries.filter(({d,id,k})=>{
   const keys=[d.title,d.tag,d.desc,sections[k].label,sections[k].title,tags[d.id],...paths.filter(p=>p.items.some(e=>e.id===id)).map(p=>p.title)]
   if(k==='case')keys.push(...d.items.flat(Infinity))
   if(k==='grid')keys.push(...d.names,...d.axes)
-  if(k==='passage')keys.push(...d.text,...d.qs.flat())
-  const corpus=words(keys.join(' '))
-  return query.every(w=>corpus.includes(w))
+  if(k==='passage'){
+   keys.push(...d.text,...d.qs.flat())
+   if(d.tag==='CARS')keys.push('map the argument mapping paragraph roles test new evidence strengthen weaken comprehension reasoning within beyond the text')
+  }
+  const corpus=searchWords(keys.join(' '))
+  return query.every(w=>w.length<=3?corpus.split(/[^a-z0-9]+/).includes(w):corpus.includes(w))
  })
+}
+function findSessions(text){
+ const list=area.querySelector('.p-hits'),group=area.querySelector('.p-groups')
+ const query=searchTerms(text)
+ if(searchText!==text)resultMode=''
+ searchText=text
+ area.querySelector('[data-clean-query]').hidden=!text
+ list.hidden=!query.length;group.hidden=!list.hidden
+ const status=area.querySelector('#p-search-status')
+ if(list.hidden){list.replaceChildren();status.textContent='';return}
+ const destination=courseUI.destination(text)
+ if(destination){
+  resultMode=''
+  list.innerHTML='<section class="cu-found">'+destination+'</section>'
+  const count=list.querySelectorAll('button').length
+  status.textContent=count?count+(count===1?' match':' matches'):'No questions to review yet.'
+  return
+ }
+ if(hubDiagrams(text,list,status))return
+ const scaling=scaleGame.search(text)
+ if(scaling){
+  resultMode=''
+  list.innerHTML='<section class="cu-found"><h2>Equation practice</h2>'+scaling+'</section>'
+  const n=list.querySelectorAll('button').length
+  status.textContent=n+(n===1?' match':' matches')
+  return
+ }
+ const words=query.join(' ')
+ const cars=/^(?:cars )?(?:map the argument|passage mapping|paragraph roles|test new evidence)$/.test(words)
+ const pdh=/^(?:follow the cofactors|cofactors?|pyruvate dehydrogenase(?: complex| cofactors?)?|pdh(?: complex| cofactors?)?|tpp|thiamine|riboflavin|pantothenate|lipoic acid|lipoamide|vitamin b[1235])$/.test(words)
+ const bonds=['compare bonds','bond changes','predict h count','implicit hydrogens','count hydrogens'].includes(words)
+ const modelLink=modelGame.search(text),extra=modelLink?1:0
+ const namedGame=modelLink&&(words==='test a model'||modelLink.includes('data-mg="'))
+ const hits=bonds||namedGame||words==='supply the cell'?[]:matchStudyEntries(deckEntries(),query).filter(x=>!cars||x.d.tag==='CARS')
  const maps=atlasMatches(text.trim())
+ const tracers=tracerMatches(query)
+ if(query.some(q=>/^(?:trac|carbon|label|follow|isotope|animat|skelet|13c|predict|structure)/.test(q)))maps.unshift(...tracers)
+ else if(!maps.length)maps.push(...tracers)
  if(query.every(w=>'pathway detective atlas rebuild blank canvas challenges'.includes(w)))maps.unshift('<button data-return><b>Pathway Detective</b><br>Atlas, Rebuild, Blank canvas and Challenges</button>')
- const total=maps.length+hits.length
+ if(pdh)maps.unshift('<button data-pdh-example><span>Pyruvate dehydrogenase · Five steps</span><b>Follow the cofactors</b></button>')
+ if(bonds)
+  maps.unshift('<button data-bond-example><span>Glycolysis · Aldolase</span><b>Compare bonds</b></button>')
+ const lessons=bonds||namedGame?[]:courseUI.find(isStereoQuery(text)?'R/S':text)
+ // Count each action shown in the filter, including the direct practice
+ // links nested with their parent lessons in the combined result list.
+ for(const r of lessons)r.checks=quickChecks.forHit(r,text)
+ const checkCount=lessons.reduce((n,r)=>n+r.checks.length,0)
+ const all=maps.length+hits.length+lessons.length+extra+checkCount
+ const types=[...new Set(hits.map(x=>x.k))]
+ const modes=[...(lessons.length+extra?['lessons']:[]),...(checkCount?['checks']:[]),...(maps.length?['pathways']:[]),...types]
+ const count=m=>m==='lessons'?lessons.length+extra:m==='checks'?checkCount:m==='pathways'?maps.length:hits.filter(x=>x.k===m).length
+ if(!modes.includes(resultMode))resultMode=''
+ const showMaps=!resultMode||resultMode==='pathways'
+ const matches=hits.filter(x=>!resultMode||resultMode===x.k)
+ const courseHits=!resultMode||resultMode==='lessons'?lessons:resultMode==='checks'?lessons.filter(r=>r.checks.length):[]
+ const showModel=!resultMode||resultMode==='lessons'
+ const visible=resultMode?count(resultMode):all
  const groupLinks=arr=>'<div class="p-atlas-matches">'+arr.join('')+'</div>'
- const links=maps.length?groupLinks(maps.slice(0,3))+(maps.length>3?'<details><summary>More pathways ('+(maps.length-3)+')</summary>'+groupLinks(maps.slice(3))+'</details>':''):''
- status.textContent=total?total+(total===1?' match':' matches'):'No matches. Try “memory”, “enzyme” or “circuits”.'
- list.innerHTML='<p aria-hidden="true">'+status.textContent+'</p>'+links+'<div class="p-cards">'+hits.map(({d,id},i)=>card(d,i,id)).join('')+'</div>'
+ const links=showMaps&&maps.length?groupLinks(maps.slice(0,3))+(maps.length>3?'<details><summary>More pathways ('+(maps.length-3)+')</summary>'+groupLinks(maps.slice(3))+'</details>':''):''
+ const menu=all>=4&&modes.length>1?'<select id="p-result-mode" aria-label="Filter search results by mode"><option value="">All modes ('+all+')</option>'+
+  modes.map(k=>'<option value="'+k+'" '+(resultMode===k?'selected':'')+'>'+(k==='lessons'?'Lessons':k==='checks'?'Quick checks':k==='pathways'?'Pathway Detective':sections[k].label)+' ('+count(k)+')</option>').join('')+'</select>':''
+ const approximate=!!courseHits[0]?.context
+ status.textContent=visible?visible+(approximate?(visible===1?' possible match':' possible matches'):(visible===1?' match':' matches')):'No matches. Try a keyword or describe what happens.'
+ const cards=matches.map(({d,id,k},i)=>{
+  if(cars&&d.tag==='CARS'){
+   const done=!!record[id]?.paper,tool=words.endsWith('evidence')?'Test new evidence':'Map the argument'
+   return card({...d,desc:(done?'Open your graded answers':'Finish this essay')+', then choose “'+tool+'”.'},i,id+(done?'/answers':''),done?'<span>Past answers</span>':'')
+  }
+  return card(d,i,id)
+ }).join('')
+ list.innerHTML='<div class="p-found"><p aria-hidden="true">'+status.textContent+'</p>' +menu+'</div>'+(showModel?modelLink:'')+courseUI.results(courseHits,resultMode)+links+'<div class="p-cards">'+cards+'</div>'
+ if(!visible){
+  const examples=['ATP yield','How do I calculate pH?','Why do people help less in a crowd?']
+  const tip=document.createElement('section')
+  tip.className='cu-suggestions'
+  tip.innerHTML='<h2>Try a search</h2>'
+  for(const example of examples){
+   const button=document.createElement('button')
+   button.textContent=example
+   button.onclick=()=>{
+    const field=area.querySelector('#p-finder')
+    field.value=example;field.focus()
+    field.dispatchEvent(new Event('input',{bubbles:true}))
+   }
+   tip.appendChild(button)
+  }
+  list.appendChild(tip)
+ }
+ const filter=list.querySelector('#p-result-mode')
+ if(filter)filter.onchange=()=>{
+  resultMode=filter.value
+  findSessions(text)
+  list.querySelector('#p-result-mode')?.focus({preventScroll:true})
+ }
 }
 function wireHub(){
  const field=area.querySelector('#p-finder')
+ courseArrows(field,area.querySelector('.p-hits'))
  field.value=searchText
- field.oninput=()=>findSessions(field.value)
+ field.oninput=()=>{
+  findSessions(field.value)
+  if(field.value&&innerHeight<490&&field.getBoundingClientRect().top>36)field.parentElement.scrollIntoView({block:'start',behavior:'instant'})
+ }
  function clear(){field.value='';findSessions('');field.focus()}
- field.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();clear()}}
+ field.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();clear()}
+  if(e.key==='Enter'&&!e.isComposing&&!e.repeat&&field.value.trim()){
+   const choices=area.querySelectorAll('.p-hits button')
+   const shortcuts=area.querySelectorAll('.p-hits button:not([data-course]):not([data-qc])')
+   const direct=isStereoQuery(field.value)?area.querySelector('.p-hits [data-game="science/stereo"]'):
+    shortcuts.length===1&&shortcuts[0].hasAttribute('data-open-tracer')?shortcuts[0]:null
+   if(choices.length===1||direct||choices[0]?.matches('.cu-row,.qc-direct,.cu-picture,[data-mg]')){e.preventDefault();(direct||choices[0]).click()}
+  }
+ }
  area.querySelector('[data-clean-query]').onclick=clear
  area.querySelector('#p-topic').onchange=e=>{rememberTopic(e.target.value);topicExpanded=true;showPlan()}
  if(searchText)findSessions(searchText)
+}
+
+;
+// Read selections directly. state() and free() create entries as a side
+// effect and depend on whichever book is open. Never call them here.
+function pathTotals(savedMaps){
+ return systems.map(({id,book})=>{
+  const saved=savedMaps[id]
+  const lanes=book.lanes.map((lane,i)=>{
+   const canvas=saved?.blank?.[i],slots=parts(lane)
+   const count=read=>{
+    let filled=0,right=0
+    for(const slot of slots){
+     const value=read(slot)
+     if(value)filled++
+     if(value===slot.v)right++
+    }
+    return {filled,right,complete:right===slots.length}
+   }
+   return {i,name:lane.name,total:slots.length,
+    rebuild:count(({j,k})=>saved?.guided?.[ids(i,j,k)]),
+    blank:count(({j,k})=>k?canvas?.labels?.[j+'-'+k]:canvas?.nodes?.[j]?.v)}
+  })
+  return {id,title:book.title,lanes}
+ })
+}
+// A cold start can resume a single draft. Once the map has opened, keep
+// its actual position, selected slot and undo history on the normal route.
+function mapDraft(){
+ if(document.body.classList.contains('quick'))return null
+ const resume=[]
+ for(const book of pathTotals(atlasProgress().atlas)){
+  for(const lane of book.lanes)for(const [k,build,name] of [['rebuild',1,'Rebuild'],['blank',2,'Blank canvas']]){
+   const count=lane[k]
+   if(!count.filled||count.complete)continue
+   const current=mode===build&&book.id===bookId&&lane.i===section
+   if(cameFromMap&&!current)continue
+   resume.push({route:cameFromMap?'':[book.id,lane.i,build].join('/'),
+    label:'Resume '+name+' · '+lane.name+' · '+count.right+'/'+lane.total+' correct'})
+  }
+ }
+ return resume.length===1?resume[0]:null
+}
+function progressSummary(){
+ const list=deckEntries().filter(e=>!solo||e.k==='lab')
+ const done=items=>items.filter(x=>progressFor(x.id)).length
+ const line=(title,n,max)=>'<div class="ps-line"><span>'+title+'</span><b>'+n+' / '+max+'</b></div>'+
+  '<div class="ps-bar" aria-hidden="true"><i style="width:'+Math.min(100,100*n/max)+'%"></i></div>'
+ const title=solo?'Experiments':'Practice activities'
+ const overall=done(list)
+ let body='',pathCount=''
+ if(solo){
+  body='<small>Best scores</small>'+list.map(({d,id})=>{
+   const r=progressFor(id)
+   return '<div class="ps-line"><span>'+d.title+'</span><b>'+(r?r.best+' / '+r.total:'Unplayed')+'</b></div>'
+  }).join('')
+ }else{
+  const {atlas,stars}=atlasProgress()
+  const maps=pathTotals(atlas)
+  const lanes=maps.flatMap(book=>book.lanes)
+  const count=(key,rows=lanes)=>rows.filter(l=>l[key].complete).length
+  const active=lanes.filter(l=>l.rebuild.filled||l.blank.filled)
+  pathCount='<small>Pathways started · '+active.length+' / '+lanes.length+'</small>'
+  const row=(name,key)=>line(name,count(key),lanes.length)
+  const totalLevels=topics.reduce((n,t)=>n+t.levels.flat().length,0)
+  const starCount=Object.values(stars).reduce((a,b)=>a+b,0)
+  const summary=maps.map(book=>{
+   const touched=book.lanes.filter(l=>l.rebuild.filled||l.blank.filled)
+   const cell=(l,k)=>{
+    const score=l[k].right+' / '+l.total
+    if(!l[k].filled||l[k].complete)return '<td>'+score+(l[k].complete?' ✓':'')+'</td>'
+    const mode=k==='rebuild'?1:2,route=[book.id,l.i,mode].join('/')
+    const name=(mode===1?'Rebuild':'Blank canvas')+' · '+book.title+' · '+l.name
+    return '<td><button type="button" data-map-resume="'+route+'" aria-label="Resume '+name+', '+l[k].right+' of '+l.total+' correct">'+score+'</button></td>'
+   }
+   return '<details class="ps-book" data-book-stats="'+book.id+'"><summary>'+book.title+'<span>'+touched.length+' / '+book.lanes.length+'</span></summary>'+
+    '<table><caption>Correct labels in '+book.title+'</caption><thead><tr><th scope="col">Pathway</th><th scope="col">Rebuild</th><th scope="col">Blank</th></tr></thead><tbody>'+
+    book.lanes.map(l=>'<tr><th scope="row">'+l.name.replace(/(Gluconeo|Spermato|Carbo)(?=genesis|hydrates)/,'$1&shy;')+'</th>'+cell(l,'rebuild')+cell(l,'blank')+'</tr>').join('')+
+    '</tbody></table></details>'
+  }).join('')
+  const mixCount=Object.keys(mixHistory).length
+  body='<small>An activity counts once you finish a scored round. The two grid modes share one count.</small>'+
+   ['science','grid','case','passage','lab'].map(k=>{
+    const entries=list.filter(x=>x.k===k)
+    return line(sections[k].label,done(entries),entries.length)
+   }).join('')+
+   '<h3>Pathway Detective</h3><small>Maps are separate. A pathway is complete when every label is correct in that mode.</small>'+
+   row('Rebuild','rebuild')+row('Blank canvas','blank')+
+   '<div class="ps-books"><small>'+active.length+' of '+lanes.length+' pathways started. Choose a system to see correct labels.'+(active.some(l=>[l.rebuild,l.blank].some(k=>k.filled&&!k.complete))?' Select an underlined count to resume.':'')+'</small>'+summary+'</div>'+
+   '<h3>Challenges</h3>'+line('Levels solved',Object.keys(stars).length,totalLevels)+line('Stars earned',starCount,3*totalLevels)+
+   '<h3>Mixed practice</h3>'+line('Questions tried',mixCount,mixRows.length)+
+   '<small>'+mixMisses().length+' to retry</small>'
+ }
+ return '<details class="ps-summary"><summary>'+title+' · '+overall+' / '+list.length+pathCount+'</summary><div class="ps-body">'+body+'</div></details>'
+}
+
+// Use the same navigation as the pathway menu. An undo snapshot includes
+// a whole book, so a suspended stack is safe only for an unchanged book.
+// This cache lives in the tab and never goes into storage or a backup.
+const parkedMoves=new Map()
+function resumePathway(dest){
+ const changed=dest.a!==bookId||dest.build!==mode
+ if(changed){
+  if(mode===1||mode===2){
+   const key=bookId+'/'+mode
+   if(historyStack.length||redoStack.length)parkedMoves.set(key,{
+    signature:JSON.stringify(st[bookId]),undo:historyStack,redo:redoStack
+   })
+   else parkedMoves.delete(key)
+  }
+  historyStack=[];redoStack=[]
+  mode=dest.build
+ }
+ document.body.classList.remove('quick')
+ jumpHere(dest)
+ if(changed){
+  const key=dest.a+'/'+dest.build,past=parkedMoves.get(key)
+  parkedMoves.delete(key)
+  if(past&&past.signature===JSON.stringify(st[bookId])){
+   historyStack=past.undo;redoStack=past.redo
+   refresh();centerLane(section)
+  }
+ }
+ const target=dest.keyboard&&document.getElementById('filter')||document.querySelector('#studioNav .on')
+ target?.focus({preventScroll:true})
 }
 
 ;
@@ -2121,7 +2455,7 @@ function copyActivity(d,kind,r){
    result[k]=r[k].map(triple=>[...triple])
   }
  }else{
-  const counts={amino:20,sidechains:5,peptide:6,circuit:5,fluids:5,lens:6,enzyme:6,endocrine:12,family:12,
+  const counts={amino:20,sidechains:5,respiration:5,gel:6,titration:6,atp:6,stereo:6,nmr:6,units:6,equilibrium:6,fuel:6,peptide:6,circuit:5,fluids:5,lens:6,enzyme:6,endocrine:12,family:12,
    criterion:3,perception:8,tokens:8,'study-design':4}
   backupAssert(r.total===(counts[d.id]??1))
  }
@@ -2164,6 +2498,12 @@ function backupSnapshot(){
  if(saved)readRecord()
  const payload={format:backupType,version:backupVersion,app:solo?'lab':'full',study:copyStudy(record)}
  if(!solo){
+  const course=courseProgress.sync()
+  if(backupCount(course))payload.course=courseProgress.copy(course)
+  const checks=quickChecks.sync()
+  if(backupCount(checks))payload.topics=quickChecks.copy(checks)
+  const reviews=recall.sync()
+  if(backupCount(reviews))payload.reviews=recall.copy(reviews)
   const map=atlasProgress()
   payload.atlas=copyAtlas(map.atlas)
   payload.stars=copyChallenges(map.stars)
@@ -2176,7 +2516,7 @@ function backupPreview(raw){
  backupAssert(backupDict(raw)&&raw.format===backupType&&raw.version===backupVersion&&['lab','full'].includes(raw.app))
  const full=!solo&&raw.app==='full'
  const copies=copyStudy(raw.study),staged=[],prior={}
- let newScores=0,newMix=0,raised=0,starsAdded=0,labels=0,canvases=0,skipped=0
+ let reviewGain=0,courseGain=0,topicGain=0,newScores=0,newMix=0,raised=0,starsAdded=0,labels=0,canvases=0,skipped=0
  function read(key){
   prior[key]=localStorage.getItem(key)
   const obj=JSON.parse(prior[key]??'{}')
@@ -2191,6 +2531,27 @@ function backupPreview(raw){
  }
  if(newScores||raised)staged.push([storeKey,JSON.stringify(results)])
  if(full){
+  if(raw.course!==undefined){
+   const old=read(courseProgress.key),combined=courseProgress.merge(old,raw.course)
+   if(JSON.stringify(old)!==JSON.stringify(combined)){
+    staged.push([courseProgress.key,JSON.stringify(combined)])
+    courseGain=Object.keys(combined).filter(id=>JSON.stringify(old[id])!==JSON.stringify(combined[id])).length
+   }
+  }
+  if(raw.topics!==undefined){
+   const old=read(quickChecks.key),combined=quickChecks.merge(old,raw.topics)
+   if(JSON.stringify(old)!==JSON.stringify(combined)){
+    staged.push([quickChecks.key,JSON.stringify(combined)])
+    topicGain=Object.keys(combined).filter(id=>JSON.stringify(old[id])!==JSON.stringify(combined[id])).length
+   }
+  }
+  if(raw.reviews!==undefined){
+   const old=read(recall.key),combined=recall.merge(old,raw.reviews)
+   if(JSON.stringify(old)!==JSON.stringify(combined)){
+    staged.push([recall.key,JSON.stringify(combined)])
+    reviewGain=Object.keys(combined).filter(id=>JSON.stringify(old[id])!==JSON.stringify(combined[id])).length
+   }
+  }
   if(raw.mix!==undefined){
    const extra=copyMix(raw.mix),current=read(mixKey)
    copyMix(current)
@@ -2200,11 +2561,15 @@ function backupPreview(raw){
    if(newMix)staged.push([mixKey,JSON.stringify(current)])
   }
   const currentStars=read('pathdet1'),maps=read('atlas-v2')
-  copyChallenges(currentStars);copyAtlas(maps)
+  copyChallenges(currentStars);copyAtlas(maps);mapStore.mergeGlycolysis(maps)
   for(const [id,value] of Object.entries(copyChallenges(raw.stars))){
    if((currentStars[id]||0)<value){starsAdded+=value-(currentStars[id]||0);currentStars[id]=value}
   }
-  for(const [id,b] of Object.entries(copyAtlas(raw.atlas))){
+  for(const [id,b] of Object.entries(mapStore.mergeGlycolysis(copyAtlas(raw.atlas)))){
+   if(id==='4'){
+    if(!maps[id])maps[id]=b
+    continue
+   }
    const target=maps[id]??={guided:{},blank:{}}
    for(const [k,v] of Object.entries(b.guided)){
     if(!Object.hasOwn(target.guided,k)){target.guided[k]=v;labels++}
@@ -2221,6 +2586,9 @@ function backupPreview(raw){
  }
  let summary=[[newScores,'New score records'],[raised,'Improved best scores']]
  if(full)summary.push([starsAdded,'Additional stars'],[labels,'Empty Rebuild slots filled'],[canvases,'New canvases'])
+ if(reviewGain)summary.push([reviewGain,'Updated review dates'])
+ if(courseGain)summary.push([courseGain,'Updated lessons'])
+ if(topicGain)summary.push([topicGain,'Updated quick checks'])
  if(newMix)summary.push([newMix,'New mixed practice records'])
  return {prior,staged,summary,skipped}
 }
@@ -2239,7 +2607,7 @@ function backupCommit(preview){
 }
 function saveLimit(){
  if(!saved)return 'Session only'
- if(!solo&&(!mixPersistent||!atlasProgress().enabled))return 'Limited saves'
+ if(!solo&&(!mixPersistent||!recall.persistent||!quickChecks.persistent||!courseProgress.persistent||!atlasProgress().enabled))return 'Limited saves'
  return ''
 }
 function saveMessage(){
@@ -2248,28 +2616,34 @@ function saveMessage(){
 }
 function progressButton(done,size){
  const warning=saveLimit()
- const label=warning||'<span style="--p:'+done*100/size+'%"></span>'+done+' / '+size+' complete'
+ const course=!solo&&tab==='study'&&(!game||/^study\/(lesson|subject)\//.test(game))
+ if(course){courseProgress.sync();done=courseProgress.completed();size=courseData.lessons.length}
+ const metric=course?' lessons':!solo&&tab==='study'?' activities':' complete'
+ const label=warning||'<span style="--p:'+done*100/size+'%"></span>'+done+' / '+size+metric
  if(game)return '<div class="p-count">'+label+'</div>'
- return '<button class="p-count" data-backup title="Save or import progress" aria-label="Progress, '+(warning||done+' out of '+size+' complete')+'. Save or import a copy">'+label+'<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>'
+ return '<button class="p-count" data-backup title="Save or import progress" aria-label="Progress, '+(warning||done+' out of '+size+metric)+'. Save or import a copy">'+label+'<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>'
 }
 function openProgress(){
  if(game||root.querySelector('dialog[open]'))return
  const popup=document.createElement('dialog')
  popup.id='p-backup';popup.setAttribute('aria-labelledby','p-b-title')
  readRecord()
- if(!solo)readMix()
+ if(!solo){readMix();courseProgress.sync()}
  const allowed=!saveLimit()
  const unavailable=[]
  if(!saved)unavailable.push('activity scores')
+ if(!solo&&!recall.persistent)unavailable.push('review schedule')
+ if(!solo&&!quickChecks.persistent)unavailable.push('quick checks')
+ if(!solo&&!courseProgress.persistent)unavailable.push('lesson progress')
  if(!solo&&!mixPersistent)unavailable.push('mixed practice history')
  if(!solo&&!atlasProgress().enabled)unavailable.push('map or challenge progress')
  const status=allowed?'This browser saves progress for this file.':
   'This tab can’t save '+unavailable.join(', ')+'. Storage is unavailable or a saved record is unreadable. Save a copy before reloading. The copy includes only readable results.'
  const library=solo?'Psych Lab':'Pathway Detective'
- popup.innerHTML='<div class="p-line"><h2 id="p-b-title">Your progress</h2><button class="secondary" data-close aria-label="Close progress">✕</button></div>'+
+ popup.innerHTML='<div class="p-line"><h2 id="p-b-title">Your progress</h2><button class="secondary" data-close aria-label="Close progress">✕</button></div>'+(solo?'':learningProgress())+progressSummary()+
  '<p>'+status+(allowed?(solo?' The two files may save separately. You can import lab results from either game.':' You can bring in scores from the separate Psych Lab game.'):'')+'</p>'+
  '<div class="p-b-row"><button class="primary" data-export>Save a copy</button><button class="secondary" data-import '+(allowed?'':'disabled')+'>Import a copy</button><input data-file type="file" accept=".json,application/json" hidden></div>'+
- '<small>'+(solo?'A copy includes completed lab scores.':'A copy includes scores, passage answers, review lists, mixed question history, stars, Rebuild answers and Blank canvases.')+' You can’t resume a round or undo a move from a copy.</small><div class="p-b-status" role="status"></div><div class="p-b-preview"></div>'
+ '<small>'+(solo?'A copy includes completed lab scores.':'A copy includes lessons, quick checks, XP, scores, passage answers, review lists, mixed question history, stars, Rebuild answers and Blank canvases.')+' You can’t resume a round or undo a move from a copy.</small><div class="p-b-status" role="status"></div><div class="p-b-preview"></div>'
  popup.insertAdjacentHTML('beforeend',answerKeys.setting())
  answerKeys.bind(popup)
  root.append(popup)
@@ -2316,6 +2690,10 @@ function openProgress(){
    $('[data-cancel]').focus()
   }catch{if(request===ticket)notice.textContent='Couldn’t read that copy. Choose a compatible progress JSON file under 2 MB. No changes made.'}
  }
+ if(!solo&&$('[data-rr-summary]'))$('[data-rr-summary]').onclick=()=>{
+  popup.close()
+  recall.open(area.querySelector('.cu-xp'))
+ }
  popup.showModal()
 }
 
@@ -2350,7 +2728,7 @@ const answerKeys=(()=>{
     return
    }
    if(!game||(!one&&!['Backspace','ArrowLeft','ArrowRight','Enter'].includes(k)))return
-   const outside=root.activeElement&&!area.contains(root.activeElement)
+   if(field?.closest?.('.cu-lookup,.cu-filter'))return; const outside=root.activeElement&&!area.contains(root.activeElement)
    const protectedControl=field?.matches?.('input,textarea,select,summary,[contenteditable="true"]')
    if(outside||protectedControl||one&&!enabled)event.stopPropagation()
  },true)
@@ -2408,6 +2786,7 @@ function updateReview(id,remaining,stamp,attempted){
  renderBar()
 }
 const glyphs={
+lookup:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5',
 pathways:'M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M15 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 5h8M6.5 8l4 8M17.5 8l-4 8',
 study:'M3 10L12 3l9 7v11h-6v-7H9v7H3Z',
 science:'M3 12h4l3-9 4 18 3-9h4',
@@ -2445,6 +2824,15 @@ function miniArt(id,index){
  case 'population':parts=[19,39,59].map((x,i)=>rect(x,43-11*i,17,21+11*i,3,i===1?a:c)+dot(x+8.5,34-11*i,5,i===1?a:c)).join('');break
  case 'heart-flow':case 'gas-transfer':case 'emotion':parts=path('M48 66Q7 37 21 20Q34 7 48 24Q62 7 75 20Q89 37 48 66Z',c,'white')+path('M10 40h25l6-10 9 19 6-9h29',a,undefined,4);break
  case 'study-design':parts=rect(34,8,28,17,5,c)+path('M48 25V37H24V51M48 37H72V51')+rect(10,49,28,19,5,a)+rect(58,49,28,19,5,c);break
+ case 'fuel':parts=path('M18 19L68 32L28 62Z',c)+dot(18,19,10,c)+dot(68,32,10,a)+dot(28,62,9,c);break
+ case 'equilibrium':parts=path('M12 32H81L67 18M82 49H13L27 63',c)+dot(18,18,7,c)+dot(37,18,7,c)+dot(64,62,8,a)+dot(77,62,8,a);break
+ case 'units':parts=path('M13 14H40M13 52H40M51 14H78M51 52H78M8 33H43M48 33H83',c)+path('M12 24L39 5M51 62L78 43',a)+dot(46,33,4,a);break
+ case 'nmr':parts=path('M8 56H17L18 30L19 56H22L23 16L24 56H27L28 30L29 56H43L44 11L45 56H60L61 45L62 56H65L66 24L67 56H70L71 24L72 56H75L76 45L77 56H84',c)+path('M8 65H84',a);break
+ case 'stereo':parts=path('M49 38L22 13M49 38L72 13M49 38L17 59M49 38L74 66',c)+dot(22,13,9,a)+dot(72,13,7,c)+dot(17,59,7,c)+dot(74,66,10,a)+dot(49,38,12,c);break
+ case 'atp':parts=rect(10,16,76,48,9,c)+[18,39,60].map((x,i)=>rect(x,24,16,32,3,i===2?'white':a)).join('')+path('M51 9L37 40H49L44 69L63 33H51Z',c,'white');break
+ case 'titration':parts=path('M14 10V67H85')+path('M20 59C26 42 48 57 51 37S56 19 81 14',c,'none',4)+dot(51,37,6,a)+dot(36,50,5,a);break
+ case 'gel':parts=rect(16,8,64,64,7,c)+[20,27,37,48,61].map(y=>rect(23,y,12,3,1,'white')).join('')+rect(41,27,13,4,1,a)+rect(41,61,13,4,1,a)+[37,48,61].map(y=>rect(60,y,13,4,1,a)).join('');break
+ case 'respiration':parts=rect(8,31,80,18,7,a)+[25,47,69].map((x,i)=>rect(x-6,24,12,32,5,c)+dot(x,i===2?67:13,5,i===2?a:c)).join('')+path('M25 44V34m-4 4 4-4 4 4M47 44V34m-4 4 4-4 4 4M69 34V45m-4-4 4 4 4-4','white','none',2);break
  case 'fluids':case 'viscosity':parts=path('M13 17H27Q38 17 47 26T69 35H83V45H69Q56 45 47 54T27 63H13',c,'white')+path('M10 40H84m-10-7 10 7-10 7',c)+dot(22,28,4,a)+dot(34,48,4,a);break
  case 'circuit':case 'circuits':parts=path('M21 47V20H75V60H21V52M12 47h18m-13 5h10')+rect(33,14,30,12,3,a)+dot(55,60,11,c)+path('M51 56l8 8m0-8-8 8','white');break
  case 'amino':case 'peptide':case 'sidechains':parts=path('M16 49l22-16 22 16 20-16M38 33V16M60 49v17')+dot(16,49,8,a)+dot(38,16,8,c)+dot(60,66,8,'white')+dot(80,33,8,a);break
@@ -2493,12 +2881,19 @@ function renderBar(){
   ['science','grid','case','passage','lab'].map(k=>'<button data-tab="'+k+'" '+(k===tab?'aria-current="page"':'')+'>'+glyph(k)+sections[k].label+'</button>').join('')+'</nav>'
  topbar.innerHTML='<div class="p-limit p-head">'+home+nav+progressButton(complete,size)+'</div>'
 }
+const courseNavigation=solo?null:initCourseNavigation()
 function route(){
- let [kind,id,variant]=location.hash.slice(1).split('/')
+ courseNavigation?.close()
+ const parts=location.hash.slice(1).split('/')
+ let [kind,id,variant]=parts
+ const residue=parts.length===7&&parts[5]==='residue'&&/^[A-Z]$/.test(parts[6])?parts[6]:''
+ const check=(parts.length===5||residue)&&parts[3]==='check'?parts[4]:''
+ if(!solo&&kind==='study'&&(id==='lesson'||id==='subject')&&courseUI.routeCourse(id,variant,check,residue))return
  if(kind==='psych')kind='grid'
  if(solo&&kind!=='lab'){kind='lab';id=''}
  if(!solo&&kind!=='pathways'&&!Object.hasOwn(sections,kind)){kind='study';id=''}
  if(kind==='pathways'){
+ courseNavigation.showBridge(courseUI.returning)
  document.title='Pathway Detective'
  cameFromMap=true
  if(inStudy){
@@ -2506,9 +2901,13 @@ function route(){
  if(savedWidth!==window.innerWidth||savedHeight!==window.innerHeight)window.dispatchEvent(new Event('resize'))
  if(pendingAtlas){
  const dest=pendingAtlas;pendingAtlas=null
+ if(dest.build){resumePathway(dest);return}
  if(mode!==0){historyStack=[];redoStack=[];mode=0}
  document.body.classList.remove('quick')
  jumpHere(dest)
+ if(dest.cofactors){carbonPlayer.openCofactors();return}
+ if(dest.bonds){carbonPlayer.openBondExample();return}
+ if(dest.tracer){carbonPlayer.openTracer(dest.i,dest.j);return}
  if(dest.j==null)document.getElementById('traceAt')?.focus({preventScroll:true})
  return
  }
@@ -2517,9 +2916,14 @@ function route(){
  }
  return
  }
- if(!inStudy){savedWidth=innerWidth;savedHeight=innerHeight}
+ if(!inStudy){savedWidth=innerWidth;savedHeight=innerHeight;if(!solo)document.getElementById('modal')?.close()}
  const fromMap=!solo&&!inStudy&&cameFromMap
  const wasPlaying=inStudy&&game,wasTab=tab
+ if(!inStudy||kind!=='science'||tab!=='science')scienceQuery=''
+ if(kind==='science'&&id&&scienceQuery){
+  const d=scienceGames.find(x=>x.id===id)
+  if(!d||!matchStudyEntries([{d,id:'science/'+id,k:'science'}],searchTerms(scienceQuery)).length)scienceQuery=''
+ }
  if(inStudy&&!game)scrolls[tab]=scrollY
  clean();inStudy=true;host.hidden=false;document.body.classList.add('psych')
  readRecord()
@@ -2529,6 +2933,7 @@ function route(){
  document.title=(item?item.title+' · ':'')+t.title+(solo||tab==='study'?'':' | MCAT Study Hub')
  renderBar()
  back.innerHTML=item?'<button data-back class="p-back">'+glyph('back')+'All '+t.noun+'</button>'+(fromMap?'<button class="p-back p-mobile-return" data-return>'+glyph('back',16)+(document.body.classList.contains('quick')?'Challenges':'Pathway Detective')+'</button>':''):''
+ if(!solo&&item)back.insertAdjacentHTML('afterbegin',courseUI.restoreNav())
  if(mix){
   lastGame=game
   startMix(variant)
@@ -2556,7 +2961,7 @@ function route(){
  const originButton=returning&&tab==='passage'&&passageOrigin?.game.split('/').slice(0,2).join('/')===wasPlaying
   ?restoreList(passageOrigin):null
  if(!item||tab!=='passage')passageOrigin=null
- if(!mix)window.scrollTo(0,!item&&wasPlaying&&wasTab===tab?scrolls[tab]||0:0)
+ if(!mix)window.scrollTo(0,!item&&wasPlaying&&wasTab===tab?(!solo&&/^study\/(lesson|subject)/.test(wasPlaying)?courseUI.scroll:scrolls[tab]||0):0)
  let target=returning?area.querySelector((lastGame==='study/mix'?'.mx-launch':'.p-tile')+'[data-game="'+lastGame+'"]'):null
  if(originButton){
   target=originButton
@@ -2573,11 +2978,12 @@ function clean(){
  for(const key of ['onclick','ondragstart','ondragover','ondragleave','ondrop','oninput','onkeydown','onchange'])area[key]=null
  area.replaceChildren()
 }
-function travel(key){if(location.hash.slice(1)===key){if(!game)window.scrollTo(0,0);return}location.hash=key}
+function travel(key){if(location.hash.slice(1)===key){if(!game)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return}location.hash=key}
 function home(){travel(tab)}
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
+ if(!solo){courseUI.remember(b);if(courseUI.handle(b))return}
  if('backup' in d||'openCopy' in d)openProgress()
  else if(d.game){
    passageOrigin=tab==='passage'&&!game?rememberList(b):null
@@ -2585,6 +2991,25 @@ root.addEventListener('click',e=>{
  }
  else if(d.tab){filters[d.tab]=d.filter||'All';if(d.tab===tab&&!game&&tab!=='study')filterLibrary();travel(d.tab)}
  else if(d.category){filters[tab]=d.category;filterLibrary()}
+ else if((d.mapResume||d.mapDraft)&&!solo){
+   const [a,i,build]=(d.mapResume||d.mapDraft).split('/').map(Number)
+   if(!systems.some(sys=>sys.id===a&&sys.book.lanes[i])||![1,2].includes(build))return
+   pendingAtlas={a,i,build,keyboard:e.detail===0}
+   travel('pathways')
+ }
+ else if('pdhExample' in d&&!solo){
+   pendingAtlas={a:0,i:3,j:3,k:0,cofactors:true}
+   travel('pathways')
+ }
+ else if('bondExample' in d&&!solo){
+   pendingAtlas={a:0,i:0,j:4,k:0,bonds:true}
+   travel('pathways')
+ }
+ else if(d.openTracer!=null&&!solo){
+   const i=Number(d.openTracer)
+   pendingAtlas={a:0,i,j:i===0?4:1,k:0,tracer:true}
+   travel('pathways')
+ }
  else if(d.atlasEntry!=null&&!solo){pendingAtlas=indexEntries[+d.atlasEntry];travel('pathways')}
  else if('back' in d)home()
  else if('return' in d)travel('pathways')
